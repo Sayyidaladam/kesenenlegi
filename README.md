@@ -1,0 +1,41 @@
+# Lab Legal Tech
+
+Laboratorium legal tech terbuka milik [Ahmad Sayyid Al Adam](https://github.com/Sayyidaladam) — sarjana hukum (UGM), peneliti hukum Islam dan etika AI. Lab ini adalah jalur legal tech yang ia jaga aktif di samping lab studinya yang lain ([Lab Geometri Al-Qur'an](https://sayyidaladam.github.io/geometryqu/), [nazm-corpus](https://github.com/Sayyidaladam/nazm-corpus), [Ukhuwwah Dzakaiyyah](https://sayyidaladam.github.io/Ahmad-Sayyid-AI-Adam/)).
+
+Berbeda dari repo kursus yang ia fork sebagai bahan belajar ([codingthelaw](https://github.com/Sayyidaladam/codingthelaw), [legal-tech-class](https://github.com/Sayyidaladam/legal-tech-class)), repo ini berisi **karya orisinal**: perangkat, data, dan riset legal tech yang dibangun dari nol untuk konteks Indonesia.
+
+## Kebaruan (novelty)
+
+Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tech.md). Ringkasnya, lab-lab legal tech akademik yang mapan — Suffolk LIT Lab, Stanford Legal Design Lab, Harvard A2J Lab, Helsinki Legal Tech Lab — bekerja untuk yurisdiksi dan bahasa mereka sendiri, sedangkan pusat kajian legal tech di Indonesia (CTRL FH UGM, Lexin UI, Lab Telematika FH UNEJ) berbentuk pusat kajian kelembagaan, bukan lab terbuka yang membangun perangkat. Lab ini mengisi celah di pertemuan tiga hal yang belum digarap bersama:
+
+1. **Terbuka dan dibangun di publik** — semua perangkat, data, dan catatan riset hidup di repo ini dengan lisensi terbuka, mengikuti pola lab-lab lain milik penulis.
+2. **Otomasi dokumen berbahasa Indonesia** — wawancara terpandu (Docassemble) untuk intake bantuan hukum dan surat kuasa dalam Bahasa Indonesia; padanan terbuka dari Document Assembly Line Suffolk, tetapi untuk praktik hukum Indonesia.
+3. **Jembatan hukum positif × hukum Islam** — peta jalan modul dokumen dan kalkulasi hukum Islam (wasiat, waris/farā'iḍ) di samping dokumen hukum positif: persinggungan yang menjadi keahlian penulis dan tidak disentuh lab legal tech arus utama.
+
+## Isi repo
+
+| Folder | Isi |
+|---|---|
+| `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
+| `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum + surat kuasa) |
+| `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
+| `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
+
+## Peta jalan
+
+- [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
+- [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
+- [ ] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum)
+- [ ] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu
+- [ ] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia)
+- [ ] Halaman lab publik (GitHub Pages) mengikuti pola geometryqu
+
+## Status kejujuran
+
+Wawancara Docassemble v0.1 adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble, tetapi belum dijalankan. Status ini akan diperbarui begitu pengujian dilakukan; tidak ada klaim fungsi sebelum itu.
+
+## Lisensi
+
+Lisensi ganda: **kode di bawah MIT**, **konten & data di bawah CC BY 4.0** — lihat berkas `LICENSE`. Materi pihak ketiga (bila kelak ada) tetap pada ketentuan masing-masing.
+
+© 2026 Ahmad Sayyid Al Adam

@@ -1,0 +1,26 @@
+istilah_id,istilah_en,definisi_id
+teknologi hukum,legal technology (legal tech),Penerapan teknologi untuk menyediakan dan menunjang layanan hukum
+akses terhadap keadilan,access to justice,Kemampuan setiap orang memperoleh penyelesaian hukum yang adil dan terjangkau
+bantuan hukum,legal aid,Layanan hukum gratis atau terjangkau bagi masyarakat tidak mampu
+perakitan dokumen,document assembly,Pembuatan dokumen hukum otomatis dari templat dan jawaban wawancara
+wawancara terpandu,guided interview,Alur tanya-jawab terstruktur yang menuntun pengguna mengisi dokumen atau menilai masalahnya
+otomasi alur kerja,workflow automation,Pengotomatisan langkah-langkah berulang dalam proses kerja hukum
+pendeteksian isu hukum,issue spotting,Proses mengenali jenis masalah hukum dari cerita pengguna
+taksonomi masalah hukum,legal issue taxonomy,Klasifikasi baku atas jenis-jenis masalah hukum yang dialami masyarakat
+sistem pakar,expert system,Program yang meniru penalaran ahli untuk memberi arahan atas kasus tertentu
+desain hukum,legal design,Penerapan desain berpusat pada manusia pada dokumen dan layanan hukum
+bahasa sederhana,plain language,Gaya penulisan hukum yang jelas dan dapat dipahami warga awam
+pengajuan elektronik,e-filing,Pengiriman berkas perkara atau dokumen resmi secara elektronik
+tanda tangan elektronik,electronic signature,Tanda tangan digital yang sah untuk dokumen elektronik
+manajemen perkara,case management,Pengelolaan jadwal dokumen dan perkembangan suatu perkara
+klinik hukum,law clinic,Unit praktik hukum di fakultas hukum yang melayani masyarakat dengan supervisi dosen
+riset hukum berbantuan komputer,computer-assisted legal research,Pencarian dan analisis bahan hukum dengan perangkat lunak
+ekstraksi pengetahuan hukum,legal knowledge extraction,Pengambilan informasi terstruktur dari teks hukum tidak terstruktur
+pemrosesan bahasa alami hukum,legal NLP,Pemrosesan bahasa alami yang diterapkan pada teks hukum
+telematika hukum,legal telematics,Bidang hukum mengenai teknologi informasi dan komunikasi
+perlindungan data pribadi,personal data protection,Aturan dan praktik menjaga data pribadi dari penyalahgunaan
+keadilan prediktif,predictive justice,Penggunaan statistik atau AI untuk memperkirakan hasil perkara
+penyelesaian sengketa daring,online dispute resolution (ODR),Penyelesaian sengketa melalui platform daring tanpa tatap muka penuh
+kontrak pintar,smart contract,Kontrak yang sebagian ketentuannya dieksekusi otomatis oleh kode
+verifikasi identitas digital,digital identity verification,Pembuktian identitas seseorang secara elektronik
+arsip hukum terbuka,open legal data,Data dan putusan hukum yang diterbitkan terbuka untuk dipakai ulang

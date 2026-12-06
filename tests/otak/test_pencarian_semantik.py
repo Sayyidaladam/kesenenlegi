@@ -1,0 +1,89 @@
+"""Uji pencarian semantik korpus otak/.
+
+Bagian pembangun dokumen berjalan murni Python (cakupan korpus).
+Bagian embedding berjalan bila fastembed tersedia (venv semantik
+lokal); tanpa fastembed bagian itu dilewati dengan pesan jelas,
+karena model tidak dipasang di CI pemeriksa berkas.
+
+Jalankan: python3 tests/otak/test_pencarian_semantik.py
+"""
+import csv
+import sys
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(AKAR / "otak"))
+from pencarian_semantik import muat_dokumen_otak  # noqa: E402
+
+
+def uji_cakupan():
+    dokumen = muat_dokumen_otak()
+    ids = {d["id"] for d in dokumen}
+    gagal = []
+    for nama, kolom in (("peraturan.csv", "id_peraturan"),
+                        ("pasal.csv", "id_pasal"),
+                        ("putusan.csv", "id_putusan")):
+        with (AKAR / "otak" / nama).open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r[kolom] not in ids:
+                    gagal.append(f"{r[kolom]} tidak ada di dokumen")
+    konsep = list((AKAR / "otak" / "konsep").glob("*.md"))
+    n_konsep = sum(1 for d in dokumen if d["jenis"] == "konsep")
+    if n_konsep != len(konsep):
+        gagal.append(f"konsep {n_konsep} != berkas {len(konsep)}")
+    for d in dokumen:
+        if not d["teks"].strip():
+            gagal.append(f"dokumen kosong: {d['id']}")
+    return gagal
+
+
+KUERI_UJI = [
+    ("bunga pinjaman online dibatasi surat edaran OJK",
+     {"SEOJK-19-2025-XIV", "POJK-40-2024-140-3",
+      "batas-manfaat-ekonomi-seojk"}),
+    ("pengemudi ojol disebut mitra padahal algoritma mengatur "
+     "order dan suspend akun",
+     {"PERPRES-27-2026-16", "UU-27-2026-102-2-4"}),
+    ("cucu menggantikan ayahnya yang meninggal sebelum kakek "
+     "dalam pembagian waris",
+     {"KHI-185-2", "ahli-waris-pengganti-185"}),
+    ("data SLIK saya salah tapi tetap dipakai bank lain selama "
+     "proses koreksi",
+     {"POJK-18-2017-22-26", "POJK-18-2017-18",
+      "slik-data-disengketakan"}),
+    ("kontrak kerja waktu tertentu diperpanjang sampai lima tahun",
+     {"PP-35-2021-8", "UU-27-2026-82-2"}),
+    ("anak hasil nikah siri tanpa isbat mendapat wasiat wajibah",
+     {"SEMA-3-2023", "KHI-209-1"}),
+]
+
+
+def uji_kueri():
+    try:
+        from pencarian_semantik import PencarianOtak
+        pencarian = PencarianOtak()
+    except Exception as e:  # fastembed/model tidak tersedia
+        print(f"lewati uji kueri semantik: {e}")
+        return []
+    gagal = []
+    for kueri, harap in KUERI_UJI:
+        hasil = pencarian.cari(kueri, k=3)
+        ids = [h["id"] for h in hasil]
+        status = "OK" if harap & set(ids) else "GAGAL"
+        print(f"{status} {kueri[:45]}... -> {ids}")
+        if status == "GAGAL":
+            gagal.append(f"kueri {kueri!r}: {ids} tidak memuat {harap}")
+    return gagal
+
+
+def main():
+    gagal = uji_cakupan() + uji_kueri()
+    if gagal:
+        print("\n".join(f"GAGAL: {g}" for g in gagal))
+        return 1
+    print("semua uji pencarian semantik lulus")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

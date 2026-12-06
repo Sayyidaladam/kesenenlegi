@@ -28,6 +28,25 @@ baru.
 | `putusan.csv` | Satu baris per putusan/SEMA: amar ringkas, pasal yang ditafsir, nilai preseden | `id_putusan` |
 | `konsep/*.md` | Catatan konsep/kaidah dengan wikilink ke kode taksonomi, pasal, dan temuan | slug berkas |
 
+## Pencarian semantik
+
+[`pencarian_semantik.py`](pencarian_semantik.py) memperluas indeks
+semantik taksonomi ke korpus ini: setiap baris peraturan, pasal,
+putusan, dan catatan konsep menjadi satu dokumen yang di-embedding
+lokal (fastembed/ONNX, tanpa API eksternal). Kueri berupa cerita
+warga atau hipotesis celah menghasilkan peringkat dokumen beserta
+kode temuan register yang tertaut:
+
+```bash
+python3 otak/pencarian_semantik.py "pengemudi ojol disebut mitra padahal algoritma mengatur order"
+python3 tests/otak/test_pencarian_semantik.py
+```
+
+Ini alat bantu deteksi, bukan penetapan otomatis: pada hold-out v3
+pencocok semantik taksonomi mencapai tepat-1 13/26 (50%) dan bidang
+benar dalam tiga teratas 21/26 (81%). Peringkat hasil wajib
+diverifikasi terhadap teks resmi sebelum dipakai menyusun temuan.
+
 ## Aturan penautan (dijaga pemeriksa CI)
 
 - Setiap `id_pasal` menunjuk `id_peraturan` yang ada; setiap pasal

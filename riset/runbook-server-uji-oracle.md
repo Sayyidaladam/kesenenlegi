@@ -52,25 +52,20 @@ sehingga tidak dapat diwakilkan.
 
 ## Bagian Muse (sesudah IP diterima)
 
-1. SSH ke instance (pengguna `ubuntu`), perbarui sistem, pasang
-   Docker Engine dan Docker Compose.
-2. Buka port 80/443 pada security list VCN dan firewall host.
-3. Buat volume cadangan persisten dan jalankan Docassemble:
+1. SSH ke instance (pengguna `ubuntu`) dan jalankan skrip pemasangan
+   satu perintah dari repo:
 
    ```
-   docker volume create dabackup
-   docker run -d --restart always --stop-timeout 600 \
-     -p 80:80 -p 443:443 \
-     -v dabackup:/usr/share/docassemble/backup \
-     --env DAHOSTNAME=uji-kesenenlegi.duckdns.org \
-     --env DAHTTPS=true \
-     jhpyle/docassemble
+   bash scripts/pasang-server-uji.sh uji-kesenenlegi.duckdns.org
    ```
 
-   Bila image arm64 resmi tidak tersedia untuk versi terbaru:
-   bangun image dari `jhpyle/docassemble-os` lalu `jhpyle/docassemble`
-   di server (Ampere 4 OCPU; perkirakan 30–90 menit), lalu jalankan
-   perintah yang sama dengan image hasil bangun.
+   Skrip itu memperbarui sistem, memasang Docker, membuka port
+   80/443 pada firewall host, membuat volume cadangan `dabackup`,
+   menarik image `jhpyle/docassemble` (atau membangunnya sendiri
+   dari `jhpyle/docassemble-os` + `jhpyle/docassemble` bila image
+   arm64 resmi tidak tersedia; perkirakan 30–90 menit di Ampere),
+   menjalankan kontainer dengan HTTPS dan zona waktu Asia/Jakarta,
+   lalu menunggu sampai server menjawab.
 4. Selesaikan penyiapan awal Docassemble: buat akun administrator
    (kata sandi kuat disimpan pengguna di pengelola kata sandi),
    matikan pendaftaran publik, atur zona waktu Asia/Jakarta.

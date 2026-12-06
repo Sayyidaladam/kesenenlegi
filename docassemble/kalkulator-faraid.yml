@@ -337,7 +337,7 @@ code: |
 
   def _hitung_inti_faraid(suami, istri, ayah, ibu, anak_lk, anak_pr, kakek,
                     nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
-                    mode_kakek="syafii"):
+                    mode_kakek="syafii", radd_pasangan=False):
       F = Fraction
       ada_anak = (anak_lk + anak_pr) > 0
       ada_anak_lk = anak_lk > 0
@@ -509,21 +509,28 @@ code: |
           catatan.append("Terjadi 'aul: jumlah bagian tetap melebihi harta, sehingga asal masalah dinaikkan dan setiap bagian dikurangi sebanding.")
           sisa = F(0)
       elif sisa > 0:
-          kunci_radd = [k for k in shares if k not in ("suami", "istri")]
+          if radd_pasangan:
+              kunci_radd = list(shares.keys())
+          else:
+              kunci_radd = [k for k in shares if k not in ("suami", "istri")]
           if kunci_radd:
               dasar = sum(shares[k] for k in kunci_radd)
               for k in kunci_radd:
                   shares[k] += sisa * shares[k] / dasar
                   alasan[k] = alasan.get(k, "") + "; ditambah radd (pengembalian sisa)"
-              catatan.append("Terjadi radd: sisa harta dikembalikan kepada ahli waris bagian tetap sebanding bagian mereka; pasangan tidak menerima radd.")
+              if radd_pasangan:
+                  catatan.append("Terjadi radd menurut Pasal 193 KHI: sisa harta dibagi berimbang di antara ahli waris bagian tetap (dzawil furud), termasuk pasangan.")
+              else:
+                  catatan.append("Terjadi radd: sisa harta dikembalikan kepada ahli waris bagian tetap sebanding bagian mereka; pasangan tidak menerima radd (jumhur).")
           else:
-              for k in ("suami", "istri"):
-                  if k in shares:
-                      shares[k] += sisa
-                      alasan[k] = alasan.get(k, "") + "; sisa kembali kepada pasangan karena tidak ada ahli waris lain"
+              shares["baitul_mal"] = sisa
+              alasan["baitul_mal"] = "sisa harta masuk baitul mal karena tidak ada ahli waris lain dan pasangan tidak menerima radd (jumhur)"
+              catatan.append("Hanya pasangan yang tersisa sebagai ahli waris bagian tetap: pasangan menerima fardnya dan sisa harta masuk baitul mal (jumhur). Mode KHI menerapkan Pasal 193 KHI, yang membagi sisa berimbang di antara dzawil furud termasuk pasangan.")
           sisa = F(0)
 
       per_orang = {}
+      if "baitul_mal" in shares:
+          per_orang["baitul_mal"] = shares["baitul_mal"]
       for tunggal in ("suami", "ayah", "ibu", "kakek"):
           if tunggal in shares:
               per_orang[tunggal] = shares[tunggal]
@@ -574,7 +581,8 @@ code: |
       if not mode_khi:
           hasil = _hitung_inti_faraid(suami, istri, ayah, ibu, anak_lk, anak_pr,
                                       kakek, nenek_ibu, nenek_ayah,
-                                      sdra_lk, sdra_pr, seibu, mode_kakek)
+                                      sdra_lk, sdra_pr, seibu, mode_kakek,
+                                      radd_pasangan=False)
           hasil["pengganti"] = []
           return hasil
       if ww < 0 or ww > F(1, 3):
@@ -593,7 +601,8 @@ code: |
                                  anak_lk_hidup + len(pengganti_lk),
                                  anak_pr_hidup + len(pengganti_pr),
                                  kakek, nenek_ibu, nenek_ayah,
-                                 sdra_lk, sdra_pr, seibu, mode_kakek)
+                                 sdra_lk, sdra_pr, seibu, mode_kakek,
+                                 radd_pasangan=True)
       shares = dict(inti["kelompok"])
       alasan = dict(inti["alasan"])
       pengganti = []
@@ -647,6 +656,8 @@ code: |
                   alasan[kunci] = "ahli waris pengganti Pasal 185 KHI, menggantikan " + label_dari + " yang meninggal lebih dulu"
           catatan_khi.append("Ahli waris pengganti (Pasal 185 KHI): cucu menggantikan kedudukan anak pewaris yang meninggal lebih dulu; di dalam stirps cucu berbagi 2:1 (hanya cucu perempuan dibagi rata).")
       per_orang = {}
+      if "baitul_mal" in shares:
+          per_orang["baitul_mal"] = shares["baitul_mal"]
       for tunggal in ("suami", "ayah", "ibu", "kakek"):
           if tunggal in shares:
               per_orang[tunggal] = shares[tunggal]
@@ -699,11 +710,12 @@ code: |
       "pengganti_anak_laki": "Cucu pengganti anak laki-laki",
       "pengganti_anak_perempuan": "Cucu pengganti anak perempuan",
       "wasiat_wajibah": "Wasiat wajibah (Pasal 209 KHI)",
+      "baitul_mal": "Baitul mal",
   }
   URUTAN = ["suami", "istri", "ayah", "ibu", "anak_laki", "anak_perempuan",
             "pengganti_anak_laki", "pengganti_anak_perempuan",
             "kakek", "nenek", "saudara_laki_kandung",
-            "saudara_perempuan_kandung", "saudara_seibu", "wasiat_wajibah"]
+            "saudara_perempuan_kandung", "saudara_seibu", "baitul_mal", "wasiat_wajibah"]
 
   def rp(nilai):
       return "Rp" + format(int(round(nilai)), ",").replace(",", ".")

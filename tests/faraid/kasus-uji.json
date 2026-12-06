@@ -797,26 +797,26 @@
     ]
    },
    "hasil_kelompok": {
-    "istri": "1/8",
-    "ibu": "7/40",
-    "anak_perempuan": "7/20",
-    "pengganti_anak_perempuan": "7/20"
+    "istri": "3/23",
+    "ibu": "4/23",
+    "anak_perempuan": "8/23",
+    "pengganti_anak_perempuan": "8/23"
    },
    "hasil_per_orang": {
-    "istri": "1/8",
-    "ibu": "7/40",
-    "anak_perempuan": "7/20"
+    "istri": "3/23",
+    "ibu": "4/23",
+    "anak_perempuan": "8/23"
    },
    "hasil_pengganti": [
     {
      "dari": "anak_perempuan",
-     "bagian": "7/20",
-     "cucu_laki": "7/30",
-     "cucu_perempuan": "7/60"
+     "bagian": "8/23",
+     "cucu_laki": "16/69",
+     "cucu_perempuan": "8/69"
     }
    ],
-   "asal_masalah": 120,
-   "catatan": "Dua anak perempuan efektif: 2/3, lalu radd 1/24 ke ibu dan anak perempuan; per anak perempuan 7/20."
+   "asal_masalah": 69,
+   "catatan": "Dua anak perempuan efektif: fard total 23/24, sisa 1/24 diradd menurut Pasal 193 KHI berimbang di antara dzawil furud termasuk istri; per anak perempuan 8/23."
   },
   {
    "id": "K05",
@@ -851,17 +851,17 @@
     "penerima_wasiat_wajibah": 2
    },
    "hasil_kelompok": {
-    "suami": "5/24",
-    "anak_perempuan": "5/8",
+    "suami": "5/18",
+    "anak_perempuan": "5/9",
     "wasiat_wajibah": "1/6"
    },
    "hasil_per_orang": {
-    "suami": "5/24",
-    "anak_perempuan": "5/8",
+    "suami": "5/18",
+    "anak_perempuan": "5/9",
     "wasiat_wajibah": "1/12"
    },
-   "asal_masalah": 24,
-   "catatan": "Faraid dari 5/6: suami 1/4 dan anak perempuan 3/4 (fard + radd), lalu diskalakan."
+   "asal_masalah": 36,
+   "catatan": "Faraid dari 5/6: suami 1/4 dan anak perempuan 1/2, sisa 1/4 diradd menurut Pasal 193 KHI (suami 1/3, anak perempuan 2/3), lalu diskalakan."
   },
   {
    "id": "K07",
@@ -967,6 +967,94 @@
    ],
    "asal_masalah": 4,
    "catatan": "Faraid 3/4 setelah wasiat wajibah 1/4; di dalamnya stirps dibatasi seperti K02."
+  },
+  {
+   "id": "R01",
+   "nama": "Radd fikih: istri saja, sisa ke baitul mal (jumhur)",
+   "ahli_waris": {
+    "istri": 1
+   },
+   "hasil_kelompok": {
+    "istri": "1/4",
+    "baitul_mal": "3/4"
+   },
+   "hasil_per_orang": {
+    "istri": "1/4",
+    "baitul_mal": "3/4"
+   },
+   "asal_masalah": 4,
+   "catatan": "Jumhur: pasangan tidak menerima radd; tanpa ahli waris lain sisa masuk baitul mal."
+  },
+  {
+   "id": "R02",
+   "nama": "Radd fikih: suami saja, sisa ke baitul mal (jumhur)",
+   "ahli_waris": {
+    "suami": 1
+   },
+   "hasil_kelompok": {
+    "suami": "1/2",
+    "baitul_mal": "1/2"
+   },
+   "hasil_per_orang": {
+    "suami": "1/2",
+    "baitul_mal": "1/2"
+   },
+   "asal_masalah": 2,
+   "catatan": "Suami menerima fard 1/2; sisa 1/2 masuk baitul mal."
+  },
+  {
+   "id": "R03",
+   "nama": "Radd KHI Pasal 193: istri dan ibu berbagi sisa berimbang",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "ibu": 1
+   },
+   "hasil_kelompok": {
+    "istri": "3/7",
+    "ibu": "4/7"
+   },
+   "hasil_per_orang": {
+    "istri": "3/7",
+    "ibu": "4/7"
+   },
+   "asal_masalah": 7,
+   "catatan": "Fard 1/4 + 1/3 = 7/12; sisa 5/12 dibagi berimbang di antara dzawil furud termasuk istri (Pasal 193 KHI). Bandingkan F20 mode fikih: istri 1/4, ibu 3/4."
+  },
+  {
+   "id": "R04",
+   "nama": "Radd KHI Pasal 193: suami saja menerima seluruh harta",
+   "mode_khi": true,
+   "ahli_waris": {
+    "suami": 1
+   },
+   "hasil_kelompok": {
+    "suami": "1"
+   },
+   "hasil_per_orang": {
+    "suami": "1"
+   },
+   "asal_masalah": 1,
+   "catatan": "Satu-satunya dzawil furud menerima fard dan seluruh radd menurut Pasal 193 KHI. Bandingkan R02 mode fikih."
+  },
+  {
+   "id": "R05",
+   "nama": "Radd KHI Pasal 193: istri dan anak perempuan",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "anak_perempuan": 1
+   },
+   "hasil_kelompok": {
+    "istri": "1/5",
+    "anak_perempuan": "4/5"
+   },
+   "hasil_per_orang": {
+    "istri": "1/5",
+    "anak_perempuan": "4/5"
+   },
+   "asal_masalah": 5,
+   "catatan": "Fard 1/8 + 1/2 = 5/8; sisa 3/8 dibagi berimbang termasuk istri. Bandingkan F06 mode fikih: istri 1/8, anak perempuan 7/8."
   }
  ],
  "keterangan": "Kasus uji kalkulator faraid legal-tech-lab. Semua pecahan adalah bagian dari harta warisan bersih (setelah biaya jenazah, utang, dan wasiat maksimal sepertiga). Nilai hasil_kelompok adalah total untuk kelompok ahli waris; hasil_per_orang adalah bagian tiap orang dalam kelompok itu. Kasus F01-F22 memakai mode kakek hanafi (bawaan), S01-S12 memakai mode syafii (muqasamah).",

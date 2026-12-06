@@ -38,6 +38,9 @@ for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
             "otak/README.md", "otak/peraturan.csv", "otak/pasal.csv",
             "otak/putusan.csv", "otak/pencarian_semantik.py",
             "tests/otak/test_pencarian_semantik.py",
+            "tests/otak/korpus_holdout_kueri.json",
+            "tests/otak/uji_holdout_kueri.py",
+            "riset/holdout-pencarian-otak.md",
             "kajian-celah/temuan-celah.csv",
             ".github/workflows/validate.yml"] + INTERVIEWS + PACKAGE_FILES:
     if not (ROOT / rel).is_file():

@@ -65,7 +65,7 @@ bercerita?
 |---|---|---|---|---|---|
 | KEL-01-01 | Cerai talak | Pengadilan Agama (bagi Muslim) / Pengadilan Negeri | cerai talak; suami ingin menceraikan; ikrar talak; permohonan talak |  |  |
 | KEL-01-02 | Cerai gugat | Pengadilan Agama (bagi Muslim) / Pengadilan Negeri | cerai gugat; istri menggugat cerai; ingin bercerai; mau cerai |  |  |
-| WAR-01-01 | Penetapan ahli waris | Pengadilan Agama | penetapan ahli waris; siapa ahli waris; surat keterangan waris; ahli waris siapa |  |  |
+| WAR-01-01 | Penetapan ahli waris | Pengadilan Agama (Muslim) / Pengadilan Negeri atau notaris (non-Muslim) | penetapan ahli waris; siapa ahli waris; surat keterangan waris; ahli waris siapa |  |  |
 | WAR-01-02 | Perhitungan bagian faraid | Pengadilan Agama / konsultasi | faraid; bagian waris islam; hitung warisan; menghitung waris; pembagian faraid |  |  |
 | TAN-01-01 | Sertifikat tumpang tindih | BPN / Pengadilan Negeri / PTUN | sertifikat tumpang tindih; tumpang tindih; sertifikat ganda; shm dobel; sertifikat dobel |  |  |
 | TAN-01-02 | Pendaftaran & balik nama | BPN / PPAT | balik nama sertifikat; ajb; pendaftaran tanah; balik nama shm |  |  |
@@ -75,7 +75,7 @@ bercerita?
 | KON-01-02 | Jasa tidak sesuai | BPSK / Pengadilan Negeri | jasa mengecewakan; jasa tidak sesuai janji; bengkel merusak; layanan buruk |  |  |
 | USA-01-01 | Pendirian PT/CV | Notaris / AHU / OSS | mendirikan pt; buat cv; akta pendirian; nib; pendirian perusahaan |  |  |
 | USA-01-02 | Perubahan anggaran dasar & RUPS | Notaris / AHU / Pengadilan Negeri | rups; perubahan direksi; anggaran dasar; sengketa pemegang saham |  |  |
-| KEU-01-01 | Kredit macet & restrukturisasi | Bank / OJK / Pengadilan Negeri | kredit macet; kpr bermasalah; restrukturisasi kredit; cicilan menunggak |  |  |
+| KEU-01-01 | Kredit macet & restrukturisasi | Bank / LAPS SJK / Pengadilan Negeri (OJK: kanal pengaduan) | kredit macet; kpr bermasalah; restrukturisasi kredit; cicilan menunggak |  |  |
 | KEU-01-02 | Lelang jaminan | KPKNL / Pengadilan Negeri | lelang rumah; eksekusi hak tanggungan; rumah dilelang bank; lelang jaminan |  |  |
 | PID-01-01 | Pencurian & perampokan | Kepolisian / Pengadilan Negeri | pencurian; kemalingan; perampokan; jambret; motor hilang dicuri |  |  |
 | PID-01-02 | Penganiayaan & kekerasan | Kepolisian / Pengadilan Negeri | penganiayaan; dipukul; pengeroyokan; kekerasan fisik; dikeroyok |  |  |
@@ -85,9 +85,9 @@ bercerita?
 | TUN-01-02 | Perizinan & sanksi administratif | PTUN / instansi pemberi izin | izin ditolak; sanksi administratif; penutupan usaha; izin dibekukan |  |  |
 | LING-01-01 | Pencemaran air & udara | DLH / Pengadilan Negeri / PTUN | pencemaran sungai; limbah pabrik; membuang limbah; polusi udara; air tercemar |  |  |
 | LING-01-02 | Kerusakan lingkungan | DLH / Pengadilan Negeri | kerusakan lingkungan; banjir akibat tambang; longsor; lahan rusak |  |  |
-| DIG-01-01 | Kebocoran data pribadi | Lembaga PDP / Kepolisian / Pengadilan Negeri | data pribadi bocor; data bocor; bocor; kebocoran data; data pribadi disebar |  |  |
+| DIG-01-01 | Kebocoran data pribadi | Kementerian Komunikasi dan Digital (pengawasan transisi) / Kepolisian / Pengadilan Negeri | data pribadi bocor; data bocor; kebocoran data; data saya bocor |  |  |
 | DIG-01-02 | Penyalahgunaan data & doxing | Kepolisian / Pengadilan Negeri | doxing; dipakai pinjol; data dipakai pinjol; ktp dipakai orang; data disalahgunakan |  |  |
-| KES-01-01 | Malpraktik | MKDKI / Pengadilan Negeri / Kepolisian | malpraktik; salah diagnosis; operasi gagal; kelalaian dokter |  |  |
+| KES-01-01 | Malpraktik | Majelis Disiplin Profesi (Konsil Kesehatan Indonesia) / Pengadilan Negeri / Kepolisian | malpraktik; salah diagnosis; operasi gagal; kelalaian dokter |  |  |
 | KES-01-02 | Persetujuan tindakan medis | Rumah sakit / Pengadilan Negeri | informed consent; tindakan tanpa persetujuan; rekam medis; persetujuan operasi |  |  |
 
 ### A3. Uji klasifikasi cerita
@@ -117,24 +117,39 @@ redaksi yang terasa mengancam bagi pencari bantuan hukum?
 ## Bagian B — Validasi mode KHI kalkulator faraid
 
 Setiap keputusan di bawah ini adalah titik di mana KHI atau praktik
-tidak merinci satu jawaban tunggal. Lab memilih satu kaidah hitung;
-validator diminta menilai apakah kaidah itu sesuai praktik Pengadilan
-Agama dan memberi alternatif bila tidak.
+tidak merinci satu jawaban tunggal. Peninjauan AI putaran 1
+(`validasi-ai.md`) sudah menyelesaikan yang dapat diputus dari teks
+pasal, SEMA, dan yurisprudensi — cabang anak luar kawin, saringan
+Pasal 171 huruf c/173, keponakan SEMA 3/2015, plafon wasiat Pasal
+195 ayat (2)/201, dan pembagian internal stirps 2:1 — sehingga
+pertanyaan di bawah dipersempit ke hal-hal yang benar-benar
+memerlukan penilaian praktik Pengadilan Agama.
 
 ### KHI-1. Batas ahli waris pengganti (Pasal 185 ayat 2)
 
 Kaidah lab: anak yang meninggal lebih dulu dianggap hidup dalam
-hitungan inti; stirps menerima bagian per orang anak itu, **dibatasi
-bagian per orang terkecil di antara anak kandung yang masih hidup**;
-kelebihan di atas batas dibagikan sebanding kepada ahli waris lain.
-Bila tidak ada anak kandung yang hidup, batas tidak berlaku.
+hitungan inti; stirps menerima bagian per orang anak itu. Untuk
+batas Pasal 185 ayat (2), peninjauan AI menemukan **tiga mekanika**
+yang sama-sama dapat dipertahankan dari teks dan putusan, dan
+kalkulator menyediakan ketiganya:
 
-Pertanyaan: pembanding batas mana yang dipakai praktik Anda — bagian
-per orang terkecil anak kandung hidup, bagian anak yang diganti
-sendiri, atau pembanding lain? Bagaimana bila stirps berasal dari
-anak perempuan dan anak kandung yang hidup hanya anak laki-laki?
+1. **Pembanding terkecil** (bawaan): stirps dibatasi bagian per
+   orang terkecil anak kandung yang hidup; kelebihan dibagikan
+   sebanding kepada ahli waris lain.
+2. **Hitung ulang**: stirps dihitung sebagai satu satuan anak
+   perempuan dalam pembagian (pola PA Manado 172/Pdt.G/2015).
+3. **Derajat yang diganti**: stirps menerima bagian penuh anak yang
+   diganti.
 
-**K10 — Batas pengganti dan wasiat wajibah sekaligus** (asal masalah 4): anak_perempuan 1/2, pengganti_anak_laki 1/4, wasiat_wajibah 1/4. Faraid 3/4 setelah wasiat wajibah 1/4; di dalamnya stirps dibatasi seperti K02.
+Contoh angka yang sama (1 anak perempuan hidup; stirps anak
+laki-laki berisi 2 cucu laki-laki): mekanika 1 memberi stirps 1/3
+(K02), mekanika 2 memberi 1/2 (K02b), mekanika 3 memberi 2/3 (K02c).
+
+Pertanyaan: mekanika mana yang dipakai praktik Anda, dan ke mana
+kelebihan di atas batas dibagikan? Bagaimana bila stirps berasal
+dari anak perempuan dan anak kandung yang hidup hanya anak
+laki-laki? Apakah jalur asabah bagi cucu laki-laki dari anak
+laki-laki pernah dipilih menggantikan jalur pengganti?
 
 Skor: ___/5 · Catatan: ___________________________________________
 
@@ -154,29 +169,42 @@ Skor: ___/5 · Catatan: ___________________________________________
 
 ### KHI-3. Wasiat wajibah (Pasal 209)
 
-Kaidah lab: wawancara menawarkan porsi 1/3, 1/4, 1/6, atau 1/8 dari
-harta bersih; wasiat wajibah bersama wasiat biasa tidak boleh
-melebihi sepertiga; jumlahnya diambil sebelum faraid.
+Kaidah lab v0.3: besaran usulan adalah bagian setara ahli waris
+sederajat (seandainya penerima adalah anak kandung/orang tua/
+pasangan/saudara perempuan), dibatasi total wasiat wajibah sepertiga;
+gabungan dengan wasiat biasa dibatasi sepertiga kecuali semua ahli
+waris menyetujui (Pasal 195 ayat (2)), dan tanpa persetujuan
+dilaksanakan sampai sepertiga (Pasal 201). Penerima mencakup anak
+angkat, orang tua angkat, keluarga beda agama, anak siri, dan
+keponakan perempuan. Bila penerima sudah menerima wasiat biasa,
+bacaan harfiah Pasal 209 menggugurkan wasiat wajibah (bacaan top-up
+ditandai belum terverifikasi).
 
-Pertanyaan: (a) faktor apa yang menentukan besar wasiat wajibah dalam
-praktik (lama pengasuhan, kebutuhan, kontribusi)? (b) Apakah batas
-sepertiga dihitung gabungan dengan wasiat biasa? (c) Bila penerima
-lebih dari satu, bagaimana pembagiannya?
+Pertanyaan: (a) faktor apa yang menentukan besar wasiat wajibah
+dalam praktik (lama pengasuhan, kebutuhan, kontribusi) — apakah
+usulan setara sederajat masuk akal sebagai titik awal? (b) Bila
+penerima sudah menerima wasiat biasa sebagian, apakah wasiat
+wajibah gugur atau ditambah sampai plafon (top-up)? (c) Bila
+penerima lebih dari satu dan berbeda jenis, bagaimana pembagiannya?
 
-**K05 — Wasiat wajibah sepertiga untuk anak angkat (Pasal 209)** (asal masalah 12): istri 1/12, anak_laki 7/12, wasiat_wajibah 1/3. Wasiat wajibah 1/3 diambil sebelum faraid; faraid dihitung dari 2/3 sisa.
+**K24 — Wasiat wajibah anak angkat terhitung setara sederajat** (asal masalah 192): istri 17/192, anak_laki 119/192, wasiat_wajibah 7/24. Bandingkan K05 (fraksi manual 1/3).
 
 Skor: ___/5 · Catatan: ___________________________________________
 
 ### KHI-4. Anak luar kawin (Pasal 186)
 
-Kaidah lab: anak luar kawin dihitung sebagai anak hanya bila pewaris
-perempuan; bila pewaris laki-laki, tidak dihitung dan dicatat sebagai
-terhalang beserta alasannya.
+Kaidah lab v0.3 bercabang: dari pewaris perempuan selalu anak
+(Pasal 186); dari pewaris laki-laki — perkawinan tercatat/sudah
+isbat berarti anak sah (K13), nikah siri tanpa isbat menjadi
+penerima wasiat wajibah (SEMA 3/2023; K11), anak hasil zina bukan
+ahli waris ayah dengan jalur wasiat wajibah (Fatwa MUI 11/2012;
+K12), dan hubungan darah terbukti ditandai perlu penetapan
+Pengadilan Agama tanpa dihitung (K14).
 
-Pertanyaan: bagaimana praktik Anda memperlakukan anak yang lahir di
-luar perkawinan tercatat tetapi diakui ayahnya, terutama setelah
-Putusan MK 46/PUU-VIII/2010? Perlukah kalkulator membedakan
-"diakui" dan "tidak diakui"?
+Pertanyaan: untuk cabang terakhir, apakah Putusan MK
+46/PUU-VIII/2010 dalam praktik Anda memberi bagian faraid, hanya
+hubungan perdata, atau wasiat wajibah? Syarat pembuktian apa yang
+diterima (DNA, pengakuan, penetapan asal-usul anak)?
 
 Skor: ___/5 · Catatan: ___________________________________________
 
@@ -188,21 +216,29 @@ mengikuti Pasal 193 (pasangan ikut berbagi sisa berimbang).
 
 **R05 — Radd KHI Pasal 193: istri dan anak perempuan** (asal masalah 5): istri 1/5, anak_perempuan 4/5. Fard 1/8 + 1/2 = 5/8; sisa 3/8 dibagi berimbang termasuk istri. Bandingkan F06 mode fikih: istri 1/8, anak perempuan 7/8.
 
-Pertanyaan: dalam praktik Pengadilan Agama, apakah pasangan ikut
-menerima radd? Bila sisa hanya menyisakan pasangan, apakah harta
-diberikan seluruhnya ke pasangan atau sebagian ke baitul mal/Baznas?
+Pertanyaan: bacaan tekstual lab memberi radd ke pasangan, tetapi
+putusan terbelah (sebagian PA memberi, PA Banjarmasin
+230/Pdt.P/2013/PA.Bjm tidak). Bagaimana praktik di wilayah Anda,
+termasuk bila hanya pasangan yang tersisa (R04/R06: seluruh harta
+ke pasangan, atau sebagian ke Baitul Mal menurut Pasal 191)?
 
 Skor: ___/5 · Catatan: ___________________________________________
 
 ### KHI-6. Harta bersama dan urutan penyelesaian
 
-Kaidah lab: separuh harta bersama dikeluarkan untuk pasangan yang
-hidup lebih lama sebelum faraid (Pasal 96–97); urutan penyelesaian:
-jenazah, utang, wasiat (maksimal sepertiga), lalu faraid.
+Kaidah lab v0.3: separuh harta bersama dikeluarkan untuk pasangan
+yang hidup lebih lama sebelum faraid (Pasal 96 ayat (1); poligami
+per rumah tangga menurut Pasal 190; perjanjian pisah harta
+menghapus pemisahan); urutan penyelesaian mengikuti Pasal 171
+huruf e: keperluan pewaris selama sakit, jenazah, utang, pemberian
+untuk kerabat, wasiat/wasiat wajibah (maksimal sepertiga kecuali
+disetujui), lalu faraid. Hibah orang tua kepada anak hanya memicu
+peringatan Pasal 211.
 
 Pertanyaan: adakah urutan atau komponen yang kurang (mis. biaya
-pengurusan penetapan ahli waris, utang kepada ahli waris, hibah yang
-sudah diberikan semasa hidup)?
+pengurusan penetapan ahli waris, utang kepada ahli waris)? Bagaimana
+praktik memperhitungkan hibah Pasal 211 — kapan hibah dihitung
+sebagai warisan dan bagaimana mekanikanya?
 
 Skor: ___/5 · Catatan: ___________________________________________
 

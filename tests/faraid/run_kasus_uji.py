@@ -6,7 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from faraid_reference import hitung
+from faraid_reference import hitung, pisah_harta_bersama
 
 
 def parse(s):
@@ -50,6 +50,20 @@ def main():
         print(f"[{status}] {kasus['id']} {kasus['nama']}")
         for m in masalah:
             print(f"       {m}")
+    # Uji pemisahan harta bersama (Pasal 96 ayat (1) dan 190 KHI).
+    uji_hb = [
+        ("monogami", [100], 40, False, Fraction(50), Fraction(90)),
+        ("poligami dua rumah tangga", [100, 60], 40, False, Fraction(80), Fraction(120)),
+        ("perjanjian pisah harta", [100], 40, True, Fraction(0), Fraction(140)),
+    ]
+    for nama, rt, bawaan, pisah, harap_pasangan, harap_warisan in uji_hb:
+        pasangan, warisan = pisah_harta_bersama(rt, bawaan, pisah)
+        ok = pasangan == harap_pasangan and warisan == harap_warisan
+        if not ok:
+            gagal += 1
+        print(f"[{'OK ' if ok else 'GAGAL'}] harta bersama {nama}: "
+              f"pasangan {pasangan}, warisan {warisan}")
+
     print(f"\n{len(data['kasus']) - gagal}/{len(data['kasus'])} kasus lulus")
     return 1 if gagal else 0
 

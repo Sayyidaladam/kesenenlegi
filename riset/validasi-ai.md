@@ -151,7 +151,77 @@ sama.
 
 ## Temuan mode KHI
 
-Audit mode KHI berjalan bersamaan dengan peninjauan taksonomi;
-hasilnya dicatat pada pembaruan dokumen ini dan menjadi masukan
-langsung untuk enam titik keputusan KHI-1 s.d. KHI-6 pada paket
-validasi praktisi.
+Audit adversarial mode KHI v0.2 mencocokkan kaidah lab dengan bunyi
+Pasal 171, 173, 185, 186, 193, 195, 201, dan 209 KHI, Putusan MK
+46/PUU-VIII/2010, SEMA 2/1994, SEMA 3/2015, SEMA 3/2023, Fatwa MUI
+11/2012, dan yurisprudensi wasiat wajibah. Temuan kritisnya bukan
+aritmetika, melainkan cabang hukum yang belum dimodelkan:
+
+1. **Anak luar kawin biner.** Kaidah lama hanya membedakan pewaris
+   perempuan/laki-laki. Cabang yang hilang: anak siri yang dapat
+   diisbatkan (anak sah), anak siri penerima wasiat wajibah
+   (SEMA 3/2023), anak yang hubungan darahnya terbukti
+   (MK 46/2010, akibat kewarisannya terbelah), dan anak zina dengan
+   jalur wasiat wajibah (Fatwa MUI 11/2012).
+2. **Wasiat wajibah terlalu sempit dan saringan ahli waris hilang.**
+   Penerima dibatasi teks Pasal 209, padahal yurisprudensi memberi
+   wasiat wajibah kepada keluarga beda agama dan SEMA memberi kepada
+   keponakan perempuan serta anak siri. Sebaliknya, syarat Pasal
+   171 huruf c (beragama Islam) dan penghalang Pasal 173 tidak
+   disaring, sehingga anak non-Muslim terhitung ahli waris penuh
+   dan anak terhalang tetap dapat digantikan.
+3. **Keponakan SEMA 3/2015 tidak ditangani.** Pewaris tanpa anak
+   dengan saudara kandung yang meninggal lebih dulu: keponakan
+   laki-laki seharusnya ahli waris asabah, keponakan perempuan
+   penerima wasiat wajibah.
+
+Temuan sedang: mekanika batas Pasal 185 ayat (2) disajikan lebih
+pasti daripada dukungan teksnya (tiga bacaan: pembanding terkecil,
+hitung ulang satuan anak perempuan, derajat yang diganti — pada
+kasus K02 ketiganya memberi 1/3, 1/2, dan 2/3 untuk stirps); menu
+besaran wasiat wajibah tidak berdasar dan penolakan keras kombinasi
+di atas sepertiga mengabaikan Pasal 195 ayat (2) dan 201; klaim
+"Pasal 176–182 sejalan" terlalu kuat untuk Pasal 177 (SEMA 2/1994)
+dan kekosongan besaran kakek/nenek/paman; radd Pasal 193 kuat secara
+tekstual tetapi praktik PA terbelah; sitasi harta bersama kurang
+tepat dan pemisahannya masih manual.
+
+### Perbaikan v0.3 yang diterapkan
+
+- Anak luar kawin bercabang empat status dengan kasus K11–K14;
+  cabang MK 46 ditandai perlu penetapan Pengadilan Agama.
+- Saringan Pasal 171 huruf c dan 173: anak/pasangan non-Muslim
+  diarahkan ke wasiat wajibah beda agama setara sederajat; anak
+  terhalang dikeluarkan dan tidak dapat digantikan (K15–K16).
+- Keponakan SEMA 3/2015 dimodelkan (K17).
+- Batas Pasal 185 ayat (2) tersedia dalam tiga mekanika
+  (`mode_batas185`) dengan kasus pembanding K02/K02b/K02c agar
+  validator memilih berdasarkan angka.
+- Wasiat wajibah dihitung setara ahli waris sederajat (bukan menu
+  tetap), dengan plafon gabungan Pasal 195 ayat (2)/201 dan pilihan
+  persetujuan semua ahli waris (K18–K19, K23–K24); bacaan top-up
+  ditandai belum terverifikasi.
+- Radd Pasal 193 dipertahankan dengan catatan perbedaan putusan;
+  R06 (istri saja) ditambah.
+- Harta bersama dihitung di wawancara per rumah tangga
+  (Pasal 96 ayat (1) dan 190), urutan penyelesaian mengikuti
+  Pasal 171 huruf e, hibah Pasal 211 menjadi peringatan.
+- Total **66/66 kasus lulus** di suite referensi dan wawancara.
+
+### Sisa untuk praktisi (tidak diputus AI)
+
+1. **KHI-1:** pilihan final mekanika batas Pasal 185 ayat (2) dan
+   tujuan redistribusi kelebihannya — teks dan putusan terbelah.
+2. **KHI-3:** besaran wasiat wajibah per kasus adalah diskresi
+   hakim; usulan setara sederajat perlu dinilai faktor-faktornya.
+3. **KHI-4:** apakah MK 46/2010 memberi bagian faraid atau hanya
+   hubungan perdata/wasiat wajibah.
+4. **KHI-5:** keseragaman praktik radd ke pasangan, termasuk
+   pasangan-tunggal.
+5. **KHI-2/KHI-6:** konfirmasi jalur asabah bagi cucu laki-laki
+   dari anak laki-laki, munasakhah, dan penghitungan hibah
+   Pasal 211.
+
+Dengan penyempitan ini, paket validasi praktisi tinggal meminta
+keputusan atas hal-hal yang memang hanya dapat dijawab praktik
+Pengadilan Agama.

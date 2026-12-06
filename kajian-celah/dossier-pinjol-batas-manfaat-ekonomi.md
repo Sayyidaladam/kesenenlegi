@@ -221,7 +221,9 @@ Memohon kepada Mahkamah Agung untuk:
   Risiko utama: MA dapat menilai surat edaran bukan objek hak uji
   materiil; risiko itu dimitigasi dengan menjadikan Pasal 140 ayat
   (3) POJK sebagai objek utama.
-- Keputusan pengguna: belum diputuskan. Pilihan: terbitkan kajian
-  / ajukan lewat pemohon ber-standing / simpan. Tidak ada
-  pengajuan dan tidak ada kontak ke pihak mana pun tanpa keputusan
-  pengguna.
+- Keputusan pengguna (6 Desember 2026): kajian diterbitkan
+  sebagai kajian publik (kajian-publik-pinjol.md dan halaman
+  Kesenen Legi), dan persiapan pengajuan hak uji materiil ke MA
+  dikerjakan berurutan sesudahnya. Pengajuan resmi tetap keputusan
+  pemohon yang memiliki kedudukan hukum; tidak ada kontak ke
+  pihak mana pun tanpa keputusan pengguna.

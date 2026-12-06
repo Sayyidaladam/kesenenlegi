@@ -1,18 +1,19 @@
-DUAL LICENSE — geometryqu (Lab Geometri Al-Qur'an)
+DUAL LICENSE — Lab Legal Tech
 
 Copyright (c) 2026 Ahmad Sayyid Al Adam
 
 This repository is dual-licensed, by component:
 
-1. CODE — the lab's software (index.html and any scripts, including
-   scripts/check_i18n.py) is licensed under the MIT License (Part 1 below).
+1. CODE — the lab's software (the Docassemble guided interviews in
+   docassemble/ and the scripts in scripts/, including
+   scripts/check_files.py) is licensed under the MIT License (Part 1 below).
 
-2. CONTENT & DATA — the research content, texts, translations, and the
-   downloadable dataset (the model data presented by the lab) are licensed
+2. CONTENT & DATA — the research notes in riset/, the glossary data in
+   glosarium/, and the documentation in this repository are licensed
    under the Creative Commons Attribution 4.0 International License
    (CC BY 4.0) (Part 2 below). When reusing the content or data, please
-   attribute: Ahmad Sayyid Al Adam, geometryqu — Lab Geometri Al-Qur'an,
-   https://sayyidaladam.github.io/geometryqu/
+   attribute: Ahmad Sayyid Al Adam, Lab Legal Tech,
+   https://github.com/Sayyidaladam/legal-tech-lab
 
 =======================================================================
 

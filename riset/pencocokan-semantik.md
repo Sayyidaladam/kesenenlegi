@@ -100,3 +100,48 @@ boleh dihilangkan.
 3. Bila v3 menguatkan hasil v2, integrasikan ke wawancara intake:
    uraian bebas → tiga usulan bidang → pertanyaan klarifikasi →
    kategori pilihan pemohon, lalu uji pada server Docassemble.
+
+## Hasil hold-out v3 (5 Desember 2026)
+
+Korpus hold-out v3 (`tests/taksonomi/korpus_holdout_v3.json`, 26
+kasus nyata baru) disusun sesudah rancangan dibekukan dan diuji satu
+kali tanpa mengubah bobot, dokumen, atau kata kunci:
+
+| Metode | v3 (26) |
+|---|---|
+| Kata kunci saja | 3/26 (12%) |
+| Hibrida semantik (tepat-1) | 13/26 (50%) |
+| Bidang benar dalam 3 teratas | 21/26 (81%) |
+| Kasus dengan margin < 0,1 (klarifikasi wajib) | 17/26 |
+
+Hasil ini **melemahkan** kesan dari tolok ukur pengembangan (v2:
+20/26). Kesimpulan jujurnya:
+
+1. **Semantik tetap jauh mengalahkan kata kunci** pada kasus yang
+   benar-benar baru (50% melawan 12%). Arah rancangan benar; kata
+   kunci sendirian runtuh pada kosakata baru.
+2. **Tepat-1 sebesar 50% belum cukup** untuk klasifikasi otonom.
+   Skor kemiripan kasus-kasus gagal umumnya rendah (0,25–0,45):
+   dokumen sub-isu untuk topik seperti pekerja migran, koperasi
+   simpan pinjam, bantuan sosial, dan uang muka jual beli terlalu
+   tipis, dan model multibahasa umum tidak menangkap isyarat
+   khasnya.
+3. **Desain klarifikasi terbukti menjadi penopang utama:** 81%
+   kasus memuat bidang benar dalam tiga teratas, dan 17 dari 26
+   kasus ber-margin tipis sehingga alur intake akan mengajukan
+   pertanyaan klarifikasi sebelum menetapkan kategori. Lima kasus
+   yang bidang benarnya di luar tiga teratas (pekerja migran,
+   koperasi, pagar tetangga, uang muka, bansos) adalah batas
+   rancangan saat ini.
+4. Kegagalan percaya diri berkurang tetapi tidak hilang (anak
+   angkat terbaca Keluarga dengan margin 0,33; tumpang tindih
+   Keluarga/Waris yang sah).
+
+Perbaikan berikutnya yang direncanakan, tanpa memakai v3 sebagai
+bahan penyesuaian langsung: memperkaya dokumen sub-isu dengan
+frasa tutur warga dan contoh yang lebih beragam (bersumber dari
+validasi praktisi dan uji pengguna, bukan dari v3), menilai model
+embedding yang lebih besar atau khusus bahasa Indonesia, dan
+menguji ulang dengan hold-out v4. Sampai bukti itu ada, pencocok
+semantik berstatus alat bantu triase dengan klarifikasi wajib,
+bukan pengklasifikasi otonom.

@@ -19,7 +19,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 | Folder | Isi |
 |---|---|
 | `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
-| `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum; kalkulator waris faraid) |
+| `docassemble/kesenenlegi/` | Paket Docassemble `docassemble.kesenenlegi`: wawancara terpandu berbahasa Indonesia di `data/questions/` (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum; kalkulator waris faraid) |
 | `tests/faraid/` | Implementasi referensi faraid, 49 kasus uji (termasuk mode KHI dan radd), dan uji wawancara kalkulator faraid |
 | `docs/faraid/` | Spesifikasi kaidah kalkulator faraid (furud, hijab, asabah, aul, radd) dan jembatan KHI |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |

@@ -23,7 +23,7 @@ Pertanyaan riset:
 
 ## 3. Format sesi
 
-Karena server uji Docassemble baru tersedia setelah keputusan host 16 Desember, sesi 12 Desember adalah **uji naskah terfasilitasi**: fasilitator membacakan pertanyaan persis seperti urutan wawancara intake (`docassemble/intake-bantuan-hukum.yml`) dan mencatat jawaban peserta, seolah peserta mengisi wawancara. Hasilnya menilai naskah dan taksonomi, bukan perangkat lunak; uji sistem menyusul pada uji server.
+Karena server uji Docassemble baru tersedia setelah keputusan host 16 Desember, sesi 12 Desember adalah **uji naskah terfasilitasi**: fasilitator membacakan pertanyaan persis seperti urutan wawancara intake (`docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml`) dan mencatat jawaban peserta, seolah peserta mengisi wawancara. Hasilnya menilai naskah dan taksonomi, bukan perangkat lunak; uji sistem menyusul pada uji server.
 
 Alur wawancara yang diuji (sesuai YAML): pembuka → data pemohon (nama, tempat/tanggal lahir, alamat, nomor HP, pekerjaan) → masalah hukum (kategori masalah, uraian singkat, pihak lawan, urgensi) → langkah yang sudah ditempuh → harapan pemohon → ringkasan permohonan dan surat kuasa.
 
@@ -90,7 +90,7 @@ Satu lembar per peserta per skenario:
 Dalam 3 hari setelah sesi:
 
 1. Tabulasi ketepatan bidang/kategori per skenario; bandingkan dengan hasil uji kata kunci taksonomi (16/16 pada contoh tertulis) untuk melihat celah antara cerita tertulis dan cerita lisan.
-2. Daftar titik bingung skor ≥ 2 → perbaikan redaksi pertanyaan di `docassemble/intake-bantuan-hukum.yml`.
+2. Daftar titik bingung skor ≥ 2 → perbaikan redaksi pertanyaan di `docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml`.
 3. Kata/frasa baru dari ucapan peserta → kandidat kata kunci taksonomi (dengan pemeriksaan CI keselarasan kategori).
 4. Ringkasan temuan ditulis sebagai catatan riset lanjutan dan dibahas sebelum uji server 17 Desember, agar perbaikan naskah ikut teruji di server.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Uji wawancara kalkulator faraid tanpa server Docassemble.
 
-Menarik blok kode `hitung_faraid` dari docassemble/kalkulator-faraid.yml,
+Menarik blok kode `hitung_faraid` dari docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml,
 menjalankannya terhadap 49 kasus uji di kasus-uji.json, dan memastikan
 hasilnya sama dengan implementasi referensi. Jalankan:
 
@@ -24,7 +24,7 @@ except ImportError:
 
 
 def ambil_fungsi_wawancara():
-    text = (ROOT / "docassemble" / "kalkulator-faraid.yml").read_text(encoding="utf-8")
+    text = (ROOT / "docassemble" / "kesenenlegi" / "data" / "questions" / "kalkulator-faraid.yml").read_text(encoding="utf-8")
     for doc in yaml.safe_load_all(text):
         if isinstance(doc, dict) and "code" in doc and "def hitung_faraid" in str(doc["code"]):
             # Jalankan hanya definisi fungsi; sisa blok kode memakai variabel

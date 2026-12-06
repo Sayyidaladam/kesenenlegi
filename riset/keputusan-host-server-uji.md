@@ -143,7 +143,7 @@ adalah keputusan pengguna.
    persisten; pasang HTTPS (Let's Encrypt melalui reverse proxy);
    buat akun administrator; matikan pendaftaran publik.
 3. Tetapkan nama paket final (usulan selama ini:
-   `docassemble.legaltechlab`) dan pasang paket dari repo
+   `docassemble.kesenenlegi`, keputusan pengguna 5 Desember 2026) dan pasang paket dari repo
    kesenenlegi.
 4. Buat kunci API uji berizin terbatas (`access_sessions`,
    `edit_sessions`, `read_packages`) dan daftarkan kredensial

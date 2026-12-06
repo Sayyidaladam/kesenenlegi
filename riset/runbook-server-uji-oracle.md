@@ -65,9 +65,9 @@ sehingga tidak dapat diwakilkan.
 4. Selesaikan penyiapan awal Docassemble: buat akun administrator
    (kata sandi kuat disimpan pengguna di pengelola kata sandi),
    matikan pendaftaran publik, atur zona waktu Asia/Jakarta.
-5. Pasang paket lab dari repo Sayyidaladam/kesenenlegi dengan nama
-   paket final pilihan pengguna (usulan: `docassemble.legaltechlab`
-   atau `docassemble.kesenenlegi` — menunggu keputusan).
+5. Pasang paket lab `docassemble.kesenenlegi` (nama final pilihan
+   pengguna, 5 Desember 2026) dari repo Sayyidaladam/kesenenlegi
+   lewat Package Management (pasang dari GitHub).
 6. Buat kunci API uji berizin terbatas (`access_sessions`,
    `edit_sessions`, `read_packages`) pada akun pengguna uji
    terpisah; daftarkan kredensial konektor Docassemble lewat alur

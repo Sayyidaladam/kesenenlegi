@@ -62,7 +62,7 @@ hukum Indonesia, termasuk jembatan hukum positif dan hukum Islam
 ## Kaitan dengan wawancara intake
 
 Pilihan **Kategori masalah** pada wawancara intake bantuan hukum
-(`docassemble/intake-bantuan-hukum.yml`) memakai label tingkat 1
+(`docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml`) memakai label tingkat 1
 taksonomi ini persis sama, ditambah pilihan "Lainnya". Pemeriksa CI
 memvalidasi kesamaan itu, sehingga kategori intake dan taksonomi tidak
 dapat menyimpang diam-diam. Langkah berikutnya yang direncanakan adalah

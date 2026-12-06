@@ -19,6 +19,10 @@ putusan/konsep, mengikuti pola tests/taksonomi/pencocok_semantik.py:
   bidang benar dalam tiga teratas 21/26 (81%); peringkat hasil di
   sini wajib dibaca dan diverifikasi manusia terhadap teks resmi
   sebelum dipakai menyusun temuan.
+- Putaran 2 (sesudah hold-out kueri v1 tepat-1 10/16): skor akhir
+  hibrida 0,85 semantik + 0,15 tumpang-tindih kata kunci, ambang
+  skor 0,42 menandai kueri yang mungkin di luar korpus, dan margin
+  di bawah 0,05 menandai peringkat yang perlu klarifikasi.
 
 Model bawaan: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 (ONNX melalui fastembed). Model diunduh sekali lalu berjalan lokal.
@@ -98,6 +102,25 @@ def muat_dokumen_otak():
     return dokumen
 
 
+AMBANG_SKOR = 0.42
+AMBANG_MARGIN = 0.05
+BOBOT_SEMANTIK = 0.85
+
+KATA_HENTI = {
+    "yang", "dan", "di", "ke", "dari", "saya", "anda", "ia", "dia",
+    "untuk", "dengan", "tidak", "ada", "apakah", "bagaimana", "berapa",
+    "sudah", "belum", "masih", "karena", "tetapi", "atau", "pada",
+    "dalam", "ini", "itu", "juga", "akan", "dapat", "bisa", "harus",
+    "oleh", "sebagai", "setelah", "sebelum", "saat", "ketika", "lagi",
+    "saja", "pun", "nya", "kami", "kita", "mereka", "orang", "hal",
+}
+
+
+def _token(teks):
+    return [t for t in re.findall(r"[a-z0-9%]+", teks.lower())
+            if t not in KATA_HENTI and len(t) > 2]
+
+
 class PencarianOtak:
     def __init__(self, model=MODEL):
         from fastembed import TextEmbedding
@@ -108,17 +131,41 @@ class PencarianOtak:
         teks = [d["teks"] for d in self.dokumen]
         self.vektor = np.array(list(self.model.embed(teks)))
         self.vektor /= np.linalg.norm(self.vektor, axis=1, keepdims=True)
+        self.token_dokumen = [set(_token(d["teks"]))
+                              for d in self.dokumen]
+
+    def _skor_kata_kunci(self, token_kueri):
+        if not token_kueri:
+            return [0.0] * len(self.dokumen)
+        mentah = []
+        for token_doc in self.token_dokumen:
+            cocok = len(set(token_kueri) & token_doc)
+            mentah.append(cocok / len(set(token_kueri)))
+        maks = max(mentah) if mentah else 0.0
+        return [m / maks if maks else 0.0 for m in mentah]
 
     def cari(self, kueri, k=5):
         v = self.np.array(list(self.model.embed([kueri])))[0]
         v = v / self.np.linalg.norm(v)
         sim = self.vektor @ v
-        urut = sorted(range(len(self.dokumen)), key=lambda i: -sim[i])
+        kk = self._skor_kata_kunci(_token(kueri))
+        akhir = [BOBOT_SEMANTIK * float(sim[i])
+                 + (1 - BOBOT_SEMANTIK) * kk[i]
+                 for i in range(len(self.dokumen))]
+        urut = sorted(range(len(self.dokumen)), key=lambda i: -akhir[i])
         hasil = []
         for i in urut[:k]:
             d = dict(self.dokumen[i])
-            d["skor"] = round(float(sim[i]), 3)
+            d["skor"] = round(akhir[i], 3)
+            d["skor_semantik"] = round(float(sim[i]), 3)
             hasil.append(d)
+        if hasil:
+            margin = (hasil[0]["skor"] - hasil[1]["skor"]
+                      if len(hasil) > 1 else 1.0)
+            for d in hasil:
+                d["margin"] = round(margin, 3)
+                d["di_luar_korpus"] = hasil[0]["skor"] < AMBANG_SKOR
+                d["perlu_klarifikasi"] = margin < AMBANG_MARGIN
         return hasil
 
 
@@ -129,10 +176,18 @@ def main(argv):
     kueri = " ".join(argv[1:])
     pencarian = PencarianOtak()
     print(f"Kueri: {kueri}")
-    for d in pencarian.cari(kueri):
+    hasil = pencarian.cari(kueri)
+    for d in hasil:
         temuan = f" | temuan: {d['temuan']}" if d["temuan"] else ""
         print(f"{d['skor']:.3f} [{d['jenis']}] {d['id']}{temuan}")
         print(f"      {d['sumber']}")
+    if hasil and hasil[0]["di_luar_korpus"]:
+        print("PERHATIAN: skor teratas di bawah ambang 0,42; kueri "
+              "mungkin berada di luar korpus tiga pilot.")
+    if hasil and hasil[0]["perlu_klarifikasi"]:
+        print("PERHATIAN: margin peringkat teratas tipis; baca "
+              "beberapa hasil teratas dan klarifikasi sebelum "
+              "menyimpulkan.")
     print("Hasil adalah peringkat kemiripan untuk diverifikasi "
           "terhadap teks resmi, bukan penetapan otomatis.")
     return 0

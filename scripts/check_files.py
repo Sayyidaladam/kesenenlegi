@@ -36,7 +36,9 @@ for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
             "taksonomi/taksonomi-masalah-hukum.csv",
             "taksonomi/README.md", "docs/index.html",
             "otak/README.md", "otak/peraturan.csv", "otak/pasal.csv",
-            "otak/putusan.csv", "kajian-celah/temuan-celah.csv",
+            "otak/putusan.csv", "otak/pencarian_semantik.py",
+            "tests/otak/test_pencarian_semantik.py",
+            "kajian-celah/temuan-celah.csv",
             ".github/workflows/validate.yml"] + INTERVIEWS + PACKAGE_FILES:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")

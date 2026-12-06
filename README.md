@@ -4,7 +4,7 @@ Laboratorium legal tech terbuka milik [Ahmad Sayyid Al Adam](https://github.com/
 
 Berbeda dari repo kursus yang ia fork sebagai bahan belajar ([codingthelaw](https://github.com/Sayyidaladam/codingthelaw), [legal-tech-class](https://github.com/Sayyidaladam/legal-tech-class)), repo ini berisi **karya orisinal**: perangkat, data, dan riset legal tech yang dibangun dari nol untuk konteks Indonesia.
 
-Halaman publik lab ini bernama **Kesenen Legi** — penjelajah modul, peta celah, glosarium, dan lapis status kejujuran dalam satu halaman berbahasa Indonesia, mengikuti pola [geometryqu](https://sayyidaladam.github.io/geometryqu/). Sumbernya ada di [`docs/index.html`](docs/index.html) dan tayang di [sayyidaladam.github.io/kesenenlegi](https://sayyidaladam.github.io/kesenenlegi/). Repo ini berganti nama dari `legal-tech-lab` menjadi `kesenenlegi` pada 5 Desember 2026 agar alamat publiknya sama dengan nama labnya; tautan lama diarahkan otomatis oleh GitHub.
+Halaman publik lab ini bernama **Kesenen Legi** — *seni menyikapi hukum*: penjelajah modul, peta celah, glosarium, dan lapis status kejujuran dalam satu halaman berbahasa Indonesia, mengikuti pola [geometryqu](https://sayyidaladam.github.io/geometryqu/). Sumbernya ada di [`docs/index.html`](docs/index.html) dan tayang di [sayyidaladam.github.io/kesenenlegi](https://sayyidaladam.github.io/kesenenlegi/). Repo ini berganti nama dari `legal-tech-lab` menjadi `kesenenlegi` pada 5 Desember 2026 agar alamat publiknya sama dengan nama labnya; tautan lama diarahkan otomatis oleh GitHub.
 
 ## Kebaruan (novelty)
 
@@ -20,7 +20,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 |---|---|
 | `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
 | `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum; kalkulator waris faraid) |
-| `tests/faraid/` | Implementasi referensi faraid, 22 kasus uji, dan uji wawancara kalkulator faraid |
+| `tests/faraid/` | Implementasi referensi faraid, 34 kasus uji, dan uji wawancara kalkulator faraid |
 | `docs/faraid/` | Spesifikasi kaidah kalkulator faraid (furud, hijab, asabah, aul, radd) dan jembatan KHI |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
 | `taksonomi/` | Taksonomi masalah hukum Indonesia untuk *issue spotting* (CSV 3 tingkat: bidang, kategori, sub-isu berkode stabil) |
@@ -32,13 +32,13 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 - [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
 - [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
 - [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
-- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 22 kasus uji lulus lokal, belum diuji di server
+- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 34 kasus uji lulus lokal (termasuk mode muqasamah Syafi'i), belum diuji di server
 - [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.1: 13 bidang, 58 kategori, 113 sub-isu; belum divalidasi praktisi
 - [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — tayang di [sayyidaladam.github.io/kesenenlegi](https://sayyidaladam.github.io/kesenenlegi/) dengan latar karung goni khas almamater UGM
 
 ## Status kejujuran
 
-Wawancara Docassemble v0.1 (intake bantuan hukum, surat kuasa khusus, dan kalkulator waris faraid) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal (kalkulator faraid juga lulus 22 kasus uji terhadap implementasi referensinya), tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi sudah tayang dan menampilkan label status yang sama; isinya bersifat edukasi, bukan nasihat hukum.
+Wawancara Docassemble v0.1 (intake bantuan hukum, surat kuasa khusus, dan kalkulator waris faraid) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal (kalkulator faraid juga lulus 34 kasus uji terhadap implementasi referensinya), tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi sudah tayang dan menampilkan label status yang sama; isinya bersifat edukasi, bukan nasihat hukum.
 
 ## Lisensi
 

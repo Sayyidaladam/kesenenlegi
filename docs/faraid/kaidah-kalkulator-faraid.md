@@ -3,7 +3,8 @@
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(22 kasus, semuanya lulus terhadap implementasi referensi).
+(34 kasus — 22 mode Abu Hanifah dan 12 mode muqasamah Syafi'i — semuanya
+lulus terhadap implementasi referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
 > nasihat hukum dan bukan fatwa. Pembagian nyata tetap memerlukan verifikasi
@@ -69,7 +70,9 @@ Kompilasi Hukum Islam (KHI).
 ## Penghalangan (ḥijāb)
 
 - Ayah menghalangi: kakek, nenek dari ayah, saudara kandung, saudara seibu.
-- Kakek (menggantikan ayah) menghalangi: saudara kandung, saudara seibu.
+- Kakek (menggantikan ayah) menghalangi saudara seibu. Terhadap saudara
+  kandung, kakek mengikuti mode pendapat yang dipilih (lihat bagian
+  kakek bersama saudara).
 - Anak laki-laki menghalangi: saudara kandung, saudara seibu.
 - Anak perempuan menghalangi: saudara seibu.
 - Ibu menghalangi: kedua nenek.
@@ -104,19 +107,42 @@ Sisa setelah bagian tetap diberikan berurutan:
 - **Musytarakah (ḥimāriyyah)**: suami + ibu/nenek + saudara seibu dua atau
   lebih + saudara laki-laki kandung. Saudara kandung ikut berbagi sepertiga
   saudara seibu sama rata (Syafi'i dan Maliki). Kasus F13.
-- **Akdariyyah** dan muqāsamah kakek bersama saudara: ditunda ke mode
-  mazhab (lihat keputusan terbuka).
+## Kakek bersama saudara kandung (dua mode pendapat)
+
+Wawancara menanyakan pendapat yang dipakai; bawaan wawancara adalah
+Syafi'i, implementasi referensi menerima parameter `mode_kakek`.
+
+**Mode Abu Hanifah (`hanafi`)**: kakek seperti ayah — menghalangi saudara
+kandung dan mengambil kedudukan ayah penuh (kasus F22).
+
+**Mode Syafi'i (`syafii`, muqāsamah)**: kakek tidak menghalangi saudara
+kandung. Saudara perempuan dihitung setengah unit saudara laki-laki.
+Kakek mengambil yang terbesar dari:
+
+- tanpa ahli waris fard lain: muqāsamah (berbagi sebagai saudara
+  laki-laki) atau sepertiga harta;
+- dengan ahli waris fard lain: muqāsamah atas sisa, sepertiga sisa,
+  atau 1/6 harta.
+
+Sisa setelah bagian kakek dibagi ke saudara kandung dengan perbandingan
+2:1; bersama anak perempuan, saudara perempuan mengambilnya sebagai
+ʿaṣabah maʿa al-ghayr. Bila batas 1/6 melebihi sisa, terjadi ʿaul dan
+saudara tidak kebagian. Pendapat ini juga dipegang Maliki dan Hanbali.
+
+**Akdariyyah** (dalam mode Syafi'i): saudara perempuan tanpa saudara
+laki-laki, tanpa anak, dan sisa setelah fard lain tidak melebihi 1/6.
+Saudara perempuan diberi fardnya (1/2 atau 2/3) dan kakek 1/6, terjadi
+ʿaul, lalu bagian kakek dan saudara perempuan digabung dan dibagi 2:1.
+Kasus klasiknya suami + ibu + kakek + saudara perempuan menghasilkan
+asal masalah 27 (kasus S07).
+
+Kasus uji mode Syafi'i: S01–S12.
 
 ## Keputusan terbuka (perlu ketetapan lab)
 
-1. **Kakek bersama saudara.** v0.1 mengikuti Abu Hanifah: kakek seperti
-   ayah dan menghalangi saudara (kasus F22). Syafi'i, Maliki, dan Hanbali
-   memakai muqāsamah (kakek berbagi dengan saudara, minimal 1/6 atau
-   sepertiga sisa). Karena mayoritas Indonesia bermazhab Syafi'i, mode
-   muqāsamah layak menjadi opsi konfigurasi pada v0.2.
-2. **Radd kepada pasangan** bila tidak ada ahli waris lain: v0.1
+1. **Radd kepada pasangan** bila tidak ada ahli waris lain: v0.1
    mengembalikan ke pasangan; alternatif klasiknya baitul mal.
-3. **Ahli waris pengganti (KHI Pasal 185)** dan **wasiat wajibah
+2. **Ahli waris pengganti (KHI Pasal 185)** dan **wasiat wajibah
    (Pasal 209)** belum dihitung pada v0.1.
 
 ## Jembatan hukum positif Indonesia (KHI)

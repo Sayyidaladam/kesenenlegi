@@ -17,7 +17,7 @@ def main():
     data = json.loads((Path(__file__).parent / "kasus-uji.json").read_text())
     gagal = 0
     for kasus in data["kasus"]:
-        hasil = hitung(kasus["ahli_waris"])
+        hasil = hitung(kasus["ahli_waris"], mode_kakek=kasus.get("mode_kakek", "hanafi"))
         total = sum(hasil["kelompok"].values(), Fraction(0))
         masalah = []
         if total != 1:

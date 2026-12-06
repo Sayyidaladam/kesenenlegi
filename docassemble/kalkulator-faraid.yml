@@ -135,6 +135,19 @@ fields:
   - Jumlah saudara seibu (laki-laki dan perempuan): jumlah_saudara_seibu
     datatype: integer
     default: 0
+  - Pendapat kakek bersama saudara kandung: pendapat_kakek
+    datatype: radio
+    show if:
+      variable: ada_kakek
+      is: True
+    choices:
+      - Syafi'i — muqasamah (kakek berbagi dengan saudara): syafii
+      - Abu Hanifah — kakek menghalangi saudara: hanafi
+    default: syafii
+    help: |
+      Hanya berpengaruh bila kakek dan saudara kandung sama-sama ada.
+      Muqasamah adalah pendapat Syafi'i (juga Maliki dan Hanbali);
+      pendapat Abu Hanifah memperlakukan kakek seperti ayah.
 validation code: |
   for nilai in [jumlah_saudara_laki_kandung, jumlah_saudara_perempuan_kandung, jumlah_saudara_seibu]:
       if nilai < 0:
@@ -154,11 +167,13 @@ code: |
   from math import gcd
 
   def hitung_faraid(suami, istri, ayah, ibu, anak_lk, anak_pr, kakek,
-                    nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu):
+                    nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
+                    mode_kakek="syafii"):
       F = Fraction
       ada_anak = (anak_lk + anak_pr) > 0
       ada_anak_lk = anak_lk > 0
       jumlah_saudara = sdra_lk + sdra_pr + seibu
+      syafii = mode_kakek == "syafii"
       shares = {}
       alasan = {}
       terhalang = []
@@ -166,8 +181,9 @@ code: |
       kakek_aktif = kakek > 0 and ayah == 0
       nenek_ibu_aktif = nenek_ibu > 0 and ibu == 0
       nenek_ayah_aktif = nenek_ayah > 0 and ibu == 0 and ayah == 0
-      sdra_kandung_aktif = (sdra_lk + sdra_pr) > 0 and not ada_anak_lk and ayah == 0 and not kakek_aktif
+      sdra_kandung_aktif = (sdra_lk + sdra_pr) > 0 and not ada_anak_lk and ayah == 0 and (syafii or not kakek_aktif)
       seibu_aktif = seibu > 0 and not ada_anak and ayah == 0 and not kakek_aktif
+      muqasamah = syafii and kakek_aktif and sdra_kandung_aktif
 
       if kakek > 0 and ayah:
           terhalang.append("Kakek terhalang oleh ayah.")
@@ -212,7 +228,7 @@ code: |
       if ayah and ada_anak:
           shares["ayah"] = F(1, 6)
           alasan["ayah"] = "fard 1/6"
-      if kakek_aktif and ada_anak:
+      if kakek_aktif and ada_anak and not muqasamah:
           shares["kakek"] = F(1, 6)
           alasan["kakek"] = "fard 1/6 menggantikan ayah"
 
@@ -220,7 +236,7 @@ code: |
           shares["anak_perempuan"] = F(1, 2) if anak_pr == 1 else F(2, 3)
           alasan["anak_perempuan"] = "fard 1/2" if anak_pr == 1 else "fard 2/3 bersama"
 
-      if sdra_kandung_aktif and sdra_pr and not sdra_lk and not ada_anak:
+      if sdra_kandung_aktif and sdra_pr and not sdra_lk and not ada_anak and not muqasamah:
           shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
           alasan["saudara_perempuan_kandung"] = "fard 1/2" if sdra_pr == 1 else "fard 2/3 bersama"
 
@@ -232,7 +248,53 @@ code: |
       sisa = 1 - total_fard
       catatan = []
 
-      musytarakah = bool(suami and seibu_aktif and seibu >= 2 and sdra_kandung_aktif and sdra_lk > 0 and sisa == 0)
+      if muqasamah:
+          units_sib = 2 * sdra_lk + sdra_pr
+          akdariyyah = False
+          if total_fard == 0:
+              muq = F(2, 2 + units_sib)
+              gf = max(F(1, 3), muq)
+              shares["kakek"] = gf
+              alasan["kakek"] = "muqasamah: berbagi sebagai saudara laki-laki" if gf == muq else "sepertiga harta (lebih besar dari muqasamah)"
+              sib_pool = 1 - gf
+          elif sdra_lk == 0 and not ada_anak and sisa <= F(1, 6):
+              shares["kakek"] = F(1, 6)
+              shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
+              total_akd = sum(shares.values(), F(0))
+              shares = {k: v / total_akd for k, v in shares.items()}
+              pool = shares["kakek"] + shares["saudara_perempuan_kandung"]
+              units_akd = 2 + sdra_pr
+              shares["kakek"] = pool * F(2, units_akd)
+              shares["saudara_perempuan_kandung"] = pool * F(sdra_pr, units_akd)
+              alasan["kakek"] = "akdariyyah: gabungan 1/6 kakek dan fard saudara perempuan dibagi 2:1"
+              alasan["saudara_perempuan_kandung"] = "akdariyyah: gabungan fard saudara perempuan dan 1/6 kakek dibagi 2:1"
+              catatan.append("Kasus akdariyyah: saudara perempuan diberi fardnya dan kakek 1/6, terjadi 'aul, lalu bagian kakek dan saudara perempuan digabung dan dibagi 2:1.")
+              akdariyyah = True
+              sib_pool = F(0)
+          else:
+              muq = sisa * F(2, 2 + units_sib) if sisa > 0 else F(0)
+              sepertiga_sisa = sisa / 3 if sisa > 0 else F(0)
+              gf = max(F(1, 6), sepertiga_sisa, muq)
+              shares["kakek"] = gf
+              if gf == muq and muq >= sepertiga_sisa:
+                  alasan["kakek"] = "muqasamah: berbagi sisa sebagai saudara laki-laki"
+              elif gf == sepertiga_sisa:
+                  alasan["kakek"] = "sepertiga dari sisa (lebih besar dari muqasamah)"
+              else:
+                  alasan["kakek"] = "1/6 harta (batas minimal kakek bersama saudara)"
+              sib_pool = sisa - gf
+          if not akdariyyah and sib_pool > 0:
+              if sdra_lk:
+                  shares["saudara_laki_kandung"] = sib_pool * F(2 * sdra_lk, units_sib)
+                  alasan["saudara_laki_kandung"] = "sisa setelah bagian kakek (muqasamah), perbandingan 2:1"
+              if sdra_pr:
+                  shares["saudara_perempuan_kandung"] = sib_pool * F(sdra_pr, units_sib)
+                  alasan["saudara_perempuan_kandung"] = "sisa setelah bagian kakek (muqasamah), perbandingan 2:1"
+          catatan.append("Pendapat Syafi'i (muqasamah): kakek tidak menghalangi saudara kandung; kakek mengambil yang terbesar dari muqasamah, sepertiga sisa, atau 1/6 harta.")
+          total_fard = sum(shares.values(), F(0))
+          sisa = 1 - total_fard
+
+      musytarakah = bool(suami and seibu_aktif and seibu >= 2 and sdra_kandung_aktif and sdra_lk > 0 and sisa == 0 and not muqasamah)
       if musytarakah:
           per = shares["saudara_seibu"] / (seibu + sdra_lk)
           shares["saudara_seibu"] = per * seibu
@@ -242,7 +304,7 @@ code: |
           catatan.append("Kasus musytarakah: saudara kandung ikut berbagi sepertiga saudara seibu secara sama rata (Syafi'i dan Maliki).")
           sisa = F(0)
 
-      if sisa > 0:
+      if sisa > 0 and not muqasamah:
           if ada_anak_lk:
               units = 2 * anak_lk + anak_pr
               shares["anak_laki"] = sisa * F(2 * anak_lk, units)
@@ -298,7 +360,7 @@ code: |
               per_orang[tunggal] = shares[tunggal]
       if istri:
           per_orang["istri"] = shares["istri"] / istri
-      if anak_lk:
+      if anak_lk and "anak_laki" in shares:
           per_orang["anak_laki"] = shares["anak_laki"] / anak_lk
       if anak_pr and "anak_perempuan" in shares:
           per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr
@@ -356,7 +418,9 @@ code: |
       sdra_lk=int(jumlah_saudara_laki_kandung),
       sdra_pr=int(jumlah_saudara_perempuan_kandung),
       seibu=int(jumlah_saudara_seibu),
+      mode_kakek=pendapat_kakek if defined("pendapat_kakek") and pendapat_kakek else "syafii",
   )
+  mode_kakek_teks = "Syafi'i — muqasamah" if (defined("pendapat_kakek") and pendapat_kakek == "syafii") or not (defined("pendapat_kakek") and pendapat_kakek) else "Abu Hanifah — kakek menghalangi saudara"
   asal_masalah = hasil["asal_masalah"]
   baris_tabel = []
   total_rupiah = 0
@@ -385,6 +449,7 @@ attachment:
     **Pewaris:** ${ nama_pewaris_teks }
     **Tanggal perhitungan:** ${ today() }
     **Asal masalah:** ${ asal_masalah }
+    **Pendapat kakek bersama saudara:** ${ mode_kakek_teks }
 
     ## Harta yang dibagi
 

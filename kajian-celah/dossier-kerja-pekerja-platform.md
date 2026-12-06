@@ -18,6 +18,26 @@ lantai minimum. Rumusan "tidak ada pesangon" dalam dossier ini
 karenanya dibaca sebagai "tidak ada lantai pesangon"; paket
 pengajuan memakai rumusan yang ditajamkan itu.
 
+Catatan verifikasi 6 Desember 2026 (pelengkapan bahan meja):
+naskah resmi Perpres 27/2026 ditelusuri ke JDIH Sekretariat
+Negara, peraturan.go.id, dan JDIH BPK dan **belum ditemukan**
+pada ketiganya; keberadaan dan pokok isinya terkonfirmasi
+siaran pers Sekretariat Negara 8 Oktober 2026 dan berita
+JDIH DPR 13 Oktober 2026, sedangkan bunyi Pasal 12 dan
+Pasal 16 dalam dossier ini berasal dari kutipan pemberitaan
+dan bunyi Pasal 16 ayat (1) diperselisihkan antar-sumber
+sekunder. Penelusuran negatifnya didokumentasikan pada
+`pengajuan-mk-pekerja-platform.md` butir 0.5. Penilaian
+dossier tidak berubah oleh status verifikasi ini karena
+dalil utama bertumpu pada pertentangan internal UU 27/2026
+sendiri dan pengendalian algoritma dibuktikan dari dokumen
+pemohon; bunyi pasal Perpres wajib diverifikasi dari naskah
+resmi begitu tersedia sebelum diajukan. Kajian perbandingan
+status pekerja platform yang semula tercatat sebagai bahan
+yang masih harus dikumpulkan kini selesai sebagai bahan
+pendukung ahli pada `pengajuan-mk-pekerja-platform.md`
+bagian 5.
+
 ## 1. Identitas peraturan objek
 
 - Objek: Undang-Undang Nomor 27 Tahun 2026 tentang Pelindungan
@@ -77,12 +97,17 @@ pengajuan memakai rumusan yang ditajamkan itu.
      kemitraan yang sungguh mandiri dari hubungan yang mengandung
      perintah.
   2. Pengendalian platform atas pengemudi bukan sekadar
-     kesepakatan bisnis: Perpres 27/2026 Pasal 16 mengakui sistem
-     otomatis berbasis algoritma mengatur pembagian pesanan, tarif
-     dinamis, insentif, penilaian kinerja, dan penangguhan akun.
-     Rangkaian itu — menentukan pekerjaan yang diterima, harga
-     yang dibayar, penilaian, dan sanksi penonaktifan — adalah
-     perintah dalam pengertian Pasal 1 angka 19.
+     kesepakatan bisnis: Perpres 27/2026 Pasal 16 — menurut
+     kutipan pemberitaan, naskah resmi belum terverifikasi
+     (lihat catatan verifikasi di awal dossier) — mengakui
+     sistem otomatis berbasis algoritma mengatur pembagian
+     pesanan, tarif dinamis, insentif, penilaian kinerja, dan
+     penangguhan akun. Rangkaian itu — menentukan pekerjaan
+     yang diterima, harga yang dibayar, penilaian, dan sanksi
+     penonaktifan — adalah perintah dalam pengertian Pasal 1
+     angka 19, dan rangkaian yang sama dibuktikan dari dokumen
+     pemohon sendiri tanpa bergantung pada bunyi pasal
+     Perpres.
   3. Akibat kategorisasi itu, pengemudi yang secara faktual
      memenuhi unsur pekerjaan, upah/imbalan, dan perintah tidak
      memperoleh pelindungan hubungan kerja: tidak ada upah
@@ -183,11 +208,19 @@ pengajuan memakai rumusan yang ditajamkan itu.
   konstitusional.
 - Perpres 27/2026 Pasal 4, 12, 14, 16, 19 — pengakuan normatif
   adanya pengendalian algoritma dan kebutuhan perlindungan
-  pengemudi pada tingkat di bawah UU.
-- Bahan yang masih harus dikumpulkan sebelum pengajuan: naskah
-  resmi Perpres 27/2026, contoh perjanjian kemitraan platform
-  (teranonimkan), data penghasilan dan penonaktifan akun calon
-  pemohon, dan kajian perbandingan status pekerja platform.
+  pengemudi pada tingkat di bawah UU (bunyi pasal menurut
+  kutipan pemberitaan; naskah resmi belum terverifikasi per
+  6 Desember 2026).
+- Kajian perbandingan status pekerja platform: selesai
+  6 Desember 2026 sebagai bahan pendukung ahli pada
+  `pengajuan-mk-pekerja-platform.md` bagian 5 (*Uber BV v
+  Aslam* [2021] UKSC 5, Ley 12/2021 Spanyol, Directive (EU)
+  2024/2831).
+- Bahan yang masih harus dikumpulkan sebelum pengajuan:
+  naskah resmi Perpres 27/2026 (penelusuran ke JDIH Setneg
+  dan peraturan.go.id terdokumentasi belum menemukan),
+  contoh perjanjian kemitraan platform (teranonimkan), serta
+  data penghasilan dan penonaktifan akun calon pemohon.
 
 ## 7. Petitum usulan
 

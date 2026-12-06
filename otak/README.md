@@ -9,9 +9,10 @@ menduplikasi register itu; ia menyediakan bahan terstruktur yang
 dirujuk register: peraturan, pasal, putusan, dan konsep.
 
 Urutan pilot yang disetujui pengguna (6 Desember 2026):
-**Waris/KHI → Pinjol → Ketenagakerjaan**. Isi awal folder ini adalah
-korpus Pilot 1 Waris/KHI, diekstrak dari peta korpus
-[`kajian-celah/pilot-waris-khi.md`](../kajian-celah/pilot-waris-khi.md)
+**Waris/KHI → Pinjol → Ketenagakerjaan**. Isi folder ini adalah
+korpus Pilot 1 Waris/KHI dan Pilot 2 Pinjol, diekstrak dari peta
+korpus [`kajian-celah/pilot-waris-khi.md`](../kajian-celah/pilot-waris-khi.md)
+dan [`kajian-celah/pilot-keuangan-pinjol.md`](../kajian-celah/pilot-keuangan-pinjol.md)
 yang sudah terverifikasi. Pilot berikutnya menambah baris ke CSV
 yang sama sesudah temuannya ter-merge, bukan membuat folder korpus
 baru.

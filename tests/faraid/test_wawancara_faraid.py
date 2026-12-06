@@ -2,7 +2,7 @@
 """Uji wawancara kalkulator faraid tanpa server Docassemble.
 
 Menarik blok kode `hitung_faraid` dari docassemble/kalkulator-faraid.yml,
-menjalankannya terhadap 22 kasus uji di kasus-uji.json, dan memastikan
+menjalankannya terhadap 34 kasus uji di kasus-uji.json, dan memastikan
 hasilnya sama dengan implementasi referensi. Jalankan:
 
     python3 tests/faraid/test_wawancara_faraid.py
@@ -51,8 +51,9 @@ def main():
             sdra_lk=h.get("saudara_laki_kandung", 0),
             sdra_pr=h.get("saudara_perempuan_kandung", 0),
             seibu=h.get("saudara_seibu", 0),
+            mode_kakek=kasus.get("mode_kakek", "hanafi"),
         )
-        ref = hitung_referensi(h)
+        ref = hitung_referensi(h, mode_kakek=kasus.get("mode_kakek", "hanafi"))
         masalah = []
         if hasil["kelompok"] != ref["kelompok"]:
             masalah.append(f"kelompok beda dari referensi: {hasil['kelompok']} vs {ref['kelompok']}")

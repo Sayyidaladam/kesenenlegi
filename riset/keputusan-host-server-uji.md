@@ -1,7 +1,11 @@
 # Bahan Keputusan: Host Server Uji Docassemble
 
 Disiapkan 5 Desember 2026 untuk keputusan pada **Rabu, 16 Desember
-2026**, dengan uji server dijadwalkan **17 Desember 2026**. Keputusan
+2026**, dengan uji server dijadwalkan **17 Desember 2026**.
+
+**Keputusan pengguna, 5 Desember 2026: Oracle Cloud Always Free
+(Ampere A1) untuk uji server.** Pelaksanaan mengikuti
+`riset/runbook-server-uji-oracle.md`. Keputusan
 ini membuka tiga hal yang tertahan: pendaftaran kunci API konektor
 Docassemble (host terikat permanen pada pendaftaran), penetapan nama
 paket final, dan pengujian tiga wawancara (intake, surat kuasa

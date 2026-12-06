@@ -3,8 +3,9 @@
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(66 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, 26 mode KHI, dan 6 kasus radd — semuanya
-lulus terhadap implementasi referensi dan wawancara).
+(83 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, 28 mode KHI, 6 kasus radd,
+9 kasus saudara seayah, dan 6 kasus paman — semuanya lulus terhadap implementasi
+referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
 > nasihat hukum dan bukan fatwa. Pembagian nyata tetap memerlukan verifikasi
@@ -38,12 +39,17 @@ pertama ditampilkan sebagai pengingat, bukan dihitung otomatis pada v0.1.
 | Nenek dari ayah | `nenek_ayah` | 0/1 |
 | Saudara laki-laki kandung | `saudara_laki_kandung` | jumlah |
 | Saudara perempuan kandung | `saudara_perempuan_kandung` | jumlah |
+| Saudara laki-laki seayah | `saudara_laki_seayah` | jumlah |
+| Saudara perempuan seayah | `saudara_perempuan_seayah` | jumlah |
 | Saudara seibu | `saudara_seibu` | jumlah, laki-laki dan perempuan sama |
+| Paman kandung | `paman_kandung` | jumlah, saudara laki-laki kandung ayah |
+| Paman seayah | `paman_seayah` | jumlah, saudara laki-laki seayah ayah |
 
-Di luar cakupan v0.1 (direncanakan v0.2): cucu laki-laki dan perempuan
-sebagai ahli waris langsung, saudara seayah, anak saudara, dan paman.
-Cucu sebagai ahli waris pengganti menurut Kompilasi Hukum Islam (KHI)
-sudah dihitung pada mode KHI v0.2 (lihat di bawah).
+Di luar cakupan: cucu laki-laki dan perempuan sebagai ahli waris
+langsung (di luar jalur ahli waris pengganti KHI), anak saudara di
+luar jalur SEMA 3/2015, dan anak paman (sepupu). Cucu sebagai ahli
+waris pengganti menurut Kompilasi Hukum Islam (KHI) sudah dihitung
+pada mode KHI v0.2 (lihat di bawah).
 
 ## Bagian tetap (furūḍ)
 
@@ -63,6 +69,9 @@ sudah dihitung pada mode KHI v0.2 (lihat di bawah).
 | Anak perempuan | 2/3 bersama | dua orang atau lebih, tanpa anak laki-laki |
 | Saudara perempuan kandung | 1/2 | satu orang, tanpa saudara laki-laki kandung dan tanpa anak |
 | Saudara perempuan kandung | 2/3 bersama | dua orang atau lebih, syarat sama |
+| Saudara perempuan seayah | 1/2 | satu orang, tanpa saudara laki-laki seayah, tanpa anak, dan tanpa saudara kandung |
+| Saudara perempuan seayah | 2/3 bersama | dua orang atau lebih, syarat sama |
+| Saudara perempuan seayah | 1/6 bersama (takmilah) | bersama tepat satu saudara perempuan kandung; bersama dua atau lebih tidak mendapat fard |
 | Saudara seibu | 1/6 | satu orang |
 | Saudara seibu | 1/3 bersama | dua orang atau lebih, dibagi sama rata |
 
@@ -74,8 +83,18 @@ sudah dihitung pada mode KHI v0.2 (lihat di bawah).
 - Kakek (menggantikan ayah) menghalangi saudara seibu. Terhadap saudara
   kandung, kakek mengikuti mode pendapat yang dipilih (lihat bagian
   kakek bersama saudara).
-- Anak laki-laki menghalangi: saudara kandung, saudara seibu.
+- Anak laki-laki menghalangi: saudara kandung, saudara seibu, saudara seayah.
 - Anak perempuan menghalangi: saudara seibu.
+- Saudara laki-laki kandung menghalangi: saudara seayah.
+- Saudara perempuan kandung yang menjadi ʿaṣabah bersama anak
+  perempuan menghalangi saudara seayah (kedudukannya seperti saudara
+  laki-laki kandung).
+- Kakek pendapat Abu Hanifah menghalangi saudara seayah seperti
+  saudara kandung.
+- Paman terhalang oleh urutan ʿaṣabah yang lebih dekat (anak
+  laki-laki, ayah, kakek, saudara kandung, saudara seayah, anak
+  laki-laki saudara kandung); paman seayah juga terhalang paman
+  kandung.
 - Ibu menghalangi: kedua nenek.
 - Ibu tetap turun ke 1/6 oleh dua saudara atau lebih **termasuk** saudara
   yang terhalang oleh ayah/kakek (pendapat jumhur).
@@ -90,6 +109,13 @@ Sisa setelah bagian tetap diberikan berurutan:
 4. Saudara laki-laki kandung, bersama saudara perempuan kandung 2:1.
 5. Saudara perempuan kandung bersama anak perempuan
    (ʿaṣabah maʿa al-ghayr).
+6. Saudara laki-laki seayah, bersama saudara perempuan seayah 2:1.
+7. Saudara perempuan seayah bersama anak perempuan
+   (ʿaṣabah maʿa al-ghayr, bila tidak ada saudara perempuan kandung).
+8. Anak laki-laki saudara kandung (keponakan, jalur SEMA 3/2015
+   pada mode KHI).
+9. Paman kandung (ʿaṣabah bi nafsih).
+10. Paman seayah (ʿaṣabah bi nafsih).
 
 ## ʿAul dan radd
 
@@ -133,6 +159,15 @@ Sisa setelah bagian kakek dibagi ke saudara kandung dengan perbandingan
 ʿaṣabah maʿa al-ghayr. Bila batas 1/6 melebihi sisa, terjadi ʿaul dan
 saudara tidak kebagian. Pendapat ini juga dipegang Maliki dan Hanbali.
 
+**Saudara seayah bersama kakek**: pada pendapat Abu Hanifah kakek
+menghalangi saudara seayah seperti saudara kandung (kasus Y06). Pada
+mode muqāsamah Syafi'i, bila tidak ada saudara kandung, saudara seayah
+diperlakukan seperti kandung dalam muqāsamah (kasus Y07) — keputusan
+desain menunggu validasi praktisi. Akdariyyah tidak berubah: prosedur
+akdariyyah hanya diterapkan pada saudara perempuan kandung; analog
+akdariyyah untuk saudara perempuan seayah tidak diterapkan dan
+ditandai sebagai pertanyaan terbuka untuk validator.
+
 **Akdariyyah** (dalam mode Syafi'i): saudara perempuan tanpa saudara
 laki-laki, tanpa anak, dan sisa setelah fard lain tidak melebihi 1/6.
 Saudara perempuan diberi fardnya (1/2 atau 2/3) dan kakek 1/6, terjadi
@@ -155,6 +190,10 @@ Kasus uji mode Syafi'i: S01–S12.
    MK 46/PUU-VIII/2010. Pembagian internal stirps 2:1 dan bacaan
    tekstual radd Pasal 193 dipertahankan dengan catatan perbedaan
    putusan.
+3. **Saudara seayah bersama kakek (muqāsamah):** perlakuan saudara
+   seayah seperti kandung bila tidak ada saudara kandung, dan
+   tidak diterapkannya analog akdariyyah untuk saudara perempuan
+   seayah, adalah keputusan desain menunggu validasi praktisi.
 
 ## Jembatan hukum positif Indonesia (KHI)
 
@@ -182,7 +221,8 @@ kekosongan, bukan ketentuan KHI. Pasal 177 KHI (bagian ayah) dibaca
 bersama SEMA 2/1994 — ayah sepertiga bila pewaris tanpa anak tetapi
 meninggalkan pasangan dan ibu, seperenam bila ada anak — yang pada
 konfigurasi gharrawain berimpit dengan kaidah asabah lab. Saudara
-seayah (Pasal 182) dan paman (Pasal 174) belum tercakup kalkulator.
+seayah dihitung menurut Pasal 182 KHI dan paman menurut Pasal 174
+KHI dengan besaran pinjaman fikih (lihat sub-bagian di bawah).
 
 Urutan penyelesaian mengikuti Pasal 171 huruf e: pisah harta bersama
 (Pasal 96 ayat (1); poligami per rumah tangga menurut Pasal 190),
@@ -278,6 +318,36 @@ menentukan cabang:
   kalkulator tidak menghitung dan menandai perlu penetapan
   Pengadilan Agama (kasus K14).
 
+### Saudara seayah (Pasal 182) dan paman (Pasal 174)
+
+Pasal 182 KHI mengatur saudara perempuan kandung atau seayah:
+seperdua bila sendiri, dua pertiga bersama bila dua orang atau
+lebih, dan bersama saudara laki-laki berbagi 2:1 sebagai asabah.
+Kalkulator menerapkan kaidah lengkapnya: saudara perempuan seayah
+mendapat takmilah 1/6 bersama tepat satu saudara perempuan kandung
+(kasus Y04, Y09), tidak mendapat fard bersama dua saudara perempuan
+kandung atau lebih, dan terhalang oleh ayah, anak laki-laki, saudara
+laki-laki kandung, serta saudara perempuan kandung yang menjadi
+asabah bersama anak perempuan (kasus Y05). Kaidah takmilah ini
+sejalan dengan kitab Syafi'i Kifayatul Akhyar (saudara perempuan
+seayah bersama saudara perempuan kandung mendapat seperenam).
+
+Paman tercantum dalam kelompok ahli waris Pasal 174 KHI tanpa
+besaran. Besarannya diisi kaidah fikih sebagai asabah bi nafsih
+sesudah urutan asabah yang lebih dekat — paman kandung mendahului
+paman seayah (kasus P01–P06, K26) — dan dilabeli **pinjaman
+fikih** pada hasil mode KHI. Anak paman tidak dimodelkan.
+
+### Penegas munasakhah
+
+Wawancara menanyakan urutan kematian anak secara eksplisit. Anak
+yang meninggal **lebih dulu** dari pewaris masuk jalur ahli waris
+pengganti Pasal 185; anak yang meninggal **sesudah** pewaris
+(munasakhah) dihitung sebagai ahli waris yang hidup pada pembagian
+ini, dan bagiannya menjadi warisan tersendiri bagi anak-anaknya
+(kasus K25). Kalkulator tidak diam-diam memasukkan anak
+munasakhah sebagai pengganti.
+
 ### Keponakan (SEMA 3/2015)
 
 Bila pewaris tidak mempunyai anak dan saudara kandung meninggal lebih
@@ -313,7 +383,8 @@ Perbandingan pasangan kasus yang sama pada dua mode (F06 vs R05,
 F20 vs R03, R02 vs R04) menunjukkan perbedaan kedua pendapat secara
 eksplisit pada hasil perhitungan.
 
-Kasus uji mode KHI: K01–K24 (termasuk K02b dan K02c) dan R03–R06.
+Kasus uji mode KHI: K01–K26 (termasuk K02b dan K02c) dan R03–R06.
+Kasus uji saudara seayah: Y01–Y09; kasus uji paman: P01–P06.
 
 ## Cara menjalankan kasus uji
 

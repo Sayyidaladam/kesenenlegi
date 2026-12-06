@@ -3,7 +3,7 @@
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(44 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, dan 10 mode KHI — semuanya
+(49 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, 10 mode KHI, dan 5 kasus radd — semuanya
 lulus terhadap implementasi referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
@@ -141,8 +141,11 @@ Kasus uji mode Syafi'i: S01–S12.
 
 ## Keputusan terbuka (perlu ketetapan lab)
 
-1. **Radd kepada pasangan** bila tidak ada ahli waris lain: v0.1
-   mengembalikan ke pasangan; alternatif klasiknya baitul mal.
+1. **Radd kepada pasangan** — diputuskan 5 Desember 2026 (lihat
+   bagian Radd di bawah): mode fikih mengikuti jumhur (pasangan tidak
+   menerima radd; sisa ke baitul mal bila hanya pasangan tersisa),
+   mode KHI mengikuti Pasal 193 KHI (pasangan ikut berbagi sisa
+   berimbang).
 2. **Rincian mode KHI** (batas Pasal 185 ayat (2) dan pembagian di
    dalam stirps) mengikuti keputusan desain v0.2 di bawah dan menunggu
    validasi praktisi Pengadilan Agama.
@@ -210,6 +213,27 @@ bila pewaris perempuan; bila pewaris laki-laki, anak luar kawin tidak
 dihitung dan dicatat pada daftar terhalang beserta alasannya.
 
 Kasus uji mode KHI: K01–K10.
+
+### Radd dan pasangan (keputusan 5 Desember 2026)
+
+Radd adalah pengembalian sisa harta kepada ahli waris bagian tetap
+(dzawil furud) sebanding bagian mereka, bila jumlah fard kurang dari
+satu dan tidak ada asabah. Persoalan klasiknya: apakah suami/istri
+ikut menerima radd?
+
+- **Mode fikih — jumhur:** pasangan **tidak** menerima radd, karena
+  hubungan perkawinan terputus oleh kematian dan radd adalah hak
+  kerabat nasab. Bila hanya pasangan yang tersisa sebagai dzawil
+  furud, sisa harta masuk **baitul mal** dan tampil sebagai baris
+  tersendiri pada hasil (kasus R01–R02). Ini menggantikan posisi v0.1
+  yang mengembalikan sisa kepada pasangan.
+- **Mode KHI — Pasal 193:** sisa dibagi berimbang di antara dzawil
+  furud, termasuk pasangan, karena Pasal 193 KHI tidak mengecualikan
+  suami/istri dari pembagian sisa (kasus R03–R05).
+
+Perbandingan pasangan kasus yang sama pada dua mode (F06 vs R05,
+F20 vs R03, R02 vs R04) menunjukkan perbedaan kedua pendapat secara
+eksplisit pada hasil perhitungan.
 
 ## Cara menjalankan kasus uji
 

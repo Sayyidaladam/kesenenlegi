@@ -17,8 +17,11 @@ Kakek bersama saudara kandung diatur parameter mode_kakek:
   dipegang Maliki dan Hanbali dengan rincian yang sama pada cakupan v0.1.
 
 Chosen positions (documented in docs/faraid/kaidah-kalkulator-faraid.md):
-- Radd tidak diberikan kepada pasangan; bila hanya pasangan yang tersisa
-  sebagai ahli waris fard, sisa kembali kepada pasangan (bukan baitul mal).
+- Radd (keputusan 5 Desember 2026): mode fikih mengikuti jumhur —
+  pasangan tidak menerima radd; bila hanya pasangan yang tersisa
+  sebagai ahli waris fard, sisa masuk baitul mal (kelompok
+  "baitul_mal"). Mode KHI mengikuti Pasal 193 KHI — sisa dibagi
+  berimbang di antara dzawil furud termasuk pasangan.
 - Musytarakah: saudara kandung ikut berbagi sepertiga saudara seibu
   secara sama rata (Syafi'i & Maliki).
 - Ibu terhalang turun ke 1/6 oleh dua saudara atau lebih, termasuk
@@ -30,7 +33,7 @@ from fractions import Fraction
 F = Fraction
 
 
-def _hitung_inti(h, mode_kakek="hanafi"):
+def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     """Core faraid computation (fikih) on effective heir counts."""
     suami = h.get("suami", 0)
     istri = h.get("istri", 0)
@@ -179,19 +182,25 @@ def _hitung_inti(h, mode_kakek="hanafi"):
         shares = {k: v * factor for k, v in shares.items()}
         sisa = F(0)
     elif sisa > 0:
-        radd_keys = [k for k in shares if k not in ("suami", "istri")]
+        # Radd: mode fikih (jumhur) mengecualikan pasangan; sisa ke
+        # baitul mal bila hanya pasangan tersisa. Mode KHI (Pasal 193)
+        # membagi sisa berimbang di antara dzawil furud termasuk pasangan.
+        if radd_pasangan:
+            radd_keys = list(shares.keys())
+        else:
+            radd_keys = [k for k in shares if k not in ("suami", "istri")]
         if radd_keys:
             base = sum(shares[k] for k in radd_keys)
             for k in radd_keys:
                 shares[k] += sisa * shares[k] / base
         else:
-            for k in ("suami", "istri"):
-                if k in shares:
-                    shares[k] += sisa
+            shares["baitul_mal"] = sisa
         sisa = F(0)
 
     # --- Per-person splits ---
     per_orang = {}
+    if "baitul_mal" in shares:
+        per_orang["baitul_mal"] = shares["baitul_mal"]
     for tunggal in ("suami", "ayah", "ibu", "kakek"):
         if tunggal in shares:
             per_orang[tunggal] = shares[tunggal]
@@ -273,7 +282,7 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
     eff = dict(h)
     eff["anak_laki"] = anak_lk_hidup + len(stirps_lk)
     eff["anak_perempuan"] = anak_pr_hidup + len(stirps_pr)
-    inti = _hitung_inti(eff, mode_kakek)
+    inti = _hitung_inti(eff, mode_kakek, radd_pasangan=True)
     kelompok = dict(inti["kelompok"])
 
     pengganti = []
@@ -329,6 +338,8 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
 
     # Per-orang dihitung ulang dari kelompok akhir (anak hidup saja).
     per_orang = {}
+    if "baitul_mal" in kelompok:
+        per_orang["baitul_mal"] = kelompok["baitul_mal"]
     for tunggal in ("suami", "ayah", "ibu", "kakek"):
         if tunggal in kelompok:
             per_orang[tunggal] = kelompok[tunggal]

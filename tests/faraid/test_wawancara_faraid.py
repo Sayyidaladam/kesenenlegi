@@ -2,7 +2,7 @@
 """Uji wawancara kalkulator faraid tanpa server Docassemble.
 
 Menarik blok kode `hitung_faraid` dari docassemble/kalkulator-faraid.yml,
-menjalankannya terhadap 44 kasus uji di kasus-uji.json, dan memastikan
+menjalankannya terhadap 49 kasus uji di kasus-uji.json, dan memastikan
 hasilnya sama dengan implementasi referensi. Jalankan:
 
     python3 tests/faraid/test_wawancara_faraid.py

@@ -1,0 +1,13 @@
+peserta,skenario,langkah_wawancara,titik_bingung,kutipan_peserta,tingkat,kategori_masalah,usulan_perbaikan,tugas_selesai,bidang_tepat
+P1,S1,Kategori masalah,Peserta memilih bidang Anak bukan Keluarga & perkawinan,"Ini kan soal anak, jadi saya pilih anak",mengganggu,KEL-01-02,Tambah contoh pembeda di daftar bidang: cerai masuk Keluarga & perkawinan,ya,tidak
+P1,S1,Uraian masalah,Peserta menjawab sangat singkat tanpa urutan kejadian,"Ya pokoknya dia tidak kasih nafkah",kecil,KEL-01-02,"Tambah pertanyaan penuntun kronologi (sejak kapan, apa yang sudah terjadi)",ya,ya
+P2,S6,Kategori masalah,Peserta bingung memilih antara Keuangan dan Pidana,"Diancam debt collector itu pidana atau utang?",menghalangi,KEU-03-01,Tambah pertanyaan klarifikasi pemilah pinjol: utang dulu atau ancaman dulu,tidak,tidak
+P2,S6,Pihak lawan,Peserta tidak tahu siapa pihak lawan pada pinjol,"Lawannya aplikasi atau orang yang menagih?",mengganggu,KEU-03-01,Tambah contoh pihak lawan untuk layanan digital (perusahaan/aplikasi),ya,ya
+P3,S8,Uraian masalah,Peserta mengira dirinya berutang pinjol,"Saya tidak pernah pinjam tapi ditagih terus",menghalangi,DIG-01-02,Tambah pertanyaan pembeda: pernah mengajukan pinjaman atau tidak,tidak,tidak
+P3,S8,Kategori masalah,Peserta memilih Keuangan bukan Digital,"Ini soal tagihan jadi keuangan",mengganggu,DIG-01-02,"Tambah kata kunci tutur warga: KTP dipakai orang, tagihan bukan utang saya",ya,tidak
+P4,S3,Uraian masalah,Peserta memakai kata girik yang tidak dikenali fasilitator,"Tanah ini dari girik orang tua",kecil,TAN-01-01,Tambah kata kunci girik dan tanah warisan belum dibagi,ya,ya
+P4,S4,Langkah yang sudah ditempuh,Peserta tidak tahu istilah bipartit,"Bipartit itu apa? Saya langsung ke pabrik saja",mengganggu,KER-01-02,Ganti istilah bipartit dengan musyawarah dengan perusahaan,ya,ya
+P5,S7,Urgensi,Peserta pendamping ragu menilai urgensi laporan pihak ketiga,"Saya takut salah menilai, ini bukan kejadian saya",mengganggu,KEL-05-01,Tambah penanda urgensi untuk pendamping: ada ancaman pulang atau tidak,ya,ya
+P5,S7,Ringkasan akhir,Ringkasan tidak menyebut kebutuhan perlindungan segera,"Ringkasan belum bilang ibu ini butuh tempat aman",menghalangi,KEL-05-01,Tambah baris kebutuhan perlindungan pada ringkasan untuk KDRT,tidak,ya
+P6,S5,Pihak lawan,Peserta menyebut nama toko bukan penjual perorangan,"Penjualnya toko di marketplace, namanya tidak tahu",kecil,KON-02-01,Tambah petunjuk: nama toko/akun penjual cukup,ya,ya
+P6,S2,Kategori masalah,Peserta memilih Waris tetapi ragu antara hitung dan sengketa,"Ini bukan sengketa, cuma mau tahu hitungannya",kecil,WAR-01-02,Tambah pembeda kategori waris: perhitungan bagian vs sengketa waris,ya,ya

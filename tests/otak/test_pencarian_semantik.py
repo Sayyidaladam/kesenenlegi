@@ -55,6 +55,8 @@ KUERI_UJI = [
      {"PP-35-2021-8", "UU-27-2026-82-2"}),
     ("anak hasil nikah siri tanpa isbat mendapat wasiat wajibah",
      {"SEMA-3-2023", "KHI-209-1"}),
+    ("ijazah saya ditahan perusahaan sampai kontrak selesai",
+     {"UU-27-2026-78", "UU-27-2026-79"}),
 ]
 
 

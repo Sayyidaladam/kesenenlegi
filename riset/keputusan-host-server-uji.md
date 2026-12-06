@@ -74,15 +74,20 @@ per 7 November 2026; periksa ulang sebelum membayar.
 
 ### E. Oracle Cloud Always Free — Ampere A1 (gratis, dianjurkan untuk uji)
 
-- **4 OCPU ARM + RAM 24 GB + penyimpanan ±200 GB, gratis selamanya**
+- **2 OCPU ARM + RAM 12 GB + penyimpanan ±200 GB, gratis selamanya**
   (bukan uji coba 12 bulan), cukup jauh di atas kebutuhan
-  Docassemble dan pencocok semantik.
+  Docassemble dan pencocok semantik. Koreksi 5 Desember 2026:
+  alokasi Always Free Ampere diturunkan Oracle dari 4 OCPU/24 GB
+  menjadi 2 OCPU/12 GB sejak Juni 2026; rekomendasi tidak berubah.
 - Syarat: pendaftaran memerlukan kartu kredit/debit untuk verifikasi
   identitas (otorisasi sementara ±US$1, bukan tagihan); sumber daya
   Always Free tidak ditagih selama tetap dalam batas gratis.
 - **Region rumah permanen** dan tidak dapat diubah sesudah
-  pendaftaran: pilih Singapura (terdekat) atau Batam, Indonesia,
-  bila tersedia pada saat pendaftaran.
+  pendaftaran: **Singapore West (ap-singapore-2)**, diputuskan
+  5 Desember 2026 saat pendaftaran menampilkan opsi Singapore dan
+  Singapore West — region yang lebih baru itu antrean kapasitas
+  Ampere gratisnya jauh lebih sepi daripada Singapore lama
+  (ap-singapore-1), dengan latensi ke Indonesia yang sama.
 - Risiko nyata: kapasitas Ampere gratis sering penuh ("out of
   capacity") pada akun baru; jalan keluarnya mencoba domain
   ketersediaan lain, menurunkan ukuran, atau menaikkan akun ke

@@ -1,1 +1,95 @@
-IyBUYWtzb25vbWkgTWFzYWxhaCBIdWt1bSBJbmRvbmVzaWEKClRha3Nvbm9taSBtYXNhbGFoIGh1a3VtIGJlcmJhaGFzYSBJbmRvbmVzaWEgdW50dWsgKmlzc3VlIHNwb3R0aW5nKjoKbWVuZ2VuYWxpIGplbmlzIG1hc2FsYWggaHVrdW0gZGFyaSBjZXJpdGEgcGVuZ2d1bmEsIGxhbHUgbWVuZ2FyYWhrYW5ueWEga2UKZm9ydW0gZGFuIGJhbnR1YW4geWFuZyB0ZXBhdC4gVGFrc29ub21pIGluaSBhZGFsYWggZGF0YSB0ZXJidWthIExhYiBMZWdhbApUZWNoIChDQyBCWSA0LjApIHlhbmcgZGFwYXQgZGlwYWthaSB1bGFuZyBzZWJhZ2FpIGRhdGEuCgpCZXJrYXMgZGF0YTogW2B0YWtzb25vbWktbWFzYWxhaC1odWt1bS5jc3ZgXSh0YWtzb25vbWktbWFzYWxhaC1odWt1bS5jc3YpCgojIyBTdHJ1a3R1cgoKVGFrc29ub21pIHRlcnN1c3VuIHRpZ2EgdGluZ2thdCwgbWVuZ2lrdXRpIHBvbGEgTElTVCAoTGVnYWwgSXNzdWVzClRheG9ub215KSBkYXJpIFN0YW5mb3JkIExlZ2FsIERlc2lnbiBMYWI6IGtvZGUgaGllcmFya2lzIHlhbmcgc3RhYmlsLApsYWJlbCBrYW5vbmlzLCBkZWZpbmlzaSBiYWhhc2Egc2VkZXJoYW5hLCBkYW4gY29udG9oIGtvbmtyZXQsIHNlaGluZ2dhCmRhcGF0IGRpcGFrYWkga29uc2lzdGVuIHNlYmFnYWkgbGFiZWwgb2xlaCBtYW51c2lhIG1hdXB1biBtZXNpbi4KCnwgVGluZ2thdCB8IElzaSB8IENvbnRvaCBrb2RlIHwKfC0tLXwtLS18LS0tfAp8IDEg4oCUIEJpZGFuZyB8IFJ1bXB1biBiZXNhciBtYXNhbGFoIGh1a3VtIHVudHVrIHBlcnV0ZWFuIGF3YWwgfCBgS0VMYCB8CnwgMiDigJQgS2F0ZWdvcmkgfCBLZWxvbXBvayBtYXNhbGFoIGRhbGFtIHNhdHUgYmlkYW5nIHwgYEtFTC0wMWAgfAp8IDMg4oCUIFN1Yi1pc3UgfCBNYXNhbGFoIHNwZXNpZmlrIHlhbmcgZGFwYXQgZGlrZW5hbGkgZGFyaSBjZXJpdGEgcGVuZ2d1bmEgfCBgS0VMLTAxLTAyYCB8CgpLb2xvbSBDU1Y6IGBrb2RlYCwgYGxldmVsYCwgYGtvZGVfaW5kdWtgLCBgbGFiZWxfaWRgLCBgbGFiZWxfZW5gLApgZGVmaW5pc2lfaWRgLCBga2F0YV9rdW5jaWAsIGBmb3J1bV91dGFtYWAsIGBjb250b2hfbWFzYWxhaGAsIGBydWp1a2FuYC4KCi0gYGthdGFfa3VuY2lgIGJlcmlzaSBmcmFzYSBiYWhhc2Egc2VoYXJpLWhhcmkgKGRpcGlzYWggYDtgKSB5YW5nIGJpYXNhCiAgZGlwYWthaSB3YXJnYSBzYWF0IG1lbmNlcml0YWthbiBtYXNhbGFobnlhIOKAlCBiYWhhbiBwZW5jb2Nva2FuIGF3YWwKICAqaXNzdWUgc3BvdHRpbmcqIGJlcmJhc2lzIGthdGEga3VuY2kgbWF1cHVuIHBlbGFiZWxhbiBkYXRhc2V0LgotIGBmb3J1bV91dGFtYWAgYWRhbGFoIGZvcnVtIHlhbmcgbGF6aW0gbWVuYW5nYW5pIHN1Yi1pc3UgdGVyc2VidXQuCi0gYHJ1anVrYW5gIGFkYWxhaCBkYXNhciBodWt1bSB1dGFtYSwgYnVrYW4gbmFzaWhhdCBodWt1bS4KClZlcnNpIDAuMSBtZW11YXQgMTMgYmlkYW5nLCA1OCBrYXRlZ29yaSwgZGFuIDExMyBzdWItaXN1LgoKIyMgRGFzYXIgcGVueXVzdW5hbgoKLSAqKkxJU1QgU3RhbmZvcmQgTGVnYWwgRGVzaWduIExhYioqIOKAlCB0YWtzb25vbWkgbWFzYWxhaCBodWt1bSB5YW5nCiAgYmVycHVzYXQgcGFkYSBwZW5nZ3VuYSBkYW4gZGFwYXQgZGliYWNhIG1lc2luLCBkZW5nYW4ga29kZSBoaWVyYXJraXMKICBzdGFiaWwsIGRlZmluaXNpIGJhaGFzYSBzZWRlcmhhbmEsIGRhbiBjb250b2g7IGRpcGFrYWkgdW50dWsgcGVsYWJlbGFuCiAgY2VyaXRhIG1hc2FsYWggaHVrdW0gcGFkYSBwcm95ZWsgTGVhcm5lZCBIYW5kcy4gTGloYXQKICBbZGF0YXNldCBMSVNUIGRpIEp1c3RpY2VCZW5jaF0oaHR0cHM6Ly93d3cuanVzdGljZWJlbmNoLm9yZy9kYXRhc2V0L0xJU1QpCiAgZGFuIFtCZXR0ZXIgTGVnYWwgSW50ZXJuZXRdKGh0dHBzOi8vYmV0dGVyaW50ZXJuZXQubGF3LnN0YW5mb3JkLmVkdS8pLgotICoqS2xhc2lmaWthc2kgcGVya2FyYSBJbmRvbmVzaWEqKiDigJQgZW1wYXQgbGluZ2t1bmdhbiBwZXJhZGlsYW4KICAodW11bSwgYWdhbWEsIHRhdGEgdXNhaGEgbmVnYXJhLCBtaWxpdGVyKSBkYW4gcGVuZ2Vsb21wb2thbiBwZXJrYXJhCiAgTWFoa2FtYWggQWd1bmcgKHBlcmRhdGEgdW11bSwgcGVyZGF0YSBraHVzdXMsIHBpZGFuYSB1bXVtLCBwaWRhbmEKICBraHVzdXMsIHBlcmRhdGEgYWdhbWEsIHBpZGFuYSBtaWxpdGVyLCBUVU4pLCBsaWhhdCByaW5na2FzYW4gZGkKICBbamFuZ2thcmdyb3Vwcy5jby5pZF0oaHR0cHM6Ly9qYW5na2FyZ3JvdXBzLmNvLmlkL21haGthbWFoLWFndW5nLW1lbWJhd2FoaS00LXBlcmFkaWxhbi15YWl0dS1wZW5nZXJ0aWFuLykuCi0gKipLZXdlbmFuZ2FuIFBlbmdhZGlsYW4gQWdhbWEqKiDigJQgc2VtYmlsYW4gYmlkYW5nIFBhc2FsIDQ5IFVVIDMvMjAwNgogIChwZXJrYXdpbmFuLCB3YXJpcywgd2FzaWF0LCBoaWJhaCwgd2FrYWYsIHpha2F0LCBpbmZhaywgc2VkZWthaCwgZWtvbm9taQogIHN5YXJpYWgpIGJlc2VydGEgamVuaXMgcGVya2FyYSByaW5jaW55YSBzZXBlcnRpIGNlcmFpIHRhbGFrLCBjZXJhaQogIGd1Z2F0LCBpc2JhdCBuaWthaCwgZGlzcGVuc2FzaSBrYXdpbiwgaGFkaGFuYWgsIGRhbiBwZW5ldGFwYW4gYWhsaQogIHdhcmlzLiBMaWhhdCBbRkFRIFBlbmdhZGlsYW4gQWdhbWEgU2FsYXRpZ2FdKGh0dHBzOi8vcGEtc2FsYXRpZ2EuZ28uaWQvZmFxLykKICBkYW4gW0luZm9IdWt1bV0oaHR0cHM6Ly9pbmZvaHVrdW0uY29tL2FydGlrZWwvcGVuZ2FkaWxhbi1hZ2FtYS1rZXdlbmFuZ2FuLXBlcmthcmEtYXBhLXNhamEpLgoKQmVyYmVkYSBkYXJpIExJU1QgeWFuZyBkaXN1c3VuIHVudHVrIHl1cmlzZGlrc2kgZGFuIGJhaGFzYSBBbWVyaWthClNlcmlrYXQsIHRha3Nvbm9taSBpbmkgZGliYW5ndW4gZGFyaSBrYXRlZ29yaSBwZXJrYXJhIGRhbiBwcmFrdGlrIGJhbnR1YW4KaHVrdW0gSW5kb25lc2lhLCB0ZXJtYXN1ayBqZW1iYXRhbiBodWt1bSBwb3NpdGlmIGRhbiBodWt1bSBJc2xhbQood2FyaXMgZmFyYWlkLCB3YWthZiwgZWtvbm9taSBzeWFyaWFoKSB5YW5nIG1lbmphZGkga2VraGFzYW4gbGFiIGluaS4KCiMjIEthaXRhbiBkZW5nYW4gd2F3YW5jYXJhIGludGFrZQoKUGlsaWhhbiAqKkthdGVnb3JpIG1hc2FsYWgqKiBwYWRhIHdhd2FuY2FyYSBpbnRha2UgYmFudHVhbiBodWt1bQooYGRvY2Fzc2VtYmxlL2ludGFrZS1iYW50dWFuLWh1a3VtLnltbGApIG1lbWFrYWkgbGFiZWwgdGluZ2thdCAxCnRha3Nvbm9taSBpbmkgcGVyc2lzIHNhbWEsIGRpdGFtYmFoIHBpbGloYW4gIkxhaW5ueWEiLiBQZW1lcmlrc2EgQ0kKbWVtdmFsaWRhc2kga2VzYW1hYW4gaXR1LCBzZWhpbmdnYSBrYXRlZ29yaSBpbnRha2UgZGFuIHRha3Nvbm9taSB0aWRhawpkYXBhdCBtZW55aW1wYW5nIGRpYW0tZGlhbS4gTGFuZ2thaCBiZXJpa3V0bnlhIHlhbmcgZGlyZW5jYW5ha2FuIGFkYWxhaAptZW1ha2FpIGthdGEga3VuY2kgdGluZ2thdCAzIHVudHVrIG1lbnlhcmFua2FuIHN1Yi1pc3UgZGFyaSB1cmFpYW4KbWFzYWxhaCB5YW5nIGRpdHVsaXMgcGVtb2hvbi4KCiMjIFBlbWFrYWlhbiB1bnR1ayBpc3N1ZSBzcG90dGluZwoKMS4gTm9ybWFsaXNhc2kgY2VyaXRhIHBlbmdndW5hIG1lbmphZGkgaHVydWYga2VjaWwuCjIuIENvY29ra2FuIGZyYXNhIGBrYXRhX2t1bmNpYCBzZXRpYXAgc3ViLWlzdSBzZWJhZ2FpIHN1YnN0cmluZy4KMy4gVXJ1dGthbiBzdWItaXN1IGRhcmkganVtbGFoIGZyYXNhIGNvY29rIHRlcmJhbnlhazsgYmlkYW5nbnlhIGFkYWxhaAogICBhd2FsYW4ga29kZSBzdWItaXN1IHRlcmF0YXMuCjQuIFRhbXBpbGthbiBzdWItaXN1IHRlcmF0YXMgYmVzZXJ0YSBgZm9ydW1fdXRhbWFgIHNlYmFnYWkgc2FyYW4gYXdhbCwKICAgYnVrYW4ga2VzaW1wdWxhbiBodWt1bS4KClBlbmNvY29rYW4ga2F0YSBrdW5jaSBhZGFsYWggZ2FyaXMgZGFzYXIgeWFuZyB0cmFuc3BhcmFuLiBJYSB0aWRhawptZW5nZ2FudGlrYW4gcGVuaWxhaWFuIGFkdm9rYXQsIHRlcnV0YW1hIHVudHVrIG1hc2FsYWggeWFuZyB0dW1wYW5nCnRpbmRpaCBhbnRhciBiaWRhbmcgKG1pc2FsbnlhIEtEUlQgeWFuZyBqdWdhIHBpZGFuYSwgYXRhdSBwaW5qb2wgeWFuZwpqdWdhIHBlcmxpbmR1bmdhbiBrb25zdW1lbikuCgojIyBTdGF0dXMgZGFuIGJhdGFzYW4KClRha3Nvbm9taSB2MC4xIGFkYWxhaCBkcmFmIHlhbmcgZGlzdXN1biBkYXJpIHN1bWJlciBkaSBhdGFzIGRhbiBsdWx1cwpwZW1lcmlrc2FhbiBzdHJ1a3R1cmFsIGxva2FsIChrb2RlIHVuaWssIGluZHVrIHZhbGlkLCBrYXRhIGt1bmNpIHRlcmlzaSwKZGFuIHVqaSBwZW5jb2Nva2FuIGNvbnRvaCBjZXJpdGEpLiBJYSAqKmJlbHVtIGRpdmFsaWRhc2kgcHJha3Rpc2kqKgooYWR2b2thdCwgTEJILCBhdGF1IHBhbml0ZXJhKSBkYW4gYmVsdW0gZGl1amkgcGFkYSBkYXRhIGNlcml0YSBueWF0YS4KS29kZSBiZXJzaWZhdCBzdGFiaWw6IGtvZGUgeWFuZyBzdWRhaCB0ZXJiaXQgdGlkYWsgZGlwYWthaSB1bGFuZyB1bnR1awptYWtuYSBsYWluOyBwZXJ1YmFoYW4gbWFrbmEgZGlsYWt1a2FuIGRlbmdhbiBtZW5hbWJhaCBrb2RlIGJhcnUuCgojIyBMaXNlbnNpCgpEYXRhIHRha3Nvbm9taSBpbmkgYmVybGlzZW5zaSBDQyBCWSA0LjAg4oCUIGxpaGF0IGBMSUNFTlNFYCBkaSBha2FyIHJlcG8uCkF0cmlidXNpOiBBaG1hZCBTYXl5aWQgQWwgQWRhbSwgTGFiIExlZ2FsIFRlY2guCg==
+# Taksonomi Masalah Hukum Indonesia
+
+Taksonomi masalah hukum berbahasa Indonesia untuk *issue spotting*:
+mengenali jenis masalah hukum dari cerita pengguna, lalu mengarahkannya ke
+forum dan bantuan yang tepat. Taksonomi ini adalah data terbuka Lab Legal
+Tech (CC BY 4.0) yang dapat dipakai ulang sebagai data.
+
+Berkas data: [`taksonomi-masalah-hukum.csv`](taksonomi-masalah-hukum.csv)
+
+## Struktur
+
+Taksonomi tersusun tiga tingkat, mengikuti pola LIST (Legal Issues
+Taxonomy) dari Stanford Legal Design Lab: kode hierarkis yang stabil,
+label kanonis, definisi bahasa sederhana, dan contoh konkret, sehingga
+dapat dipakai konsisten sebagai label oleh manusia maupun mesin.
+
+| Tingkat | Isi | Contoh kode |
+|---|---|---|
+| 1 — Bidang | Rumpun besar masalah hukum untuk perutean awal | `KEL` |
+| 2 — Kategori | Kelompok masalah dalam satu bidang | `KEL-01` |
+| 3 — Sub-isu | Masalah spesifik yang dapat dikenali dari cerita pengguna | `KEL-01-02` |
+
+Kolom CSV: `kode`, `level`, `kode_induk`, `label_id`, `label_en`,
+`definisi_id`, `kata_kunci`, `forum_utama`, `contoh_masalah`, `rujukan`.
+
+- `kata_kunci` berisi frasa bahasa sehari-hari (dipisah `;`) yang biasa
+  dipakai warga saat menceritakan masalahnya — bahan pencocokan awal
+  *issue spotting* berbasis kata kunci maupun pelabelan dataset.
+- `forum_utama` adalah forum yang lazim menangani sub-isu tersebut.
+- `rujukan` adalah dasar hukum utama, bukan nasihat hukum.
+
+Versi 0.1 memuat 13 bidang, 58 kategori, dan 113 sub-isu.
+
+## Dasar penyusunan
+
+- **LIST Stanford Legal Design Lab** — taksonomi masalah hukum yang
+  berpusat pada pengguna dan dapat dibaca mesin, dengan kode hierarkis
+  stabil, definisi bahasa sederhana, dan contoh; dipakai untuk pelabelan
+  cerita masalah hukum pada proyek Learned Hands. Lihat
+  [dataset LIST di JusticeBench](https://www.justicebench.org/dataset/LIST)
+  dan [Better Legal Internet](https://betterinternet.law.stanford.edu/).
+- **Klasifikasi perkara Indonesia** — empat lingkungan peradilan
+  (umum, agama, tata usaha negara, militer) dan pengelompokan perkara
+  Mahkamah Agung (perdata umum, perdata khusus, pidana umum, pidana
+  khusus, perdata agama, pidana militer, TUN), lihat ringkasan di
+  [jangkargroups.co.id](https://jangkargroups.co.id/mahkamah-agung-membawahi-4-peradilan-yaitu-pengertian/).
+- **Kewenangan Pengadilan Agama** — sembilan bidang Pasal 49 UU 3/2006
+  (perkawinan, waris, wasiat, hibah, wakaf, zakat, infak, sedekah, ekonomi
+  syariah) beserta jenis perkara rincinya seperti cerai talak, cerai
+  gugat, isbat nikah, dispensasi kawin, hadhanah, dan penetapan ahli
+  waris. Lihat [FAQ Pengadilan Agama Salatiga](https://pa-salatiga.go.id/faq/)
+  dan [InfoHukum](https://infohukum.com/artikel/pengadilan-agama-kewenangan-perkara-apa-saja).
+
+Berbeda dari LIST yang disusun untuk yurisdiksi dan bahasa Amerika
+Serikat, taksonomi ini dibangun dari kategori perkara dan praktik bantuan
+hukum Indonesia, termasuk jembatan hukum positif dan hukum Islam
+(waris faraid, wakaf, ekonomi syariah) yang menjadi kekhasan lab ini.
+
+## Kaitan dengan wawancara intake
+
+Pilihan **Kategori masalah** pada wawancara intake bantuan hukum
+(`docassemble/intake-bantuan-hukum.yml`) memakai label tingkat 1
+taksonomi ini persis sama, ditambah pilihan "Lainnya". Pemeriksa CI
+memvalidasi kesamaan itu, sehingga kategori intake dan taksonomi tidak
+dapat menyimpang diam-diam. Langkah berikutnya yang direncanakan adalah
+memakai kata kunci tingkat 3 untuk menyarankan sub-isu dari uraian
+masalah yang ditulis pemohon.
+
+## Pemakaian untuk issue spotting
+
+1. Normalisasi cerita pengguna menjadi huruf kecil.
+2. Cocokkan frasa `kata_kunci` setiap sub-isu sebagai substring.
+3. Urutkan sub-isu dari jumlah frasa cocok terbanyak; bidangnya adalah
+   awalan kode sub-isu teratas.
+4. Tampilkan sub-isu teratas beserta `forum_utama` sebagai saran awal,
+   bukan kesimpulan hukum.
+
+Pencocokan kata kunci adalah garis dasar yang transparan. Ia tidak
+menggantikan penilaian advokat, terutama untuk masalah yang tumpang
+tindih antar bidang (misalnya KDRT yang juga pidana, atau pinjol yang
+juga perlindungan konsumen).
+
+## Status dan batasan
+
+Taksonomi v0.1 adalah draf yang disusun dari sumber di atas dan lulus
+pemeriksaan struktural lokal (kode unik, induk valid, kata kunci terisi,
+dan uji pencocokan contoh cerita). Ia **belum divalidasi praktisi**
+(advokat, LBH, atau panitera) dan belum diuji pada data cerita nyata.
+Kode bersifat stabil: kode yang sudah terbit tidak dipakai ulang untuk
+makna lain; perubahan makna dilakukan dengan menambah kode baru.
+
+## Lisensi
+
+Data taksonomi ini berlisensi CC BY 4.0 — lihat `LICENSE` di akar repo.
+Atribusi: Ahmad Sayyid Al Adam, Lab Legal Tech.

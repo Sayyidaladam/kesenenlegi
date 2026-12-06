@@ -7,10 +7,13 @@ Tech terbuka) untuk dua karya yang statusnya masih draf:
    129 sub-isu berkode stabil ([`taksonomi/taksonomi-masalah-hukum.csv`](../taksonomi/taksonomi-masalah-hukum.csv)),
    sesudah peninjauan AI putaran 1 ([`validasi-ai.md`](validasi-ai.md));
    dipakai untuk *issue spotting* pada wawancara intake bantuan hukum.
-2. **Mode KHI kalkulator faraid v0.2** — ahli waris pengganti Pasal 185,
-   wasiat wajibah Pasal 209, anak luar kawin Pasal 186, dan radd Pasal
-   193 KHI ([`docs/faraid/kaidah-kalkulator-faraid.md`](../docs/faraid/kaidah-kalkulator-faraid.md)),
-   dengan 49 kasus uji yang lulus terhadap implementasi referensi.
+2. **Mode KHI kalkulator faraid v0.3** — ahli waris pengganti Pasal 185
+   (tiga mekanika batas ayat (2)), anak luar kawin bercabang Pasal 186,
+   radd Pasal 193, wasiat wajibah terhitung Pasal 209 dengan plafon
+   gabungan Pasal 195 ayat (2)/201, saringan Pasal 171 huruf c/173,
+   keponakan SEMA 3/2015, dan harta bersama per rumah tangga
+   ([`docs/faraid/kaidah-kalkulator-faraid.md`](../docs/faraid/kaidah-kalkulator-faraid.md)),
+   dengan 66/66 kasus uji lulus di suite referensi dan wawancara.
 
 Keduanya belum divalidasi praktisi. Paket ini meminta penilaian
 praktisi atas titik-titik keputusan yang paling menentukan, dalam
@@ -24,9 +27,9 @@ format yang dapat dijawab per butir tanpa membaca seluruh repo.
   taksonomi atau nomor keputusan (mis. `TAN-01-01`, `KHI-2`).
 - Perkiraan waktu: Bagian A ±30 menit, Bagian B ±30 menit. Praktisi
   boleh mengisi hanya bagian sesuai keahliannya.
-- Hasil validasi dipakai untuk revisi v0.2 taksonomi dan penegasan
-  kaidah mode KHI; ringkasannya diterbitkan di repo dengan atribusi
-  validator (atau anonim bila diminta).
+- Hasil validasi dipakai untuk revisi taksonomi berikutnya dan
+  penegasan kaidah mode KHI; ringkasannya diterbitkan di repo dengan
+  atribusi validator (atau anonim bila diminta).
 
 ## Profil validator yang dicari
 
@@ -42,7 +45,7 @@ format yang dapat dijawab per butir tanpa membaca seluruh repo.
 
 ### A1. Kelengkapan bidang dan kategori
 
-Tiga belas bidang v0.1: Keluarga & perkawinan, Waris & wasiat, Tanah & properti, Ketenagakerjaan, Konsumen, Usaha & korporasi, Keuangan & perbankan, Pidana, Perdata umum, Tata usaha negara & administrasi, Lingkungan hidup & sumber daya alam, Digital, data & kekayaan intelektual, Kesehatan.
+Tiga belas bidang v0.2: Keluarga & perkawinan, Waris & wasiat, Tanah & properti, Ketenagakerjaan, Konsumen, Usaha & korporasi, Keuangan & perbankan, Pidana, Perdata umum, Tata usaha negara & administrasi, Lingkungan hidup & sumber daya alam, Digital, data & kekayaan intelektual, Kesehatan.
 
 1. Adakah bidang masalah warga yang sering Anda tangani tetapi tidak
    terwakili 13 bidang ini? Sebutkan dan beri contoh kasusnya.
@@ -60,6 +63,15 @@ Dua sub-isu pertama tiap bidang ditampilkan sebagai contoh; data penuh
 ada pada CSV taksonomi dan database Notion lab. Nilai: apakah forum
 utama sesuai praktik, dan apakah kata kunci menangkap cara warga
 bercerita?
+
+Sebagai bahan penilaian yang jujur: pada uji hold-out independen v3
+(26 cerita warga baru), kata kunci saja hanya tepat 3/26; pencocokan
+semantik hibrida mencapai tepat-1 13/26 dengan bidang benar dalam
+tiga teratas 21/26. Kesimpulan lab saat ini: kata kunci saja tidak
+cukup, dan pertanyaan klarifikasi serta pilihan pemohon adalah
+penentu kategori — kategori tidak ditetapkan diam-diam. Skor kata
+kunci Anda membantu kami memperkaya dokumen sub-isu dari praktik,
+bukan dari data uji.
 
 | Kode | Sub-isu | Forum utama | Kata kunci | Skor forum (1–5) | Skor kata kunci (1–5) |
 |---|---|---|---|---|---|
@@ -245,7 +257,7 @@ Skor: ___/5 · Catatan: ___________________________________________
 ## Tindak lanjut
 
 1. Lab merekap skor dan koreksi per kode/keputusan, lalu menerbitkan
-   revisi taksonomi v0.2 dan penegasan kaidah mode KHI sebagai pull
+   revisi taksonomi v0.3 dan penegasan kaidah mode KHI sebagai pull
    request terbuka yang menautkan masukan validator.
 2. Butir dengan skor rata-rata ≤ 3 wajib dijawab dengan perubahan
    atau alasan tertulis mengapa kaidah lab dipertahankan.

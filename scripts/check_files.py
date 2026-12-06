@@ -81,6 +81,27 @@ for rel in ["README.md", "riset/peta-lab-legal-tech.md"]:
         if not (md_path.parent / target).exists():
             errors.append(f"{rel}: tautan relatif rusak: {target}")
 
+# --- Judul sub-bagian Markdown tidak boleh terduplikasi di bawah
+# --- induk yang sama (blok tersalin dua kali lolos tanpa penjaga ini) ---
+for md_path in sorted(ROOT.glob("riset/*.md")):
+    parent = ""
+    seen_headings = {}
+    for i, line in enumerate(md_path.read_text(encoding="utf-8").splitlines(), start=1):
+        m = re.match(r"^(#{2,3})\s+(.*)", line)
+        if not m:
+            continue
+        level, title = m.group(1), m.group(2).strip()
+        if level == "##":
+            parent = title
+        else:
+            key = (parent, title)
+            if key in seen_headings:
+                errors.append(
+                    f"{md_path.relative_to(ROOT)} baris {i}: judul sub-bagian "
+                    f"duplikat di bawah '{parent}': {title} "
+                    f"(pertama di baris {seen_headings[key]})")
+            seen_headings[key] = i
+
 # --- Workflow CI (peringatan: berkas workflow hanya dapat diubah
 # --- pemilik akun atau App dengan izin workflows) ---
 workflow_path = ROOT / ".github" / "workflows" / "validate.yml"

@@ -40,7 +40,8 @@ lab: https://sayyidaladam.github.io/kesenenlegi.
 > 1. **Taksonomi masalah hukum Indonesia** (13 bidang, 59 kategori, 129
 >    sub-isu) untuk *issue spotting* pada wawancara intake bantuan hukum.
 > 2. **Mode KHI kalkulator faraid**, yang menerapkan Pasal 185, 186, 193,
->    dan 209 Kompilasi Hukum Islam di atas kaidah faraid.
+>    195, 201, dan 209 Kompilasi Hukum Islam beserta saringan Pasal 171
+>    huruf c dan 173 di atas kaidah faraid.
 >
 > Keduanya sudah melewati peninjauan adversarial berbasis AI terhadap teks
 > peraturan, SEMA, dan yurisprudensi (laporan terlampir). Peninjauan itu
@@ -73,7 +74,7 @@ lab: https://sayyidaladam.github.io/kesenenlegi.
 
 | Validator | Kanal pengiriman | Fokus yang diminta | Paragraf penyesuaian |
 |---|---|---|---|
-| Prof. Dr. H. Amran Suadi, S.H., M.Hum., M.M. | Surat resmi/forum PERADI DPC Jakarta Barat | Mode KHI: wasiat wajibah (KHI-3), anak luar kawin (KHI-4), radd (KHI-5) | Menyebut paparan beliau 28 November 2025 tentang wasiat wajibah di forum PERADI DPC Jakarta Barat yang mencakup anak tiri, pasangan beda agama, dan cucu terhalang — ketiganya kini menjadi cabang eksplisit mode KHI v0.3 (K11–K15). |
+| Prof. Dr. H. Amran Suadi, S.H., M.Hum., M.M. | Surat resmi/forum PERADI DPC Jakarta Barat | Mode KHI: wasiat wajibah (KHI-3), anak luar kawin (KHI-4), radd (KHI-5) | Merujuk paparan beliau pada Level Up With DPC Peradi Jakarta Barat Volume 14, 28 November 2025, “Wasiat Wajibah sebagai Instrumen Keadilan dalam Pembagian Harta Warisan” (sumber: peradijakartabarat.or.id). Enam kriteria penerima beliau — anak angkat/orang tua angkat, anak tiri, suami-istri berbeda agama, anak kandung nonmuslim, anak di luar perkawinan, cucu terhalang (ahli waris pengganti) — dipetakan jujur ke mode KHI v0.3: anak angkat/orang tua angkat K05, K23–K24; anak luar kawin K07–K08, K11–K14; anak nonmuslim K15; cucu terhalang Pasal 185 K01–K04, K02b–K02c. Anak tiri dan suami-istri berbeda agama belum termodel sebagai penerima tersendiri dan ditanyakan eksplisit (patut cabang eksplisit? besaran?). Koreksi 6 Desember 2026 menggantikan klaim lama bahwa ketiganya (anak tiri, pasangan beda agama, cucu terhalang) sudah cabang eksplisit K11–K15 — pemetaan itu tidak sesuai isi kasus K11–K15. |
 | Dr. H. Yasardin, S.H., M.Hum. | Surat resmi kelembagaan ke Mahkamah Agung/Badilag | Mode KHI: mekanika batas Pasal 185 ayat (2) (KHI-1) dan keseragaman radd (KHI-5) | Memohon pandangan kelembagaan Kamar Agama atas tiga mekanika batas yang disajikan dengan kasus pembanding K02/K02b/K02c, serta praktik radd ke pasangan yang terbelah antar-Pengadilan Agama. |
 | Prof. Dr. Euis Nurlaelawati, M.A. | Fakultas Syari'ah dan Hukum UIN Sunan Kalijaga | Bidang KEL/WAR taksonomi dan mode KHI secara keseluruhan | Memohon penilaian dari sisi hukum keluarga Islam dan praktik Pengadilan Agama, termasuk kecukupan satu sub-isu waris adat (WAR-03-01). |
 | Dr. Faqihuddin Abdul Kodir | Fahmina Institute/ISIF Cirebon | Bidang KEL (KDRT, kekerasan seksual, nikah beda agama) dan perspektif hukum Islam taksonomi | Memohon penilaian atas pilihan dua jalur KDRT (pidana + perlindungan/perceraian) dan sub-isu kekerasan seksual UU TPKS dari perspektif keadilan gender dalam hukum Islam. |

@@ -114,6 +114,39 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:var(--paper2)
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 footer h3{color:var(--navy);margin:.2em 0 .4em}
 .hidden{display:none}
+
+/* --- elemen visual komunikatif --- */
+.hero-motif{width:120px;height:86px;margin:0 auto 4px;display:block}
+.vizcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.vizcard h3{margin-top:0}
+.vizbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.vizbtn{font:inherit;font-size:.88rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fffdf4;color:var(--ink);cursor:pointer}
+.vizbtn.active{background:var(--navy);color:#f8f3e2;border-color:var(--navy)}
+.bar-row{display:grid;grid-template-columns:190px 1fr 170px;gap:10px;align-items:center;margin:7px 0;font-size:.92rem}
+.bar-track{background:#e9dcb8;border-radius:8px;height:22px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;transition:width .5s ease}
+.bar-lab{text-align:right;color:var(--ink-soft);font-size:.86rem}
+.viznote{font-size:.9rem;color:var(--ink-soft);margin-top:10px}
+.tbar-row{display:grid;grid-template-columns:230px 1fr 120px;gap:10px;align-items:center;margin:5px 0;font-size:.9rem;cursor:pointer;border-radius:8px;padding:2px 4px}
+.tbar-row:hover{background:#efe7cb}
+.tbar-row.active{background:#e9dcb8}
+.storychips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.storybox{background:#efe7cb;border:1px dashed var(--gold-soft);border-radius:var(--radius);padding:14px 16px;font-size:1rem}
+.storybox mark{background:#f3d97b;border-radius:4px;padding:0 3px}
+.storyflow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.storyflow .arrow{font-size:1.3rem;color:var(--gold)}
+.storyres{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.prog{display:flex;gap:4px;margin-top:5px;align-items:center}
+.prog i{width:26px;height:6px;border-radius:3px;background:#d8c9a3}
+.prog i.on{background:var(--green)}
+.prog i.off{background:#d8c9a3}
+.prog small{font-size:.72rem;color:var(--muted);margin-left:4px}
+.roadmap{position:relative;margin-left:10px;padding-left:22px;border-left:3px solid var(--line)}
+.roadmap li{position:relative;border-left:none!important;margin-bottom:10px}
+.roadmap li::before{content:"";position:absolute;left:-31px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--gold-soft)}
+.roadmap li.done::before{background:var(--green);border-color:var(--green)}
+.tab svg{vertical-align:-3px;margin-right:6px}
+@media(max-width:640px){.bar-row{grid-template-columns:120px 1fr 110px}.tbar-row{grid-template-columns:140px 1fr 90px}}
 </style>
 </head>
 <body>
@@ -134,6 +167,15 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
 <div class="hero" id="atas">
   <div class="wrap">
     <div class="eyebrow">Lab Legal Tech Terbuka · Indonesia</div>
+    <svg class="hero-motif" viewBox="0 0 120 86" fill="none" stroke="#8a6508" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <line x1="60" y1="10" x2="60" y2="66"/><line x1="18" y1="18" x2="102" y2="18"/>
+      <circle cx="60" cy="8" r="4" fill="#8a6508"/>
+      <line x1="18" y1="18" x2="8" y2="38"/><line x1="18" y1="18" x2="28" y2="38"/>
+      <path d="M4 38 Q18 50 32 38" fill="#e9dcb8"/>
+      <line x1="102" y1="18" x2="92" y2="38"/><line x1="102" y1="18" x2="112" y2="38"/>
+      <path d="M88 38 Q102 50 116 38" fill="#e9dcb8"/>
+      <line x1="42" y1="74" x2="78" y2="74"/><line x1="60" y1="66" x2="60" y2="74"/>
+    </svg>
     <h1>Kesenen Legi</h1>
     <p class="tag">Seni menyikapi hukum</p>
     <p class="sub">Kesenen Legi adalah halaman publik <strong>Lab Legal Tech</strong> milik
@@ -201,9 +243,9 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <span class="pill draf">DRAF v0.1</span> — struktur mengikuti dokumentasi resmi Docassemble dan lulus
     pemeriksaan lokal, tetapi belum dijalankan di server.</p>
     <div class="tabs">
-      <button class="tab active" data-mod="intake">Intake Bantuan Hukum</button>
-      <button class="tab" data-mod="kuasa">Surat Kuasa Khusus</button>
-      <button class="tab" data-mod="faraid">Kalkulator Waris Faraid</button>
+      <button class="tab active" data-mod="intake"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>Intake Bantuan Hukum</button>
+      <button class="tab" data-mod="kuasa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Surat Kuasa Khusus</button>
+      <button class="tab" data-mod="faraid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="7" x2="20" y2="7"/><path d="M4 7l-2 5a3.5 3.5 0 0 0 4 0Z"/><path d="M20 7l-2 5a3.5 3.5 0 0 0 4 0Z"/></svg>Kalkulator Waris Faraid</button>
     </div>
     <div class="panel">
       <p id="mod-desc" style="margin-top:0"></p>
@@ -212,6 +254,29 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <p style="margin-bottom:0"><small>Sumber wawancara:
       <a id="mod-src" href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml">berkas YAML di GitHub</a>
       · Data yang diisi pengguna hanya tersimpan pada sesi wawancara.</small></p>
+    </div>
+
+    
+    <div class="vizcard" id="viz-faraid">
+      <h3>Visual faraid: bagaimana harta dibagi?</h3>
+      <p class="lead">Tiga contoh hitungan dari harta bersih <strong>Rp120.000.000</strong> — pilih skenarionya dan lihat porsi tiap ahli waris sebagai batang. Pecahannya eksak, sama seperti yang dihitung kalkulator lab.</p>
+      <div class="vizbtns" id="faraid-btns"></div>
+      <div id="faraid-bars"></div>
+      <p class="viznote" id="faraid-note"></p>
+    </div>
+
+    <div class="vizcard" id="viz-taksonomi">
+      <h3>Peta taksonomi: 13 bidang masalah hukum</h3>
+      <p class="lead">Panjang batang menunjukkan jumlah sub-isu tiap bidang (total 201 baris: 13 bidang, 59 kategori, 129 sub-isu). Klik satu bidang untuk melihat jalur awalnya pada demo di bawah.</p>
+      <div id="taks-bars"></div>
+    </div>
+
+    <div class="vizcard" id="viz-spotting">
+      <h3>Sorot isu: dari cerita warga ke bidang hukum</h3>
+      <p class="lead">Beginilah <em>issue spotting</em> bekerja — kata kunci dalam cerita warga disorot, lalu cerita diarahkan ke bidang taksonomi yang tepat. Coba tiga cerita ini:</p>
+      <div class="storychips" id="story-chips"></div>
+      <div class="storybox" id="story-box">Pilih satu cerita di atas.</div>
+      <div class="storyflow" id="story-flow"></div>
     </div>
 
     <h3 style="margin-top:34px">Coba: dari masalah ke jalur awal</h3>
@@ -310,15 +375,15 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     Label hanya naik setelah pengujian nyata dilakukan — tidak ada klaim fungsi sebelum itu.</p>
     <table class="status">
       <tr><th>Karya</th><th>Pemeriksaan lokal</th><th>Server / tayang</th><th>Label</th></tr>
-      <tr><td><strong>Intake Bantuan Hukum</strong></td>
+      <tr><td><strong>Intake Bantuan Hukum</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
         <td>Lulus: pemeriksa berkas, validator struktur wawancara, simulasi logika, render draf</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
-      <tr><td><strong>Surat Kuasa Khusus</strong></td>
+      <tr><td><strong>Surat Kuasa Khusus</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
         <td>Lulus: termasuk simulasi dua skenario (perorangan &amp; badan hukum) dan render draf</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
-      <tr><td><strong>Kalkulator Waris Faraid</strong></td>
+      <tr><td><strong>Kalkulator Waris Faraid</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
         <td>Lulus: 66/66 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), dan radd (jumhur vs Pasal 193 KHI)</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
@@ -461,7 +526,7 @@ const DEMO = [
   },
   {
     "k": "Waris & wasiat",
-    "first": "Pewarisan, wasiat, hibah, dan wakaf menurut hukum Islam, KUHPerdata, dan adat. Forum utama: Pengadilan Agama; Pengadilan Agama / konsultasi.",
+    "first": "Pewarisan, wasiat, hibah, dan wakaf menurut hukum Islam, KUHPerdata, dan adat. Forum utama: Pengadilan Agama (Muslim) / Pengadilan Negeri atau notaris (non-Muslim); Pengadilan Agama / konsultasi.",
     "docs": "Kategori terkait: Waris Islam (faraid), Waris KUHPerdata, Waris adat, Wasiat, hibah & wakaf. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Hitung awal dengan modul Kalkulator Waris Faraid; pencatatan bantuan hukum lewat modul Intake."
   },
@@ -473,7 +538,7 @@ const DEMO = [
   },
   {
     "k": "Ketenagakerjaan",
-    "first": "Hubungan kerja, upah, PHK, dan jaminan sosial pekerja. Forum utama: Disnaker / Pengadilan Hubungan Industrial; Disnaker / Pengadilan Negeri.",
+    "first": "Hubungan kerja, upah, PHK, dan jaminan sosial pekerja. Forum utama: Disnaker / Pengadilan Hubungan Industrial; Pengadilan Hubungan Industrial (bila hubungan kerja) / Pengadilan Negeri (kemitraan).",
     "docs": "Kategori terkait: PHK & pesangon, Upah & hak normatif, Perjanjian & status kerja, Jaminan sosial & K3, Perselisihan industrial, Pekerja migran. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
@@ -491,19 +556,19 @@ const DEMO = [
   },
   {
     "k": "Keuangan & perbankan",
-    "first": "Kredit, jaminan, asuransi, pinjaman daring, dan ekonomi syariah. Forum utama: Bank / OJK / Pengadilan Negeri; KPKNL / Pengadilan Negeri.",
+    "first": "Kredit, jaminan, asuransi, pinjaman daring, dan ekonomi syariah. Forum utama: Bank / LAPS SJK / Pengadilan Negeri (OJK: kanal pengaduan); KPKNL / Pengadilan Negeri.",
     "docs": "Kategori terkait: Kredit & pembiayaan, Jaminan, Pinjaman daring, Asuransi, Ekonomi syariah, Investasi. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
   {
     "k": "Pidana",
-    "first": "Tindak pidana, proses peradilan pidana, dan hak korban serta tersangka. Forum utama: Kepolisian / Pengadilan Negeri; Kepolisian / BNN / Pengadilan Negeri.",
+    "first": "Tindak pidana, proses peradilan pidana, dan hak korban serta tersangka. Forum utama: Kepolisian / Pengadilan Negeri; Kepolisian / UPTD PPA / Pengadilan Negeri.",
     "docs": "Kategori terkait: Pidana umum, Pidana khusus, Proses & hak. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
   {
     "k": "Perdata umum",
-    "first": "Perjanjian, perbuatan melawan hukum, dan utang piutang antar pihak. Forum utama: Pengadilan Negeri; Kepolisian / Pengadilan Negeri.",
+    "first": "Perjanjian, perbuatan melawan hukum, dan utang piutang antar pihak. Forum utama: Pengadilan Negeri; Jasa Raharja / Kepolisian / Pengadilan Negeri.",
     "docs": "Kategori terkait: Perjanjian, Perbuatan melawan hukum, Utang piutang, Perbuatan hukum lain. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
@@ -521,13 +586,13 @@ const DEMO = [
   },
   {
     "k": "Digital, data & kekayaan intelektual",
-    "first": "Data pribadi, transaksi elektronik, dan hak kekayaan intelektual. Forum utama: Lembaga PDP / Kepolisian / Pengadilan Negeri; Kepolisian / Pengadilan Negeri.",
+    "first": "Data pribadi, transaksi elektronik, dan hak kekayaan intelektual. Forum utama: Kementerian Komunikasi dan Digital (pengawasan transisi) / Kepolisian / Pengadilan Negeri; Kepolisian / Pengadilan Negeri.",
     "docs": "Kategori terkait: Data pribadi, Transaksi elektronik, Merek, Hak cipta, Paten & desain. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
   {
     "k": "Kesehatan",
-    "first": "Layanan kesehatan, sengketa medis, dan jaminan kesehatan. Forum utama: MKDKI / Pengadilan Negeri / Kepolisian; Rumah sakit / Pengadilan Negeri.",
+    "first": "Layanan kesehatan, sengketa medis, dan jaminan kesehatan. Forum utama: Majelis Disiplin Profesi (Konsil Kesehatan Indonesia) / Pengadilan Negeri / Kepolisian; Rumah sakit / Pengadilan Negeri.",
     "docs": "Kategori terkait: Sengketa medis, Jaminan kesehatan, Layanan & obat. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   }
@@ -573,6 +638,66 @@ function renderGlos(q){
 }
 document.getElementById("glos-search").addEventListener("input", e=>renderGlos(e.target.value));
 renderGlos("");
+</script>
+
+<script>
+const FARAID_VIZ = [
+ {judul:"Dasar: istri, ibu, anak laki-laki & perempuan", note:"Istri dan ibu mengambil bagian pasti (furud); sisanya untuk anak sebagai asabah dengan perbandingan 2:1.", rows:[
+   {n:"Istri", f:"1/8", pct:12.5, rp:"Rp15.000.000", c:"#a97e10"},
+   {n:"Ibu", f:"1/6", pct:16.67, rp:"Rp20.000.000", c:"#7a8b4f"},
+   {n:"Anak laki-laki", f:"17/36", pct:47.22, rp:"Rp56.666.667", c:"#3e3823"},
+   {n:"Anak perempuan", f:"17/72", pct:23.61, rp:"Rp28.333.333", c:"#b8860b"}]},
+ {judul:"Kasus aul: suami, ibu, dua anak perempuan", note:"Jumlah bagian pasti melebihi harta (1/2 + 1/6 + 2/3 = 8/6), sehingga penyebut dinaikkan menjadi 8 (aul) dan semua bagian menyusut sebanding.", rows:[
+   {n:"Suami", f:"3/8", pct:37.5, rp:"Rp45.000.000", c:"#3e3823"},
+   {n:"Ibu", f:"1/8", pct:12.5, rp:"Rp15.000.000", c:"#7a8b4f"},
+   {n:"Anak perempuan 1", f:"2/8", pct:25, rp:"Rp30.000.000", c:"#b8860b"},
+   {n:"Anak perempuan 2", f:"2/8", pct:25, rp:"Rp30.000.000", c:"#c9a227"}]},
+ {judul:"Muqasamah: kakek, saudara kandung, ibu", note:"Sesudah ibu mengambil 1/6, sisa 5/6 dibagi kakek dan saudara secara muqasamah (Syafi'i). Menurut Abu Hanifah, kakek mengambil seluruh sisa 5/6 dan saudara terhalang.", rows:[
+   {n:"Ibu", f:"1/6", pct:16.67, rp:"Rp20.000.000", c:"#7a8b4f"},
+   {n:"Kakek", f:"5/12", pct:41.67, rp:"Rp50.000.000", c:"#3e3823"},
+   {n:"Saudara kandung laki-laki", f:"5/12", pct:41.67, rp:"Rp50.000.000", c:"#b8860b"}]}
+];
+const fb = document.getElementById("faraid-btns"), fbars = document.getElementById("faraid-bars"), fnote = document.getElementById("faraid-note");
+function renderFaraid(i){
+  fb.querySelectorAll(".vizbtn").forEach((x,j)=>x.classList.toggle("active", i===j));
+  const s = FARAID_VIZ[i];
+  fbars.innerHTML = s.rows.map(r =>
+    '<div class="bar-row"><span>' + r.n + '</span><div class="bar-track"><div class="bar-fill" style="width:' + r.pct + '%;background:' + r.c + '"></div></div><span class="bar-lab">' + r.f + ' · ' + r.pct.toFixed(1).replace(".",",") + '% · ' + r.rp + '</span></div>').join("");
+  fnote.textContent = s.note;
+}
+FARAID_VIZ.forEach((s,i)=>{ const b=document.createElement("button"); b.className="vizbtn"; b.textContent=s.judul; b.onclick=()=>renderFaraid(i); fb.appendChild(b); });
+renderFaraid(0);
+
+const TAKS = [{"k": "Keluarga & perkawinan", "kat": 5, "sub": 17}, {"k": "Waris & wasiat", "kat": 4, "sub": 10}, {"k": "Tanah & properti", "kat": 5, "sub": 13}, {"k": "Ketenagakerjaan", "kat": 6, "sub": 12}, {"k": "Konsumen", "kat": 4, "sub": 7}, {"k": "Usaha & korporasi", "kat": 5, "sub": 7}, {"k": "Keuangan & perbankan", "kat": 6, "sub": 12}, {"k": "Pidana", "kat": 3, "sub": 13}, {"k": "Perdata umum", "kat": 4, "sub": 8}, {"k": "Tata usaha negara & administrasi", "kat": 5, "sub": 10}, {"k": "Lingkungan hidup & sumber daya alam", "kat": 4, "sub": 7}, {"k": "Digital, data & kekayaan intelektual", "kat": 5, "sub": 8}, {"k": "Kesehatan", "kat": 3, "sub": 5}];
+const tb = document.getElementById("taks-bars");
+const maxSub = Math.max(...TAKS.map(t=>t.sub));
+TAKS.forEach((t,i)=>{
+  const row = document.createElement("div"); row.className = "tbar-row";
+  row.innerHTML = '<span>' + t.k + '</span><div class="bar-track"><div class="bar-fill" style="width:' + (t.sub/maxSub*100) + '%;background:#a97e10"></div></div><span class="bar-lab">' + t.kat + ' kategori · ' + t.sub + ' sub-isu</span>';
+  row.onclick = ()=>{
+    tb.querySelectorAll(".tbar-row").forEach(x=>x.classList.remove("active"));
+    row.classList.add("active");
+    const btns = document.querySelectorAll("#demo-grid .demobtn");
+    if (btns[i]) { btns[i].click(); document.getElementById("demo-result").scrollIntoView({behavior:"smooth", block:"nearest"}); }
+  };
+  tb.appendChild(row);
+});
+
+const STORIES = [
+ {label:"Gaji tidak dibayar", text:"Gaji saya tiga bulan tidak dibayar, perusahaan selalu janji minggu depan.", kw:["Gaji","tidak dibayar","perusahaan"], bidang:"Ketenagakerjaan", forum:"Disnaker / Pengadilan Hubungan Industrial", modul:"Intake Bantuan Hukum"},
+ {label:"Rumah warisan dikuasai kakak", text:"Kakak menguasai rumah warisan peninggalan ayah dan tidak mau membagi ke kami.", kw:["warisan","peninggalan ayah","tidak mau membagi"], bidang:"Waris & wasiat", forum:"Pengadilan Agama", modul:"Kalkulator Waris Faraid untuk hitung awal"},
+ {label:"Sertifikat tanah hilang", text:"Sertifikat tanah saya hilang, saya mau mengurus penggantinya di BPN.", kw:["Sertifikat tanah","hilang","BPN"], bidang:"Tanah & properti", forum:"BPN / Pengadilan Negeri", modul:"Intake Bantuan Hukum"}
+];
+const sc = document.getElementById("story-chips"), sb = document.getElementById("story-box"), sf = document.getElementById("story-flow");
+function renderStory(i){
+  sc.querySelectorAll(".vizbtn").forEach((x,j)=>x.classList.toggle("active", i===j));
+  const s = STORIES[i]; let html = s.text;
+  s.kw.forEach(k=>{ html = html.replace(k, "<mark>" + k + "</mark>"); });
+  sb.innerHTML = "“" + html + "”";
+  sf.innerHTML = '<span class="arrow">→</span><div class="storyres"><strong>' + s.bidang + '</strong><br><small>Forum: ' + s.forum + ' · Modul: ' + s.modul + '</small></div>';
+}
+STORIES.forEach((s,i)=>{ const b=document.createElement("button"); b.className="vizbtn"; b.textContent=s.label; b.onclick=()=>renderStory(i); sc.appendChild(b); });
+renderStory(0);
 </script>
 </body>
 </html>

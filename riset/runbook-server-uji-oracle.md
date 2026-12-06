@@ -14,8 +14,16 @@ sehingga tidak dapat diwakilkan.
    konsisten agar verifikasi tidak ditolak.
 2. Isi nama, surel, negara Indonesia; verifikasi nomor telepon.
 3. **Pilih Home Region dengan hati-hati — permanen dan tidak dapat
-   diubah:** pilih **Singapore** (ap-singapore-1), atau Batam
-   (ap-batam-1) bila tersedia pada daftar.
+   diubah:** pilih **Singapore West** (ap-singapore-2). Keputusan
+   5 Desember 2026 saat pendaftaran menampilkan dua opsi Singapura:
+   region yang lebih baru ini antrean kapasitas Ampere gratisnya
+   jauh lebih sepi daripada Singapore lama (ap-singapore-1) yang
+   sering "out of host capacity" untuk akun gratis, dengan latensi
+   ke Indonesia yang sama.
+   Catatan: tautan verifikasi email pendaftaran hanya berlaku
+   ±30 menit; bila kedaluwarsa, gunakan opsi kirim ulang pada
+   halaman pendaftaran — formulir awal tidak perlu diisi ulang
+   dari nol selama sesi pendaftaran masih terbuka.
 4. Masukkan kartu kredit/debit untuk verifikasi (otorisasi sementara
    ±US$1, bukan tagihan). Bila kartu gagal dua kali, berhenti dan
    hubungi dukungan Oracle; jangan mencoba berulang kali.
@@ -23,7 +31,10 @@ sehingga tidak dapat diwakilkan.
 6. Buat instance: Compute → Instances → Create instance.
    - Nama: `kesenenlegi-uji`
    - Image: Ubuntu 24.04 (aarch64)
-   - Shape: Ampere `VM.Standard.A1.Flex`, 4 OCPU, RAM 24 GB
+   - Shape: Ampere `VM.Standard.A1.Flex`, 2 OCPU, RAM 12 GB
+     (alokasi Always Free terkini; Oracle menurunkannya dari
+     4 OCPU/24 GB sejak Juni 2026 — dikoreksi 5 Desember 2026;
+     tetap jauh di atas kebutuhan Docassemble 4 GB)
    - Boot volume: 100 GB (dalam batas gratis 200 GB)
    - Jaringan: VCN bawaan; pastikan IP publik teralokasi
    - Kunci SSH: tempel kunci publik Muse pada langkah 7
@@ -34,8 +45,9 @@ sehingga tidak dapat diwakilkan.
    ```
 
 8. Bila muncul "Out of host capacity": coba Availability Domain
-   lain, turunkan ke 2 OCPU/12 GB, atau naikkan akun ke Pay As You
-   Go (sumber daya Always Free tetap gratis) lalu ulangi.
+   lain, buat shape lebih kecil sementara (misalnya 1 OCPU/6 GB)
+   lalu naikkan ukurannya, atau naikkan akun ke Pay As You Go
+   (sumber daya Always Free tetap gratis) lalu ulangi.
 9. Daftarkan sub-domain gratis di duckdns.org, misalnya
    `uji-kesenenlegi.duckdns.org`, arahkan ke IP publik instance.
 10. Batasi akses SSH hanya dari IP Muse: Networking → Virtual

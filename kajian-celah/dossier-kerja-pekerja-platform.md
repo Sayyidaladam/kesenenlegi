@@ -4,6 +4,20 @@ Status: DRAF KAJIAN — bukan nasihat hukum, bukan permohonan yang
 sudah diajukan. Disusun 6 Desember 2026 mengikuti templat dossier
 program kajian celah. Kode temuan: KER-CELAH-01.
 
+Catatan 6 Desember 2026 (Langkah 3 Fase 3): paket persiapan
+pengajuan pengujian undang-undang ke Mahkamah Konstitusi sudah
+disusun di `pengajuan-mk-pekerja-platform.md` (draf permohonan
+format MK, analisis pemohon, checklist pendaftaran). Temuan
+KER-CELAH-01 naik ke tangga "keputusan pengguna"; belum ada
+pengajuan resmi. Penajaman atas dossier ini: Pasal 251
+UU 27/2026 mewajibkan pembayaran uang pesangon, uang
+penghargaan masa kerja, uang penggantian hak, dan/atau uang
+pisah saat pengakhiran hubungan pekerjaan tertentu Pasal 102,
+tetapi besarnya ditentukan berdasarkan kesepakatan tanpa
+lantai minimum. Rumusan "tidak ada pesangon" dalam dossier ini
+karenanya dibaca sebagai "tidak ada lantai pesangon"; paket
+pengajuan memakai rumusan yang ditajamkan itu.
+
 ## 1. Identitas peraturan objek
 
 - Objek: Undang-Undang Nomor 27 Tahun 2026 tentang Pelindungan
@@ -72,8 +86,10 @@ program kajian celah. Kode temuan: KER-CELAH-01.
   3. Akibat kategorisasi itu, pengemudi yang secara faktual
      memenuhi unsur pekerjaan, upah/imbalan, dan perintah tidak
      memperoleh pelindungan hubungan kerja: tidak ada upah
-     minimum, tidak ada pesangon dan uang penghargaan masa kerja,
-     tidak ada status PKWTT, dan jaminan sosialnya bergantung pada
+     minimum, pesangon dan uang penghargaan masa kerja hanya
+     dibayar menurut kesepakatan tanpa lantai minimum (Pasal 251,
+     lihat catatan penajaman di awal dossier), tidak ada status
+     PKWTT, dan jaminan sosialnya bergantung pada
      perjanjian kemitraan, bukan kewajiban pemberi kerja.
   4. Pasal 103 ayat (1) menunda rincian kemitraan ke undang-undang
      tersendiri yang belum ada, sehingga hak "penghasilan yang
@@ -120,7 +136,8 @@ program kajian celah. Kode temuan: KER-CELAH-01.
   membatasi biaya layanan aplikasi 8% dan mewajibkan transparansi
   algoritma); penonaktifan akun dapat mengakhiri penghasilan tanpa
   mekanisme PHK; jaminan sosial bergantung pada kesepakatan
-  kemitraan; tidak ada pesangon saat hubungan berakhir.
+  kemitraan; pesangon saat hubungan berakhir hanya menurut
+  kesepakatan tanpa lantai minimum (Pasal 251).
 - Lima syarat kerugian konstitusional (Putusan MK 006/PUU-III/2005):
   1. Hak konstitusional: kepastian hukum dan perlakuan adil
      (Pasal 28D ayat (1)), imbalan dan perlakuan adil dalam

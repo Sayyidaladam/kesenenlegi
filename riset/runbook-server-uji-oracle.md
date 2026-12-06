@@ -38,7 +38,16 @@ sehingga tidak dapat diwakilkan.
    Go (sumber daya Always Free tetap gratis) lalu ulangi.
 9. Daftarkan sub-domain gratis di duckdns.org, misalnya
    `uji-kesenenlegi.duckdns.org`, arahkan ke IP publik instance.
-10. Kirimkan kepada Muse: IP publik instance dan nama sub-domain.
+10. Batasi akses SSH hanya dari IP Muse: Networking → Virtual
+    Cloud Networks → VCN instance → Security Lists → Default
+    Security List → ubah aturan ingress port 22: Source CIDR dari
+    `0.0.0.0/0` menjadi `104.29.197.209/32` (IP publik Muse per
+    5 Desember 2026; minta IP terkini ke Muse bila SSH gagal,
+    karena IP VM dapat berubah saat VM diganti). Tambahkan aturan
+    kedua port 22 untuk IP publik pengguna sendiri sebagai jalur
+    penyelamat. Port 80/443 tetap publik untuk HTTPS Docassemble
+    (dilindungi login administrator; pendaftaran publik dimatikan).
+11. Kirimkan kepada Muse: IP publik instance dan nama sub-domain.
     **Jangan mengirim kata sandi, kunci privat, atau data kartu.**
 
 ## Bagian Muse (sesudah IP diterima)

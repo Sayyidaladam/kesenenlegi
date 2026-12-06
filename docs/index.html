@@ -147,6 +147,37 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
 .roadmap li.done::before{background:var(--green);border-color:var(--green)}
 .tab svg{vertical-align:-3px;margin-right:6px}
 @media(max-width:640px){.bar-row{grid-template-columns:120px 1fr 110px}.tbar-row{grid-template-columns:140px 1fr 90px}}
+
+/* --- visual kajian, venn, pohon pengganti, A-Z --- */
+.tangga{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tstep{flex:1 1 120px;background:#efe7cb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.tstep b{display:block;font-size:1.5rem;color:var(--navy)}
+.tstep small{color:var(--ink-soft);font-size:.8rem}
+.tstep.zero{background:#f8f3e2;border-style:dashed}
+.dossiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.dossier{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.dossier .kode{font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+.dossier h4{margin:4px 0 8px;font-size:1.02rem}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:5px}
+.badge.ma{background:#3e3823;color:#f8f3e2}
+.badge.mk{background:#7a3b2e;color:#f8f3e2}
+.badge.harm{background:#7a8b4f;color:#f8f3e2}
+.badge.stat{background:#e9dcb8;color:var(--ink)}
+.korpus{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.korpus span{background:#efe7cb;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.venn{position:relative;width:340px;max-width:92vw;height:280px;margin:18px auto}
+.venn .c{position:absolute;width:190px;height:190px;border-radius:50%;opacity:.55;border:2px solid var(--navy)}
+.venn .c1{left:0;top:0;background:#c9a227}
+.venn .c2{right:0;top:0;background:#7a8b4f}
+.venn .c3{left:75px;bottom:0;background:#a97e10}
+.venn .lab{position:absolute;font-size:.8rem;font-weight:700;color:var(--ink);width:120px;text-align:center}
+.venn .l1{left:8px;top:34px}.venn .l2{right:8px;top:34px}.venn .l3{left:110px;bottom:16px}
+.venn .mid{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);background:var(--card);border:2px solid var(--navy);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.85rem;color:var(--navy)}
+.treebox{background:#efe7cb;border:1px dashed var(--gold-soft);border-radius:var(--radius);padding:14px 16px;margin-top:14px}
+.treebox svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.azrow{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.azbtn{font:inherit;font-size:.82rem;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:#fffdf4;cursor:pointer}
+.azbtn.active{background:var(--navy);color:#f8f3e2}
 </style>
 </head>
 <body>
@@ -264,6 +295,24 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <div class="vizbtns" id="faraid-btns"></div>
       <div id="faraid-bars"></div>
       <p class="viznote" id="faraid-note"></p>
+      <div class="treebox">
+        <p style="margin:0 0 6px"><strong>Ahli waris pengganti (Pasal 185 KHI)</strong> — anak yang meninggal lebih dulu digantikan anaknya:</p>
+        <svg viewBox="0 0 560 210" role="img" aria-label="Pohon keluarga ahli waris pengganti">
+          <g font-size="13" fill="#292410" text-anchor="middle">
+            <rect x="230" y="6" width="100" height="30" rx="8" fill="#f8f3e2" stroke="#3e3823"/><text x="280" y="26">Pewaris</text>
+            <line x1="280" y1="36" x2="280" y2="56" stroke="#3e3823"/><line x1="140" y1="56" x2="420" y2="56" stroke="#3e3823"/>
+            <line x1="140" y1="56" x2="140" y2="76" stroke="#3e3823"/><line x1="420" y1="56" x2="420" y2="76" stroke="#3e3823"/>
+            <rect x="80" y="76" width="120" height="30" rx="8" fill="#f8f3e2" stroke="#7a8b4f"/><text x="140" y="96">Anak laki-laki</text>
+            <rect x="340" y="76" width="160" height="30" rx="8" fill="#f3e2d8" stroke="#7a3b2e"/><text x="420" y="96">Anak perempuan ✕</text>
+            <line x1="420" y1="106" x2="420" y2="126" stroke="#3e3823"/><line x1="350" y1="126" x2="490" y2="126" stroke="#3e3823"/>
+            <line x1="350" y1="126" x2="350" y2="146" stroke="#3e3823"/><line x1="490" y1="126" x2="490" y2="146" stroke="#3e3823"/>
+            <rect x="290" y="146" width="120" height="30" rx="8" fill="#e9dcb8" stroke="#8a6508"/><text x="350" y="166">Cucu laki-laki</text>
+            <rect x="430" y="146" width="120" height="30" rx="8" fill="#e9dcb8" stroke="#8a6508"/><text x="490" y="166">Cucu perempuan</text>
+            <text x="420" y="196" font-size="12" fill="#4a4028">pengganti berbagi 2:1, dibatasi bagian per orang anak yang hidup (ayat 2)</text>
+          </g>
+        </svg>
+      </div>
+
     </div>
 
     <div class="vizcard" id="viz-taksonomi">
@@ -298,6 +347,14 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     Pusat-pusat kajian Indonesia berbentuk kajian kelembagaan, bukan lab terbuka yang menerbitkan perangkat.
     Di pertemuan ketiganya ada ruang kosong; ruang itulah yang digarap Kesenen Legi.
     Peta lengkapnya ada di <a href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/riset/peta-lab-legal-tech.md">catatan riset repo</a>.</p>
+    
+    <div class="venn" aria-label="Diagram tiga celah yang bertemu di Kesenen Legi">
+      <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div>
+      <div class="lab l1">Bahasa &amp;<br>yurisdiksi</div>
+      <div class="lab l2">Lab terbuka<br>pembangun perangkat</div>
+      <div class="lab l3">Jembatan<br>hukum Islam</div>
+      <div class="mid">Kesenen Legi</div>
+    </div>
     <div class="filterrow">
       <button class="fbtn active" data-f="semua">Semua</button>
       <button class="fbtn" data-f="dunia">Lab dunia</button>
@@ -362,6 +419,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <p class="lead">Istilah legal tech Indonesia–Inggris dengan definisi Bahasa Indonesia — diterbitkan sebagai data terbuka
     (CC BY 4.0) agar dapat dipakai ulang siapa pun. Ketik untuk menyaring.</p>
     <input class="searchbox" id="glos-search" type="search" placeholder="Cari istilah… misalnya: wawancara, waris, e-filing">
+    <div class="azrow" id="glos-az"></div>
     <div class="glos-count" id="glos-count"></div>
     <div class="glos" id="glos-list"></div>
     <p><small>Data mentah: <a href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/glosarium/glosarium-legal-tech.csv">glosarium-legal-tech.csv</a> di GitHub.</small></p>
@@ -377,6 +435,45 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     Mahkamah Konstitusi. Tiga bidang pilot selesai: <strong>19 temuan</strong> tercatat (waris &amp; KHI,
     keuangan &amp; pinjol, ketenagakerjaan) dan tiga dossier lengkap. Kajian ini adalah kajian akademik —
     bukan nasihat hukum, dan belum ada gugatan yang diajukan.</p>
+    
+    <div class="vizcard">
+      <h3>Register temuan dalam angka</h3>
+      <p class="lead">Sembilan belas temuan celah tercatat dari tiga pilot. Jalur penanganannya:</p>
+      <div class="bar-row"><span>MA — hak uji materiil</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#3e3823"></div></div><span class="bar-lab">9 temuan</span></div>
+      <div class="bar-row"><span>Harmonisasi peraturan</span><div class="bar-track"><div class="bar-fill" style="width:89%;background:#7a8b4f"></div></div><span class="bar-lab">8 temuan</span></div>
+      <div class="bar-row"><span>MK — pengujian undang-undang</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:#7a3b2e"></div></div><span class="bar-lab">2 temuan</span></div>
+      <div class="tangga">
+        <div class="tstep"><b>19</b><small>temuan tercatat</small></div>
+        <div class="tstep"><b>16</b><small>lolos verifikasi (3 gugur)</small></div>
+        <div class="tstep"><b>3</b><small>dossier lengkap</small></div>
+        <div class="tstep"><b>1</b><small>kajian publik terbit</small></div>
+        <div class="tstep zero"><b>0</b><small>gugatan diajukan</small></div>
+      </div>
+      <p class="viznote">Korpus kajian (second brain lab) yang menopang register ini:</p>
+      <div class="korpus"><span>18 peraturan</span><span>54 pasal</span><span>3 putusan/SEMA</span><span>10 catatan konsep</span></div>
+    </div>
+
+    <div class="dossiers">
+      <div class="dossier">
+        <div class="kode">KEU-CELAH-01 · KEUANGAN &amp; PINJOL</div>
+        <h4>Batas bunga pinjol ditetapkan surat edaran</h4>
+        <span class="badge ma">Jalur MA</span><span class="badge stat">Kajian publik terbit</span>
+        <p>Batas maksimum manfaat ekonomi pinjaman daring ditetapkan SEOJK, bukan POJK — padahal delegasi POJK 40/2024 Pasal 140 ayat (3) kosong parameter. Usulan: hak uji materiil ke MA agar batas ditetapkan ulang dalam POJK.</p>
+      </div>
+      <div class="dossier">
+        <div class="kode">KER-CELAH-01 · KETENAGAKERJAAN</div>
+        <h4>Pekerja platform tanpa parameter kemitraan</h4>
+        <span class="badge mk">Jalur MK</span><span class="badge stat">Dossier selesai</span>
+        <p>UU 27/2026 Pasal 102–103 menggolongkan pekerja platform sebagai mitra tanpa parameter pembeda unsur perintah. Usulan: pengujian ke MK dengan petitum konstitusional bersyarat.</p>
+      </div>
+      <div class="dossier">
+        <div class="kode">WAR-CELAH-02 · WARIS &amp; KHI</div>
+        <h4>Anak luar kawin dan waris ayah biologis</h4>
+        <span class="badge harm">Harmonisasi</span><span class="badge stat">Dossier selesai</span>
+        <p>Pasal 186 KHI menutup saling mewaris anak luar kawin dengan ayah biologis, sementara Putusan MK 46/2010 mengakui hubungan perdatanya tanpa mengatur kewarisan. Usulan: harmonisasi norma kewarisannya.</p>
+      </div>
+    </div>
+
     <h3>Kajian publik pertama: batas bunga pinjol ditetapkan surat edaran</h3>
     <p>Batas maksimum bunga dan denda pinjaman daring yang wajib dibayar konsumen ditetapkan bukan dalam
     Peraturan OJK, melainkan Surat Edaran OJK 19/SEOJK.06/2025 — padahal surat edaran bukan peraturan
@@ -734,6 +831,25 @@ function renderStory(i){
 }
 STORIES.forEach((s,i)=>{ const b=document.createElement("button"); b.className="vizbtn"; b.textContent=s.label; b.onclick=()=>renderStory(i); sc.appendChild(b); });
 renderStory(0);
+</script>
+
+<script>
+(function(){
+  const az = document.getElementById("glos-az");
+  if (!az || typeof GLOSARIUM === "undefined") return;
+  const letters = [...new Set(GLOSARIUM.map(r => r.id.charAt(0).toUpperCase()))].sort();
+  function renderLetter(L){
+    az.querySelectorAll(".azbtn").forEach(x=>x.classList.toggle("active", x.dataset.l === L));
+    const rows = L === "SEMUA" ? GLOSARIUM : GLOSARIUM.filter(r => r.id.charAt(0).toUpperCase() === L);
+    gl.innerHTML = rows.map(r => "<div class='term'><b>" + r.id + "</b> · <span class='en'>" + r.en + "</span><p>" + r.def + "</p></div>").join("") || "<p>Tidak ada istilah yang cocok.</p>";
+    gc.textContent = rows.length + " dari " + GLOSARIUM.length + " istilah";
+  }
+  ["SEMUA", ...letters].forEach(L=>{
+    const b = document.createElement("button"); b.className = "azbtn"; b.dataset.l = L; b.textContent = L === "SEMUA" ? "Semua" : L;
+    b.onclick = ()=>renderLetter(L); az.appendChild(b);
+  });
+  az.querySelector('[data-l="SEMUA"]').classList.add("active");
+})();
 </script>
 </body>
 </html>

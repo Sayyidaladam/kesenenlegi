@@ -6,9 +6,17 @@ anak perempuan, kakek (ayahnya ayah), nenek ibu, nenek ayah,
 saudara laki-laki kandung, saudara perempuan kandung,
 saudara seibu (laki-laki/perempuan dihitung sama).
 
+Kakek bersama saudara kandung diatur parameter mode_kakek:
+- "hanafi" (bawaan): kakek menggantikan ayah dan menghalangi saudara
+  kandung (pendapat Abu Hanifah).
+- "syafii": muqasamah — kakek tidak menghalangi saudara; ia mengambil
+  yang terbesar dari muqasamah (berbagi sebagai saudara laki-laki),
+  sepertiga sisa, atau 1/6 harta (bila ada ahli waris fard lain);
+  tanpa ahli waris fard lain, yang terbesar dari muqasamah atau
+  sepertiga harta. Termasuk prosedur akdariyyah. Pendapat ini juga
+  dipegang Maliki dan Hanbali dengan rincian yang sama pada cakupan v0.1.
+
 Chosen positions (documented in docs/faraid/kaidah-kalkulator-faraid.md):
-- Kakek menggantikan ayah dan menghalangi saudara kandung
-  (pendapat Abu Hanifah; muqasamah Syafi'i/Maliki/Hanbali ditunda ke mode mazhab).
 - Radd tidak diberikan kepada pasangan; bila hanya pasangan yang tersisa
   sebagai ahli waris fard, sisa kembali kepada pasangan (bukan baitul mal).
 - Musytarakah: saudara kandung ikut berbagi sepertiga saudara seibu
@@ -22,9 +30,9 @@ from fractions import Fraction
 F = Fraction
 
 
-def hitung(h):
-    """h: dict heir counts. Returns dict heir_key -> Fraction share (group totals),
-    plus per-person splits under key '<group>_per_orang' where relevant."""
+def hitung(h, mode_kakek="hanafi"):
+    """h: dict heir counts. Returns {"kelompok": group totals,
+    "per_orang": per-person splits} as Fractions."""
     suami = h.get("suami", 0)
     istri = h.get("istri", 0)
     ayah = h.get("ayah", 0)
@@ -41,22 +49,21 @@ def hitung(h):
     ada_anak = (anak_lk + anak_pr) > 0
     ada_anak_lk = anak_lk > 0
     jumlah_saudara = sdra_lk + sdra_pr + seibu
+    syafii = mode_kakek == "syafii"
 
     shares = {}
 
     # --- Hijab (blocking) ---
-    # Father blocks: grandfather, paternal grandmother, full siblings, maternal siblings
-    # Grandfather (as father) blocks: full siblings, maternal siblings
-    # Son blocks: full siblings, maternal siblings
-    # Daughter blocks: maternal siblings
-    # Mother blocks: both grandmothers
     kakek_aktif = kakek > 0 and ayah == 0
     nenek_ibu_aktif = nenek_ibu > 0 and ibu == 0
     nenek_ayah_aktif = nenek_ayah > 0 and ibu == 0 and ayah == 0
-    sdra_kandung_aktif = (sdra_lk + sdra_pr) > 0 and not ada_anak_lk and ayah == 0 and not kakek_aktif
+    # Syafi'i: grandfather does not block full siblings (muqasamah instead).
+    sdra_kandung_aktif = (sdra_lk + sdra_pr) > 0 and not ada_anak_lk and ayah == 0 \
+        and (syafii or not kakek_aktif)
     seibu_aktif = seibu > 0 and not ada_anak and ayah == 0 and not kakek_aktif
+    muqasamah = syafii and kakek_aktif and sdra_kandung_aktif
 
-    # --- Fard shares ---
+    # --- Fard shares (grandfather/siblings handled below in muqasamah) ---
     if suami:
         shares["suami"] = F(1, 4) if ada_anak else F(1, 2)
     if istri:
@@ -80,13 +87,13 @@ def hitung(h):
 
     if ayah and ada_anak:
         shares["ayah"] = F(1, 6)
-    if kakek_aktif and ada_anak:
+    if kakek_aktif and ada_anak and not muqasamah:
         shares["kakek"] = F(1, 6)
 
     if anak_pr and not ada_anak_lk:
         shares["anak_perempuan"] = F(1, 2) if anak_pr == 1 else F(2, 3)
 
-    if sdra_kandung_aktif and sdra_pr and not sdra_lk and not ada_anak:
+    if sdra_kandung_aktif and sdra_pr and not sdra_lk and not ada_anak and not muqasamah:
         shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
 
     if seibu_aktif:
@@ -95,10 +102,45 @@ def hitung(h):
     total_fard = sum(shares.values(), F(0))
     sisa = 1 - total_fard
 
+    # --- Muqasamah: grandfather shares with full siblings (Syafi'i) ---
+    akdariyyah_selesai = False
+    if muqasamah:
+        units_sib = 2 * sdra_lk + sdra_pr
+        if total_fard == 0:
+            # No fard heirs: best of muqasamah or 1/3 of the estate.
+            gf = max(F(1, 3), F(2, 2 + units_sib))
+            shares["kakek"] = gf
+            sib_pool = 1 - gf
+        elif sdra_lk == 0 and not ada_anak and sisa <= F(1, 6):
+            # Akdariyyah: assign sister(s) their fard and grandfather 1/6,
+            # apply 'aul, then combine grandfather+sisters and split 2:1.
+            shares["kakek"] = F(1, 6)
+            shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
+            total = sum(shares.values(), F(0))
+            shares = {k: v / total for k, v in shares.items()}
+            pool = shares["kakek"] + shares["saudara_perempuan_kandung"]
+            units = 2 + sdra_pr
+            shares["kakek"] = pool * F(2, units)
+            shares["saudara_perempuan_kandung"] = pool * F(sdra_pr, units)
+            akdariyyah_selesai = True
+            sib_pool = F(0)
+        else:
+            muq = sisa * F(2, 2 + units_sib) if sisa > 0 else F(0)
+            gf = max(F(1, 6), sisa / 3 if sisa > 0 else F(0), muq)
+            shares["kakek"] = gf
+            sib_pool = sisa - gf
+        if not akdariyyah_selesai and sib_pool > 0:
+            if sdra_lk:
+                shares["saudara_laki_kandung"] = sib_pool * F(2 * sdra_lk, units_sib)
+            if sdra_pr:
+                shares["saudara_perempuan_kandung"] = sib_pool * F(sdra_pr, units_sib)
+        total_fard = sum(shares.values(), F(0))
+        sisa = 1 - total_fard
+
     # --- Musytarakah: full brothers share the maternal third ---
     musytarakah = (
         suami and seibu_aktif and seibu >= 2 and sdra_kandung_aktif and sdra_lk > 0
-        and sisa == 0
+        and sisa == 0 and not muqasamah
     )
     if musytarakah:
         third = shares["saudara_seibu"]
@@ -108,7 +150,7 @@ def hitung(h):
         sisa = F(0)
 
     # --- 'Asabah (residue) ---
-    if sisa > 0:
+    if sisa > 0 and not muqasamah:
         if ada_anak_lk:
             units = 2 * anak_lk + anak_pr
             shares["anak_laki"] = sisa * F(2 * anak_lk, units)
@@ -156,11 +198,11 @@ def hitung(h):
             per_orang[tunggal] = shares[tunggal]
     if istri:
         per_orang["istri"] = shares["istri"] / istri
-    if anak_lk:
+    if anak_lk and "anak_laki" in shares:
         per_orang["anak_laki"] = shares["anak_laki"] / anak_lk
     if anak_pr and "anak_perempuan" in shares:
         per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr
-    if nenek_total_aktif:
+    if nenek_total_aktif and "nenek" in shares:
         if nenek_ibu_aktif:
             per_orang["nenek_ibu"] = shares["nenek"] / nenek_total_aktif
         if nenek_ayah_aktif:

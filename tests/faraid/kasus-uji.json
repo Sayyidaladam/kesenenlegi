@@ -1,1 +1,688 @@
-{"kasus":[{"ahli_waris":{"anak_laki":1,"anak_perempuan":1,"istri":1},"asal_masalah":24,"catatan":"Istri 1/8 karena ada anak; sisa 7/8 untuk anak dengan perbandingan laki-laki:perempuan = 2:1.","hasil_kelompok":{"anak_laki":"7/12","anak_perempuan":"7/24","istri":"1/8"},"hasil_per_orang":{"anak_laki":"7/12","anak_perempuan":"7/24","istri":"1/8"},"id":"F01","nama":"Istri, anak laki-laki, anak perempuan"},{"ahli_waris":{"ayah":1,"ibu":1,"suami":1},"asal_masalah":6,"catatan":"Ibu mendapat sepertiga dari sisa setelah suami (1/3 x 1/2 = 1/6), bukan sepertiga harta.","hasil_kelompok":{"ayah":"1/3","ibu":"1/6","suami":"1/2"},"hasil_per_orang":{"ayah":"1/3","ibu":"1/6","suami":"1/2"},"id":"F02","nama":"Umariyyah: suami, ibu, ayah"},{"ahli_waris":{"ayah":1,"ibu":1,"istri":1},"asal_masalah":4,"catatan":"Ibu mendapat sepertiga dari sisa setelah istri (1/3 x 3/4 = 1/4).","hasil_kelompok":{"ayah":"1/2","ibu":"1/4","istri":"1/4"},"hasil_per_orang":{"ayah":"1/2","ibu":"1/4","istri":"1/4"},"id":"F03","nama":"Umariyyah: istri, ibu, ayah"},{"ahli_waris":{"anak_perempuan":2,"ayah":1,"ibu":1,"suami":1},"asal_masalah":15,"catatan":"Jumlah fard 1/4+2/3+1/6+1/6 = 15/12 melebihi harta; asal masalah naik dari 12 ke 15 ('aul).","hasil_kelompok":{"anak_perempuan":"8/15","ayah":"2/15","ibu":"2/15","suami":"3/15"},"hasil_per_orang":{"anak_perempuan":"4/15"},"id":"F04","nama":"'Aul: suami, dua anak perempuan, ibu, ayah"},{"ahli_waris":{"anak_perempuan":1,"ibu":1},"asal_masalah":4,"catatan":"Fard 1/2+1/6 = 2/3; sisa 1/3 dikembalikan (radd) sebanding fard: anak perempuan 3/4, ibu 1/4.","hasil_kelompok":{"anak_perempuan":"3/4","ibu":"1/4"},"hasil_per_orang":{"anak_perempuan":"3/4","ibu":"1/4"},"id":"F05","nama":"Radd: anak perempuan dan ibu"},{"ahli_waris":{"anak_perempuan":1,"istri":1},"asal_masalah":8,"catatan":"Istri tidak menerima radd; seluruh sisa 3/8 kembali ke anak perempuan.","hasil_kelompok":{"anak_perempuan":"7/8","istri":"1/8"},"hasil_per_orang":{"anak_perempuan":"7/8","istri":"1/8"},"id":"F06","nama":"Radd dengan pasangan: istri dan anak perempuan"},{"ahli_waris":{"anak_perempuan":1,"ayah":1,"ibu":1},"asal_masalah":6,"catatan":"Ayah mendapat 1/6 fard ditambah sisa 1/6 sebagai 'asabah.","hasil_kelompok":{"anak_perempuan":"1/2","ayah":"1/3","ibu":"1/6"},"hasil_per_orang":{"anak_perempuan":"1/2","ayah":"1/3","ibu":"1/6"},"id":"F07","nama":"Ayah, ibu, anak perempuan"},{"ahli_waris":{"saudara_laki_kandung":1,"saudara_perempuan_kandung":1,"suami":1},"asal_masalah":6,"catatan":"Sisa 1/2 untuk saudara kandung sebagai 'asabah dengan perbandingan 2:1.","hasil_kelompok":{"saudara_laki_kandung":"1/3","saudara_perempuan_kandung":"1/6","suami":"1/2"},"hasil_per_orang":{"saudara_laki_kandung":"1/3","saudara_perempuan_kandung":"1/6"},"id":"F08","nama":"Suami, saudara laki-laki dan perempuan kandung"},{"ahli_waris":{"ibu":1,"saudara_laki_kandung":1,"saudara_seibu":2},"asal_masalah":6,"catatan":"Ibu turun ke 1/6 karena saudara berjumlah tiga; saudara seibu berbagi 1/3 sama rata; saudara kandung mengambil sisa.","hasil_kelompok":{"ibu":"1/6","saudara_laki_kandung":"1/2","saudara_seibu":"1/3"},"hasil_per_orang":{"saudara_laki_kandung":"1/2","saudara_seibu":"1/6"},"id":"F09","nama":"Ibu, dua saudara seibu, saudara laki-laki kandung"},{"ahli_waris":{"anak_perempuan":1,"saudara_perempuan_kandung":1},"asal_masalah":2,"catatan":"Saudara perempuan menjadi 'asabah bersama anak perempuan dan mengambil sisa 1/2.","hasil_kelompok":{"anak_perempuan":"1/2","saudara_perempuan_kandung":"1/2"},"hasil_per_orang":{"anak_perempuan":"1/2","saudara_perempuan_kandung":"1/2"},"id":"F10","nama":"'Asabah ma'a al-ghayr: anak perempuan dan saudara perempuan kandung"},{"ahli_waris":{"anak_laki":1,"kakek":1},"asal_masalah":6,"catatan":"Kakek menggantikan ayah: 1/6 karena ada anak laki-laki.","hasil_kelompok":{"anak_laki":"5/6","kakek":"1/6"},"hasil_per_orang":{"anak_laki":"5/6","kakek":"1/6"},"id":"F11","nama":"Kakek dan anak laki-laki"},{"ahli_waris":{"anak_laki":1,"nenek_ibu":1},"asal_masalah":6,"catatan":"Nenek mendapat 1/6 karena ibu tidak ada.","hasil_kelompok":{"anak_laki":"5/6","nenek":"1/6"},"hasil_per_orang":{"anak_laki":"5/6","nenek_ibu":"1/6"},"id":"F12","nama":"Nenek dari ibu dan anak laki-laki"},{"ahli_waris":{"ibu":1,"saudara_laki_kandung":1,"saudara_seibu":2,"suami":1},"asal_masalah":18,"catatan":"Sepertiga saudara seibu dibagi sama rata bertiga dengan saudara kandung (Syafi'i & Maliki); tanpa musytarakah saudara kandung tidak mendapat apa-apa.","hasil_kelompok":{"ibu":"1/6","saudara_laki_kandung":"1/9","saudara_seibu":"2/9","suami":"1/2"},"hasil_per_orang":{"saudara_laki_kandung":"1/9","saudara_seibu":"1/9"},"id":"F13","nama":"Musytarakah: suami, ibu, dua saudara seibu, saudara laki-laki kandung"},{"ahli_waris":{"anak_perempuan":1,"ayah":1,"ibu":1,"istri":2},"asal_masalah":48,"catatan":"Dua istri berbagi 1/8; ayah 1/6 fard ditambah sisa 1/24.","hasil_kelompok":{"anak_perempuan":"1/2","ayah":"5/24","ibu":"1/6","istri":"1/8"},"hasil_per_orang":{"anak_perempuan":"1/2","ayah":"5/24","ibu":"1/6","istri":"1/16"},"id":"F14","nama":"Dua istri, ayah, ibu, anak perempuan"},{"ahli_waris":{"anak_laki":1},"asal_masalah":1,"catatan":"Seluruh harta sebagai 'asabah.","hasil_kelompok":{"anak_laki":"1"},"hasil_per_orang":{"anak_laki":"1"},"id":"F15","nama":"Anak laki-laki saja"},{"ahli_waris":{"anak_perempuan":2,"ibu":1,"suami":1},"asal_masalah":13,"catatan":"Jumlah fard 1/4+2/3+1/6 = 13/12; asal masalah naik ke 13.","hasil_kelompok":{"anak_perempuan":"8/13","ibu":"2/13","suami":"3/13"},"hasil_per_orang":{"anak_perempuan":"4/13"},"id":"F16","nama":"'Aul: suami, dua anak perempuan, ibu"},{"ahli_waris":{"ibu":1,"saudara_perempuan_kandung":2,"saudara_seibu":1},"asal_masalah":6,"catatan":"Pas habis: 2/3+1/6+1/6 = 1; ibu 1/6 karena saudara berjumlah tiga.","hasil_kelompok":{"ibu":"1/6","saudara_perempuan_kandung":"2/3","saudara_seibu":"1/6"},"hasil_per_orang":{"saudara_perempuan_kandung":"1/3","saudara_seibu":"1/6"},"id":"F17","nama":"Dua saudara perempuan kandung, saudara seibu, ibu"},{"ahli_waris":{"ayah":1,"saudara_laki_kandung":1},"asal_masalah":1,"catatan":"Saudara laki-laki kandung terhalang (mahjub) oleh ayah.","hasil_kelompok":{"ayah":"1"},"hasil_per_orang":{"ayah":"1"},"id":"F18","nama":"Hijab: ayah menghalangi saudara kandung"},{"ahli_waris":{"anak_laki":1,"saudara_seibu":2},"asal_masalah":1,"catatan":"Saudara seibu terhalang oleh keturunan pewaris.","hasil_kelompok":{"anak_laki":"1"},"hasil_per_orang":{"anak_laki":"1"},"id":"F19","nama":"Hijab: anak laki-laki menghalangi saudara seibu"},{"ahli_waris":{"ibu":1,"istri":1},"asal_masalah":4,"catatan":"Fard 1/4+1/3 = 7/12; sisa 5/12 radd seluruhnya ke ibu karena istri tidak menerima radd.","hasil_kelompok":{"ibu":"3/4","istri":"1/4"},"hasil_per_orang":{"ibu":"3/4","istri":"1/4"},"id":"F20","nama":"Istri dan ibu"},{"ahli_waris":{"ayah":1,"ibu":1,"saudara_laki_kandung":2},"asal_masalah":6,"catatan":"Dua saudara kandung terhalang ayah, tetapi tetap menurunkan ibu dari 1/3 ke 1/6 (jumhur).","hasil_kelompok":{"ayah":"5/6","ibu":"1/6"},"hasil_per_orang":{"ayah":"5/6","ibu":"1/6"},"id":"F21","nama":"Ibu terhalang turun oleh saudara yang terhalang ayah"},{"ahli_waris":{"kakek":1,"saudara_laki_kandung":1},"asal_masalah":1,"catatan":"Mengikuti pendapat Abu Hanifah untuk v0.1; mode muqasamah Syafi'i/Maliki/Hanbali direncanakan sebagai opsi mazhab.","hasil_kelompok":{"kakek":"1"},"hasil_per_orang":{"kakek":"1"},"id":"F22","nama":"Kakek menghalangi saudara kandung (posisi v0.1)"}],"keterangan":"Kasus uji kalkulator faraid legal-tech-lab. Semua pecahan adalah bagian dari harta warisan bersih (setelah biaya jenazah, utang, dan wasiat maksimal sepertiga). Nilai hasil_kelompok adalah total untuk kelompok ahli waris; hasil_per_orang adalah bagian tiap orang dalam kelompok itu.","versi":"0.1"}
+{
+ "kasus": [
+  {
+   "ahli_waris": {
+    "anak_laki": 1,
+    "anak_perempuan": 1,
+    "istri": 1
+   },
+   "asal_masalah": 24,
+   "catatan": "Istri 1/8 karena ada anak; sisa 7/8 untuk anak dengan perbandingan laki-laki:perempuan = 2:1.",
+   "hasil_kelompok": {
+    "anak_laki": "7/12",
+    "anak_perempuan": "7/24",
+    "istri": "1/8"
+   },
+   "hasil_per_orang": {
+    "anak_laki": "7/12",
+    "anak_perempuan": "7/24",
+    "istri": "1/8"
+   },
+   "id": "F01",
+   "nama": "Istri, anak laki-laki, anak perempuan"
+  },
+  {
+   "ahli_waris": {
+    "ayah": 1,
+    "ibu": 1,
+    "suami": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Ibu mendapat sepertiga dari sisa setelah suami (1/3 x 1/2 = 1/6), bukan sepertiga harta.",
+   "hasil_kelompok": {
+    "ayah": "1/3",
+    "ibu": "1/6",
+    "suami": "1/2"
+   },
+   "hasil_per_orang": {
+    "ayah": "1/3",
+    "ibu": "1/6",
+    "suami": "1/2"
+   },
+   "id": "F02",
+   "nama": "Umariyyah: suami, ibu, ayah"
+  },
+  {
+   "ahli_waris": {
+    "ayah": 1,
+    "ibu": 1,
+    "istri": 1
+   },
+   "asal_masalah": 4,
+   "catatan": "Ibu mendapat sepertiga dari sisa setelah istri (1/3 x 3/4 = 1/4).",
+   "hasil_kelompok": {
+    "ayah": "1/2",
+    "ibu": "1/4",
+    "istri": "1/4"
+   },
+   "hasil_per_orang": {
+    "ayah": "1/2",
+    "ibu": "1/4",
+    "istri": "1/4"
+   },
+   "id": "F03",
+   "nama": "Umariyyah: istri, ibu, ayah"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 2,
+    "ayah": 1,
+    "ibu": 1,
+    "suami": 1
+   },
+   "asal_masalah": 15,
+   "catatan": "Jumlah fard 1/4+2/3+1/6+1/6 = 15/12 melebihi harta; asal masalah naik dari 12 ke 15 ('aul).",
+   "hasil_kelompok": {
+    "anak_perempuan": "8/15",
+    "ayah": "2/15",
+    "ibu": "2/15",
+    "suami": "3/15"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "4/15"
+   },
+   "id": "F04",
+   "nama": "'Aul: suami, dua anak perempuan, ibu, ayah"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "ibu": 1
+   },
+   "asal_masalah": 4,
+   "catatan": "Fard 1/2+1/6 = 2/3; sisa 1/3 dikembalikan (radd) sebanding fard: anak perempuan 3/4, ibu 1/4.",
+   "hasil_kelompok": {
+    "anak_perempuan": "3/4",
+    "ibu": "1/4"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "3/4",
+    "ibu": "1/4"
+   },
+   "id": "F05",
+   "nama": "Radd: anak perempuan dan ibu"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "istri": 1
+   },
+   "asal_masalah": 8,
+   "catatan": "Istri tidak menerima radd; seluruh sisa 3/8 kembali ke anak perempuan.",
+   "hasil_kelompok": {
+    "anak_perempuan": "7/8",
+    "istri": "1/8"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "7/8",
+    "istri": "1/8"
+   },
+   "id": "F06",
+   "nama": "Radd dengan pasangan: istri dan anak perempuan"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "ayah": 1,
+    "ibu": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Ayah mendapat 1/6 fard ditambah sisa 1/6 sebagai 'asabah.",
+   "hasil_kelompok": {
+    "anak_perempuan": "1/2",
+    "ayah": "1/3",
+    "ibu": "1/6"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "1/2",
+    "ayah": "1/3",
+    "ibu": "1/6"
+   },
+   "id": "F07",
+   "nama": "Ayah, ibu, anak perempuan"
+  },
+  {
+   "ahli_waris": {
+    "saudara_laki_kandung": 1,
+    "saudara_perempuan_kandung": 1,
+    "suami": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Sisa 1/2 untuk saudara kandung sebagai 'asabah dengan perbandingan 2:1.",
+   "hasil_kelompok": {
+    "saudara_laki_kandung": "1/3",
+    "saudara_perempuan_kandung": "1/6",
+    "suami": "1/2"
+   },
+   "hasil_per_orang": {
+    "saudara_laki_kandung": "1/3",
+    "saudara_perempuan_kandung": "1/6"
+   },
+   "id": "F08",
+   "nama": "Suami, saudara laki-laki dan perempuan kandung"
+  },
+  {
+   "ahli_waris": {
+    "ibu": 1,
+    "saudara_laki_kandung": 1,
+    "saudara_seibu": 2
+   },
+   "asal_masalah": 6,
+   "catatan": "Ibu turun ke 1/6 karena saudara berjumlah tiga; saudara seibu berbagi 1/3 sama rata; saudara kandung mengambil sisa.",
+   "hasil_kelompok": {
+    "ibu": "1/6",
+    "saudara_laki_kandung": "1/2",
+    "saudara_seibu": "1/3"
+   },
+   "hasil_per_orang": {
+    "saudara_laki_kandung": "1/2",
+    "saudara_seibu": "1/6"
+   },
+   "id": "F09",
+   "nama": "Ibu, dua saudara seibu, saudara laki-laki kandung"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "asal_masalah": 2,
+   "catatan": "Saudara perempuan menjadi 'asabah bersama anak perempuan dan mengambil sisa 1/2.",
+   "hasil_kelompok": {
+    "anak_perempuan": "1/2",
+    "saudara_perempuan_kandung": "1/2"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "1/2",
+    "saudara_perempuan_kandung": "1/2"
+   },
+   "id": "F10",
+   "nama": "'Asabah ma'a al-ghayr: anak perempuan dan saudara perempuan kandung"
+  },
+  {
+   "ahli_waris": {
+    "anak_laki": 1,
+    "kakek": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Kakek menggantikan ayah: 1/6 karena ada anak laki-laki.",
+   "hasil_kelompok": {
+    "anak_laki": "5/6",
+    "kakek": "1/6"
+   },
+   "hasil_per_orang": {
+    "anak_laki": "5/6",
+    "kakek": "1/6"
+   },
+   "id": "F11",
+   "nama": "Kakek dan anak laki-laki"
+  },
+  {
+   "ahli_waris": {
+    "anak_laki": 1,
+    "nenek_ibu": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Nenek mendapat 1/6 karena ibu tidak ada.",
+   "hasil_kelompok": {
+    "anak_laki": "5/6",
+    "nenek": "1/6"
+   },
+   "hasil_per_orang": {
+    "anak_laki": "5/6",
+    "nenek_ibu": "1/6"
+   },
+   "id": "F12",
+   "nama": "Nenek dari ibu dan anak laki-laki"
+  },
+  {
+   "ahli_waris": {
+    "ibu": 1,
+    "saudara_laki_kandung": 1,
+    "saudara_seibu": 2,
+    "suami": 1
+   },
+   "asal_masalah": 18,
+   "catatan": "Sepertiga saudara seibu dibagi sama rata bertiga dengan saudara kandung (Syafi'i & Maliki); tanpa musytarakah saudara kandung tidak mendapat apa-apa.",
+   "hasil_kelompok": {
+    "ibu": "1/6",
+    "saudara_laki_kandung": "1/9",
+    "saudara_seibu": "2/9",
+    "suami": "1/2"
+   },
+   "hasil_per_orang": {
+    "saudara_laki_kandung": "1/9",
+    "saudara_seibu": "1/9"
+   },
+   "id": "F13",
+   "nama": "Musytarakah: suami, ibu, dua saudara seibu, saudara laki-laki kandung"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "ayah": 1,
+    "ibu": 1,
+    "istri": 2
+   },
+   "asal_masalah": 48,
+   "catatan": "Dua istri berbagi 1/8; ayah 1/6 fard ditambah sisa 1/24.",
+   "hasil_kelompok": {
+    "anak_perempuan": "1/2",
+    "ayah": "5/24",
+    "ibu": "1/6",
+    "istri": "1/8"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "1/2",
+    "ayah": "5/24",
+    "ibu": "1/6",
+    "istri": "1/16"
+   },
+   "id": "F14",
+   "nama": "Dua istri, ayah, ibu, anak perempuan"
+  },
+  {
+   "ahli_waris": {
+    "anak_laki": 1
+   },
+   "asal_masalah": 1,
+   "catatan": "Seluruh harta sebagai 'asabah.",
+   "hasil_kelompok": {
+    "anak_laki": "1"
+   },
+   "hasil_per_orang": {
+    "anak_laki": "1"
+   },
+   "id": "F15",
+   "nama": "Anak laki-laki saja"
+  },
+  {
+   "ahli_waris": {
+    "anak_perempuan": 2,
+    "ibu": 1,
+    "suami": 1
+   },
+   "asal_masalah": 13,
+   "catatan": "Jumlah fard 1/4+2/3+1/6 = 13/12; asal masalah naik ke 13.",
+   "hasil_kelompok": {
+    "anak_perempuan": "8/13",
+    "ibu": "2/13",
+    "suami": "3/13"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "4/13"
+   },
+   "id": "F16",
+   "nama": "'Aul: suami, dua anak perempuan, ibu"
+  },
+  {
+   "ahli_waris": {
+    "ibu": 1,
+    "saudara_perempuan_kandung": 2,
+    "saudara_seibu": 1
+   },
+   "asal_masalah": 6,
+   "catatan": "Pas habis: 2/3+1/6+1/6 = 1; ibu 1/6 karena saudara berjumlah tiga.",
+   "hasil_kelompok": {
+    "ibu": "1/6",
+    "saudara_perempuan_kandung": "2/3",
+    "saudara_seibu": "1/6"
+   },
+   "hasil_per_orang": {
+    "saudara_perempuan_kandung": "1/3",
+    "saudara_seibu": "1/6"
+   },
+   "id": "F17",
+   "nama": "Dua saudara perempuan kandung, saudara seibu, ibu"
+  },
+  {
+   "ahli_waris": {
+    "ayah": 1,
+    "saudara_laki_kandung": 1
+   },
+   "asal_masalah": 1,
+   "catatan": "Saudara laki-laki kandung terhalang (mahjub) oleh ayah.",
+   "hasil_kelompok": {
+    "ayah": "1"
+   },
+   "hasil_per_orang": {
+    "ayah": "1"
+   },
+   "id": "F18",
+   "nama": "Hijab: ayah menghalangi saudara kandung"
+  },
+  {
+   "ahli_waris": {
+    "anak_laki": 1,
+    "saudara_seibu": 2
+   },
+   "asal_masalah": 1,
+   "catatan": "Saudara seibu terhalang oleh keturunan pewaris.",
+   "hasil_kelompok": {
+    "anak_laki": "1"
+   },
+   "hasil_per_orang": {
+    "anak_laki": "1"
+   },
+   "id": "F19",
+   "nama": "Hijab: anak laki-laki menghalangi saudara seibu"
+  },
+  {
+   "ahli_waris": {
+    "ibu": 1,
+    "istri": 1
+   },
+   "asal_masalah": 4,
+   "catatan": "Fard 1/4+1/3 = 7/12; sisa 5/12 radd seluruhnya ke ibu karena istri tidak menerima radd.",
+   "hasil_kelompok": {
+    "ibu": "3/4",
+    "istri": "1/4"
+   },
+   "hasil_per_orang": {
+    "ibu": "3/4",
+    "istri": "1/4"
+   },
+   "id": "F20",
+   "nama": "Istri dan ibu"
+  },
+  {
+   "ahli_waris": {
+    "ayah": 1,
+    "ibu": 1,
+    "saudara_laki_kandung": 2
+   },
+   "asal_masalah": 6,
+   "catatan": "Dua saudara kandung terhalang ayah, tetapi tetap menurunkan ibu dari 1/3 ke 1/6 (jumhur).",
+   "hasil_kelompok": {
+    "ayah": "5/6",
+    "ibu": "1/6"
+   },
+   "hasil_per_orang": {
+    "ayah": "5/6",
+    "ibu": "1/6"
+   },
+   "id": "F21",
+   "nama": "Ibu terhalang turun oleh saudara yang terhalang ayah"
+  },
+  {
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_laki_kandung": 1
+   },
+   "asal_masalah": 1,
+   "catatan": "Mengikuti pendapat Abu Hanifah untuk v0.1; mode muqasamah Syafi'i/Maliki/Hanbali direncanakan sebagai opsi mazhab.",
+   "hasil_kelompok": {
+    "kakek": "1"
+   },
+   "hasil_per_orang": {
+    "kakek": "1"
+   },
+   "id": "F22",
+   "nama": "Kakek menghalangi saudara kandung (posisi v0.1)"
+  },
+  {
+   "id": "S01",
+   "nama": "Muqasamah: kakek dan saudara laki-laki kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_laki_kandung": 1
+   },
+   "hasil_kelompok": {
+    "kakek": "1/2",
+    "saudara_laki_kandung": "1/2"
+   },
+   "hasil_per_orang": {
+    "kakek": "1/2",
+    "saudara_laki_kandung": "1/2"
+   },
+   "asal_masalah": 2,
+   "catatan": "Tanpa ahli waris fard: muqasamah 1/2 lebih besar dari sepertiga harta."
+  },
+  {
+   "id": "S02",
+   "nama": "Muqasamah: kakek dan dua saudara laki-laki kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_laki_kandung": 2
+   },
+   "hasil_kelompok": {
+    "kakek": "1/3",
+    "saudara_laki_kandung": "2/3"
+   },
+   "hasil_per_orang": {
+    "kakek": "1/3",
+    "saudara_laki_kandung": "1/3"
+   },
+   "asal_masalah": 3,
+   "catatan": "Muqasamah dan sepertiga harta sama besar (1/3)."
+  },
+  {
+   "id": "S03",
+   "nama": "Muqasamah: kakek dan tiga saudara laki-laki kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_laki_kandung": 3
+   },
+   "hasil_kelompok": {
+    "kakek": "1/3",
+    "saudara_laki_kandung": "2/3"
+   },
+   "hasil_per_orang": {
+    "kakek": "1/3",
+    "saudara_laki_kandung": "2/9"
+   },
+   "asal_masalah": 9,
+   "catatan": "Muqasamah 1/4 lebih kecil dari sepertiga, jadi kakek mengambil sepertiga harta."
+  },
+  {
+   "id": "S04",
+   "nama": "Muqasamah: kakek dan saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "kakek": "2/3",
+    "saudara_perempuan_kandung": "1/3"
+   },
+   "hasil_per_orang": {
+    "kakek": "2/3",
+    "saudara_perempuan_kandung": "1/3"
+   },
+   "asal_masalah": 3,
+   "catatan": "Saudara perempuan dihitung setengah unit dalam muqasamah."
+  },
+  {
+   "id": "S05",
+   "nama": "Muqasamah dengan fard: suami, kakek, saudara laki-laki kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "suami": 1,
+    "kakek": 1,
+    "saudara_laki_kandung": 1
+   },
+   "hasil_kelompok": {
+    "suami": "1/2",
+    "kakek": "1/4",
+    "saudara_laki_kandung": "1/4"
+   },
+   "hasil_per_orang": {
+    "suami": "1/2",
+    "kakek": "1/4",
+    "saudara_laki_kandung": "1/4"
+   },
+   "asal_masalah": 4,
+   "catatan": "Sisa 1/2: muqasamah 1/4 mengalahkan 1/6 dan sepertiga sisa (1/6)."
+  },
+  {
+   "id": "S06",
+   "nama": "Muqasamah batas 1/6: suami, ibu, kakek, dua saudara laki-laki kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "suami": 1,
+    "ibu": 1,
+    "kakek": 1,
+    "saudara_laki_kandung": 2
+   },
+   "hasil_kelompok": {
+    "suami": "1/2",
+    "ibu": "1/6",
+    "kakek": "1/6",
+    "saudara_laki_kandung": "1/6"
+   },
+   "hasil_per_orang": {
+    "suami": "1/2",
+    "ibu": "1/6",
+    "kakek": "1/6",
+    "saudara_laki_kandung": "1/12"
+   },
+   "asal_masalah": 12,
+   "catatan": "Sisa 1/3: batas minimal 1/6 mengalahkan muqasamah dan sepertiga sisa (masing-masing 1/9)."
+  },
+  {
+   "id": "S07",
+   "nama": "Akdariyyah: suami, ibu, kakek, saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "suami": 1,
+    "ibu": 1,
+    "kakek": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "suami": "9/27",
+    "ibu": "6/27",
+    "kakek": "8/27",
+    "saudara_perempuan_kandung": "4/27"
+   },
+   "hasil_per_orang": {
+    "suami": "9/27",
+    "ibu": "6/27",
+    "kakek": "8/27",
+    "saudara_perempuan_kandung": "4/27"
+   },
+   "asal_masalah": 27,
+   "catatan": "Saudara perempuan diberi fard 1/2 dan kakek 1/6, terjadi 'aul 6 ke 9, lalu bagian kakek dan saudara digabung dan dibagi 2:1."
+  },
+  {
+   "id": "S08",
+   "nama": "Muqasamah dengan anak perempuan: anak perempuan, kakek, saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "kakek": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "anak_perempuan": "1/2",
+    "kakek": "1/3",
+    "saudara_perempuan_kandung": "1/6"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "1/2",
+    "kakek": "1/3",
+    "saudara_perempuan_kandung": "1/6"
+   },
+   "asal_masalah": 6,
+   "catatan": "Sisa 1/2: muqasamah memberi kakek 1/3; saudara perempuan mengambil sisa sebagai asabah bersama anak perempuan."
+  },
+  {
+   "id": "S09",
+   "nama": "Muqasamah: istri, ibu, kakek, saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "istri": 1,
+    "ibu": 1,
+    "kakek": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "istri": "9/36",
+    "ibu": "12/36",
+    "kakek": "10/36",
+    "saudara_perempuan_kandung": "5/36"
+   },
+   "hasil_per_orang": {
+    "istri": "9/36",
+    "ibu": "12/36",
+    "kakek": "10/36",
+    "saudara_perempuan_kandung": "5/36"
+   },
+   "asal_masalah": 36,
+   "catatan": "Sisa 5/12: muqasamah (10/36) mengalahkan sepertiga sisa (5/36) dan 1/6 (6/36); bukan akdariyyah karena sisa melebihi 1/6."
+  },
+  {
+   "id": "S10",
+   "nama": "Muqasamah: kakek, saudara laki-laki dan perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_laki_kandung": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "kakek": "2/5",
+    "saudara_laki_kandung": "2/5",
+    "saudara_perempuan_kandung": "1/5"
+   },
+   "hasil_per_orang": {
+    "kakek": "2/5",
+    "saudara_laki_kandung": "2/5",
+    "saudara_perempuan_kandung": "1/5"
+   },
+   "asal_masalah": 5,
+   "catatan": "Unit muqasamah 2+2+1=5; muqasamah 2/5 mengalahkan sepertiga."
+  },
+  {
+   "id": "S11",
+   "nama": "'Aul dengan kakek: suami, dua anak perempuan, ibu, kakek, saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "suami": 1,
+    "anak_perempuan": 2,
+    "ibu": 1,
+    "kakek": 1,
+    "saudara_perempuan_kandung": 1
+   },
+   "hasil_kelompok": {
+    "suami": "3/15",
+    "anak_perempuan": "8/15",
+    "ibu": "2/15",
+    "kakek": "2/15"
+   },
+   "hasil_per_orang": {
+    "suami": "3/15",
+    "anak_perempuan": "4/15",
+    "ibu": "2/15",
+    "kakek": "2/15"
+   },
+   "asal_masalah": 15,
+   "catatan": "Fard sudah melebihi harta; kakek mengambil batas 1/6 lalu 'aul, saudara perempuan sebagai asabah bersama anak perempuan tidak kebagian sisa."
+  },
+  {
+   "id": "S12",
+   "nama": "Muqasamah sepertiga: kakek dan lima saudara perempuan kandung",
+   "mode_kakek": "syafii",
+   "ahli_waris": {
+    "kakek": 1,
+    "saudara_perempuan_kandung": 5
+   },
+   "hasil_kelompok": {
+    "kakek": "1/3",
+    "saudara_perempuan_kandung": "2/3"
+   },
+   "hasil_per_orang": {
+    "kakek": "1/3",
+    "saudara_perempuan_kandung": "2/15"
+   },
+   "asal_masalah": 15,
+   "catatan": "Muqasamah 2/7 lebih kecil dari sepertiga, jadi kakek mengambil sepertiga harta."
+  }
+ ],
+ "keterangan": "Kasus uji kalkulator faraid legal-tech-lab. Semua pecahan adalah bagian dari harta warisan bersih (setelah biaya jenazah, utang, dan wasiat maksimal sepertiga). Nilai hasil_kelompok adalah total untuk kelompok ahli waris; hasil_per_orang adalah bagian tiap orang dalam kelompok itu. Kasus F01-F22 memakai mode kakek hanafi (bawaan), S01-S12 memakai mode syafii (muqasamah).",
+ "versi": "0.1"
+}

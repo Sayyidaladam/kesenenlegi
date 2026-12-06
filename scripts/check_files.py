@@ -1,1 +1,230 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJQZW1lcmlrc2EgYmVya2FzIExhYiBMZWdhbCBUZWNoIOKAlCBkaWphbGFua2FuIENJIHBhZGEgc2V0aWFwIHB1c2guCgpNZW1lcmlrc2E6IGJlcmthcyB3YWppYiBhZGEsIExJQ0VOU0Ugc2VzdWFpIHJlcG8gaW5pLCBDU1YgZ2xvc2FyaXVtIGRhcGF0CmRpYmFjYSB0YW5wYSBkdXBsaWthdCwgdGF1dGFuIHJlbGF0aWYgTWFya2Rvd24gdmFsaWQsIGRhbiB3YXdhbmNhcmEKRG9jYXNzZW1ibGUgdGVyc3RydWt0dXIgYmVuYXIgKG1ldGFkYXRhLCBhdHRhY2htZW50LCB2YXJpYWJlbCBjaGVja2JveGVzKS4KVGlkYWsgbWVtZXJpa3NhIGtlYmVuYXJhbiBodWt1bSBhcGEgcHVuIOKAlCBoYW55YSBrZXJhcGlhbiBiZXJrYXMuCgpQZW1lcmlrc2FhbiBZQU1MIG1lbmRhbGFtIG1lbWFrYWkgUHlZQU1MIGJpbGEgdGVyc2VkaWEgKENJIG1lbWFzYW5nbnlhKS4KVGFucGEgUHlZQU1MLCBwZW1lcmlrc2FhbiBkYXNhciB0ZXRhcCBiZXJqYWxhbiBkZW5nYW4gcGVyaW5nYXRhbi4KIiIiCmltcG9ydCBjc3YKaW1wb3J0IHBhdGhsaWIKaW1wb3J0IHJlCmltcG9ydCBzeXMKClJPT1QgPSBwYXRobGliLlBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQucGFyZW50CmVycm9ycyA9IFtdCndhcm5pbmdzID0gW10KCklOVEVSVklFV1MgPSBbCiAgICAiZG9jYXNzZW1ibGUvaW50YWtlLWJhbnR1YW4taHVrdW0ueW1sIiwKICAgICJkb2Nhc3NlbWJsZS9zdXJhdC1rdWFzYS1raHVzdXMueW1sIiwKXQoKZm9yIHJlbCBpbiBbIlJFQURNRS5tZCIsICJMSUNFTlNFIiwgInJpc2V0L3BldGEtbGFiLWxlZ2FsLXRlY2gubWQiLAogICAgICAgICAgICAiZ2xvc2FyaXVtL2dsb3Nhcml1bS1sZWdhbC10ZWNoLmNzdiIsCiAgICAgICAgICAgICJ0YWtzb25vbWkvdGFrc29ub21pLW1hc2FsYWgtaHVrdW0uY3N2IiwKICAgICAgICAgICAgInRha3Nvbm9taS9SRUFETUUubWQiLCAiZG9jcy9pbmRleC5odG1sIiwKICAgICAgICAgICAgIi5naXRodWIvd29ya2Zsb3dzL3ZhbGlkYXRlLnltbCJdICsgSU5URVJWSUVXUzoKICAgIGlmIG5vdCAoUk9PVCAvIHJlbCkuaXNfZmlsZSgpOgogICAgICAgIGVycm9ycy5hcHBlbmQoZiJiZXJrYXMgd2FqaWIgaGlsYW5nOiB7cmVsfSIpCgojIC0tLSBMSUNFTlNFIGhhcnVzIG1pbGlrIHJlcG8gaW5pLCBidWthbiBzYWxpbmFuIHJlcG8gbGFpbiAtLS0KbGljZW5zZV9wYXRoID0gUk9PVCAvICJMSUNFTlNFIgppZiBsaWNlbnNlX3BhdGguaXNfZmlsZSgpOgogICAgbGljZW5zZV90ZXh0ID0gbGljZW5zZV9wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQogICAgaWYgIkxhYiBMZWdhbCBUZWNoIiBub3QgaW4gbGljZW5zZV90ZXh0OgogICAgICAgIGVycm9ycy5hcHBlbmQoIkxJQ0VOU0U6IHRpZGFrIG1lbnllYnV0IExhYiBMZWdhbCBUZWNoIikKICAgIGlmICJnZW9tZXRyeXF1IiBpbiBsaWNlbnNlX3RleHQubG93ZXIoKToKICAgICAgICBlcnJvcnMuYXBwZW5kKCJMSUNFTlNFOiBtYXNpaCBtZW55ZWJ1dCBnZW9tZXRyeXF1IChyZXBvIGxhaW4pIikKICAgIGlmICJNSVQgTGljZW5zZSIgbm90IGluIGxpY2Vuc2VfdGV4dDoKICAgICAgICBlcnJvcnMuYXBwZW5kKCJMSUNFTlNFOiB0ZWtzIE1JVCBMaWNlbnNlIHRpZGFrIGRpdGVtdWthbiIpCiAgICBpZiAiQ3JlYXRpdmUgQ29tbW9ucyBBdHRyaWJ1dGlvbiA0LjAiIG5vdCBpbiBsaWNlbnNlX3RleHQ6CiAgICAgICAgZXJyb3JzLmFwcGVuZCgiTElDRU5TRTogdGVrcyBDQyBCWSA0LjAgdGlkYWsgZGl0ZW11a2FuIikKCiMgLS0tIEdsb3Nhcml1bSBDU1YgLS0tCmNzdl9wYXRoID0gUk9PVCAvICJnbG9zYXJpdW0iIC8gImdsb3Nhcml1bS1sZWdhbC10ZWNoLmNzdiIKaWYgY3N2X3BhdGguaXNfZmlsZSgpOgogICAgd2l0aCBjc3ZfcGF0aC5vcGVuKGVuY29kaW5nPSJ1dGYtOCIpIGFzIGZoOgogICAgICAgIHJvd3MgPSBsaXN0KGNzdi5yZWFkZXIoZmgpKQogICAgaWYgbm90IHJvd3Mgb3Igcm93c1swXSAhPSBbImlzdGlsYWhfaWQiLCAiaXN0aWxhaF9lbiIsICJkZWZpbmlzaV9pZCJdOgogICAgICAgIGVycm9ycy5hcHBlbmQoImhlYWRlciBnbG9zYXJpdW0gdGlkYWsgc2VzdWFpIHNrZW1hIikKICAgIHNlZW4gPSBzZXQoKQogICAgZm9yIGksIHJvdyBpbiBlbnVtZXJhdGUocm93c1sxOl0sIHN0YXJ0PTIpOgogICAgICAgIGlmIGxlbihyb3cpICE9IDMgb3Igbm90IGFsbChjZWxsLnN0cmlwKCkgZm9yIGNlbGwgaW4gcm93KToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmImdsb3Nhcml1bSBiYXJpcyB7aX06IGhhcnVzIDMga29sb20gdGVyaXNpIikKICAgICAgICAgICAgY29udGludWUKICAgICAgICBrZXkgPSByb3dbMF0uc3RyaXAoKS5sb3dlcigpCiAgICAgICAgaWYga2V5IGluIHNlZW46CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJnbG9zYXJpdW0gYmFyaXMge2l9OiBpc3RpbGFoIGR1cGxpa2F0OiB7cm93WzBdfSIpCiAgICAgICAgc2Vlbi5hZGQoa2V5KQoKIyAtLS0gVGF1dGFuIHJlbGF0aWYgTWFya2Rvd24gaGFydXMgbWVudW5qdWsgYmVya2FzIHlhbmcgYWRhIC0tLQpmb3IgcmVsIGluIFsiUkVBRE1FLm1kIiwgInJpc2V0L3BldGEtbGFiLWxlZ2FsLXRlY2gubWQiXToKICAgIG1kX3BhdGggPSBST09UIC8gcmVsCiAgICBpZiBub3QgbWRfcGF0aC5pc19maWxlKCk6CiAgICAgICAgY29udGludWUKICAgIGZvciB0YXJnZXQgaW4gcmUuZmluZGFsbChyIlxdXCgoW14pXSspXCkiLCBtZF9wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSk6CiAgICAgICAgdGFyZ2V0ID0gdGFyZ2V0LnN0cmlwKCkuc3BsaXQoIiMiKVswXQogICAgICAgIGlmIG5vdCB0YXJnZXQgb3IgdGFyZ2V0LnN0YXJ0c3dpdGgoKCJodHRwOi8vIiwgImh0dHBzOi8vIiwgIm1haWx0bzoiKSk6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgaWYgbm90IChtZF9wYXRoLnBhcmVudCAvIHRhcmdldCkuZXhpc3RzKCk6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ7cmVsfTogdGF1dGFuIHJlbGF0aWYgcnVzYWs6IHt0YXJnZXR9IikKCiMgLS0tIFdvcmtmbG93IENJIChwZXJpbmdhdGFuOiBiZXJrYXMgd29ya2Zsb3cgaGFueWEgZGFwYXQgZGl1YmFoCiMgLS0tIHBlbWlsaWsgYWt1biBhdGF1IEFwcCBkZW5nYW4gaXppbiB3b3JrZmxvd3MpIC0tLQp3b3JrZmxvd19wYXRoID0gUk9PVCAvICIuZ2l0aHViIiAvICJ3b3JrZmxvd3MiIC8gInZhbGlkYXRlLnltbCIKaWYgd29ya2Zsb3dfcGF0aC5pc19maWxlKCk6CiAgICB3b3JrZmxvd190ZXh0ID0gd29ya2Zsb3dfcGF0aC5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikKICAgIGlmICJjb250ZW50czogcmVhZCIgbm90IGluIHdvcmtmbG93X3RleHQ6CiAgICAgICAgd2FybmluZ3MuYXBwZW5kKCJ3b3JrZmxvdzogcGVybWlzc2lvbnMgY29udGVudHM6IHJlYWQgYmVsdW0gYWRhOyB0YW1iYWhrYW4gbWFudWFsIGRpIC5naXRodWIvd29ya2Zsb3dzL3ZhbGlkYXRlLnltbCIpCiAgICBpZiAicHl5YW1sIiBub3QgaW4gd29ya2Zsb3dfdGV4dC5sb3dlcigpOgogICAgICAgIHdhcm5pbmdzLmFwcGVuZCgid29ya2Zsb3c6IGxhbmdrYWggaW5zdGFsbCBQeVlBTUwgYmVsdW0gYWRhOyBwZW1lcmlrc2FhbiBZQU1MIG1lbmRhbGFtIGJlbHVtIGJlcmphbGFuIGRpIENJIikKCiMgLS0tIEhhbGFtYW4gcHVibGlrIEtlc2VuZW4gTGVnaSBoYXJ1cyBtZW1iYXdhIGxhYmVsIGtlanVqdXJhbm55YSAtLS0KcGFnZV9wYXRoID0gUk9PVCAvICJkb2NzIiAvICJpbmRleC5odG1sIgppZiBwYWdlX3BhdGguaXNfZmlsZSgpOgogICAgcGFnZV90ZXh0ID0gcGFnZV9wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQogICAgaWYgIktlc2VuZW4gTGVnaSIgbm90IGluIHBhZ2VfdGV4dDoKICAgICAgICBlcnJvcnMuYXBwZW5kKCJkb2NzL2luZGV4Lmh0bWw6IG5hbWEgS2VzZW5lbiBMZWdpIHRpZGFrIGRpdGVtdWthbiIpCiAgICBpZiAiYmVsdW0gZGl1amkgZGkgc2VydmVyIiBub3QgaW4gcGFnZV90ZXh0OgogICAgICAgIGVycm9ycy5hcHBlbmQoImRvY3MvaW5kZXguaHRtbDogbGFiZWwgc3RhdHVzICdiZWx1bSBkaXVqaSBkaSBzZXJ2ZXInIGhpbGFuZyIpCiAgICBpZiAiYnVrYW4gbmFzaWhhdCBodWt1bSIgbm90IGluIHBhZ2VfdGV4dDoKICAgICAgICBlcnJvcnMuYXBwZW5kKCJkb2NzL2luZGV4Lmh0bWw6IHBlbmFmaWFuICdidWthbiBuYXNpaGF0IGh1a3VtJyBoaWxhbmciKQoKIyAtLS0gV2F3YW5jYXJhIERvY2Fzc2VtYmxlIC0tLQp0cnk6CiAgICBpbXBvcnQgeWFtbApleGNlcHQgSW1wb3J0RXJyb3I6CiAgICB3YXJuaW5ncy5hcHBlbmQoIlB5WUFNTCB0aWRhayB0ZXJzZWRpYTsgcGVtZXJpa3NhYW4gWUFNTCBtZW5kYWxhbSBkaWxld2F0aSIpCiAgICB5YW1sID0gTm9uZQoKZm9yIHJlbCBpbiBJTlRFUlZJRVdTOgogICAgeW1sX3BhdGggPSBST09UIC8gcmVsCiAgICBpZiBub3QgeW1sX3BhdGguaXNfZmlsZSgpOgogICAgICAgIGNvbnRpbnVlCiAgICB0ZXh0ID0geW1sX3BhdGgucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpCiAgICBpZiAibWV0YWRhdGE6IiBub3QgaW4gdGV4dCBvciAicXVlc3Rpb246IiBub3QgaW4gdGV4dDoKICAgICAgICBlcnJvcnMuYXBwZW5kKGYie3JlbH06IGJsb2sgbWV0YWRhdGEvcXVlc3Rpb24gdGlkYWsgZGl0ZW11a2FuIikKICAgIGlmIHlhbWwgaXMgTm9uZToKICAgICAgICBjb250aW51ZQogICAgdHJ5OgogICAgICAgIGRvY3MgPSBsaXN0KHlhbWwuc2FmZV9sb2FkX2FsbCh0ZXh0KSkKICAgIGV4Y2VwdCB5YW1sLllBTUxFcnJvciBhcyBleGM6CiAgICAgICAgZXJyb3JzLmFwcGVuZChmIntyZWx9OiBZQU1MIHRpZGFrIHZhbGlkOiB7ZXhjfSIpCiAgICAgICAgY29udGludWUKICAgIGlmIGRvY3MgYW5kIG5vdCBhbGwoaXNpbnN0YW5jZShkLCBkaWN0KSBmb3IgZCBpbiBkb2NzKToKICAgICAgICBlcnJvcnMuYXBwZW5kKGYie3JlbH06IGJsb2sgWUFNTCBidWthbiBkaWN0IikKICAgICAgICBjb250aW51ZQogICAgbWV0YSA9IG5leHQoKGRbIm1ldGFkYXRhIl0gZm9yIGQgaW4gZG9jcyBpZiAibWV0YWRhdGEiIGluIGQpLCBOb25lKQogICAgaWYgbm90IG1ldGEgb3Igbm90IG1ldGEuZ2V0KCJ0aXRsZSIpOgogICAgICAgIGVycm9ycy5hcHBlbmQoZiJ7cmVsfTogbWV0YWRhdGEudGl0bGUgdGlkYWsgZGl0ZW11a2FuIikKICAgIGVsaWYgbm90IGlzaW5zdGFuY2UobWV0YS5nZXQoInZlcnNpb24iKSwgc3RyKToKICAgICAgICBlcnJvcnMuYXBwZW5kKGYie3JlbH06IG1ldGFkYXRhLnZlcnNpb24gaGFydXMgc3RyaW5nIChiZXJpIHRhbmRhIGt1dGlwKSIpCiAgICBjaGVja2JveF92YXJzID0gc2V0KCkKICAgIGF0dGFjaG1lbnRfbmFtZXMgPSBbXQogICAgbWFuZGF0b3J5X3F1ZXN0aW9ucyA9IFtdCiAgICBmb3IgZCBpbiBkb2NzOgogICAgICAgIGZvciBmIGluIGQuZ2V0KCJmaWVsZHMiKSBvciBbXToKICAgICAgICAgICAgaWYgaXNpbnN0YW5jZShmLCBkaWN0KSBhbmQgZi5nZXQoImRhdGF0eXBlIikgPT0gImNoZWNrYm94ZXMiOgogICAgICAgICAgICAgICAgZm9yIHYgaW4gZi52YWx1ZXMoKToKICAgICAgICAgICAgICAgICAgICBpZiBpc2luc3RhbmNlKHYsIHN0cikgYW5kIHJlLm1hdGNoKHIiXltBLVphLXpfXVx3KiQiLCB2LnN0cmlwKCkpOgogICAgICAgICAgICAgICAgICAgICAgICBjaGVja2JveF92YXJzLmFkZCh2LnN0cmlwKCkpCiAgICAgICAgaWYgaXNpbnN0YW5jZShkLmdldCgiYXR0YWNobWVudCIpLCBkaWN0KToKICAgICAgICAgICAgYXR0YWNobWVudF9uYW1lcy5hcHBlbmQoc3RyKGRbImF0dGFjaG1lbnQiXS5nZXQoIm5hbWUiLCAiIikpKQogICAgICAgICAgICBpZiAiJHsiIGluIHN0cihkWyJhdHRhY2htZW50Il0uZ2V0KCJmaWxlbmFtZSIsICIiKSk6CiAgICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKGYie3JlbH06IGZpbGVuYW1lIGF0dGFjaG1lbnQgdGlkYWsgYm9sZWggbWVtYWthaSBNYWtvIikKICAgICAgICBpZiBkLmdldCgibWFuZGF0b3J5IikgaXMgVHJ1ZSBhbmQgInF1ZXN0aW9uIiBpbiBkOgogICAgICAgICAgICBtYW5kYXRvcnlfcXVlc3Rpb25zLmFwcGVuZChkKQogICAgZm9yIG5hbWUgaW4gYXR0YWNobWVudF9uYW1lczoKICAgICAgICBpZiBub3QgcmUubWF0Y2gociJeW0EtWmEtel9dW0EtWmEtejAtOV9dKiQiLCBuYW1lKToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmIntyZWx9OiBuYW1hIGF0dGFjaG1lbnQgYnVrYW4gaWRlbnRpZmllciB2YWxpZDoge25hbWUhcn0iKQogICAgZmluYWxfYXR0cyA9IFtdCiAgICBpZiBtYW5kYXRvcnlfcXVlc3Rpb25zOgogICAgICAgIHJhdyA9IG1hbmRhdG9yeV9xdWVzdGlvbnNbLTFdLmdldCgiYXR0YWNobWVudCIpIG9yIFtdCiAgICAgICAgaWYgaXNpbnN0YW5jZShyYXcsIGxpc3QpOgogICAgICAgICAgICBmaW5hbF9hdHRzID0gW2EgaWYgaXNpbnN0YW5jZShhLCBzdHIpIGVsc2Ugc3RyKGEuZ2V0KCJuYW1lIiwgIiIpKSBmb3IgYSBpbiByYXddCiAgICBmb3IgbmFtZSBpbiBhdHRhY2htZW50X25hbWVzOgogICAgICAgIGlmIG5hbWUgbm90IGluIGZpbmFsX2F0dHM6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ7cmVsfTogYXR0YWNobWVudCB7bmFtZSFyfSB0aWRhayBkaXJ1anVrIGRpIHBlcnRhbnlhYW4gYWtoaXIiKQogICAgZm9yIHYgaW4gY2hlY2tib3hfdmFyczoKICAgICAgICBpZiByZS5zZWFyY2gociJcJFx7XHMqIiArIHJlLmVzY2FwZSh2KSArIHIiXHMqXH0iLCB0ZXh0KToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmIntyZWx9OiB2YXJpYWJlbCBjaGVja2JveGVzIGRpY2V0YWsgbWVudGFoOiAke3sge3Z9IH19IikKCiMgLS0tIFRha3Nvbm9taSBtYXNhbGFoIGh1a3VtIC0tLQp0YXhvbm9teV9wYXRoID0gUk9PVCAvICJ0YWtzb25vbWkiIC8gInRha3Nvbm9taS1tYXNhbGFoLWh1a3VtLmNzdiIKdGF4b25vbXlfbDFfbGFiZWxzID0gW10KaWYgdGF4b25vbXlfcGF0aC5pc19maWxlKCk6CiAgICB3aXRoIHRheG9ub215X3BhdGgub3BlbihlbmNvZGluZz0idXRmLTgiKSBhcyBmaDoKICAgICAgICB0cm93cyA9IGxpc3QoY3N2LnJlYWRlcihmaCkpCiAgICBleHBlY3RlZF9oZWFkZXIgPSBbImtvZGUiLCAibGV2ZWwiLCAia29kZV9pbmR1ayIsICJsYWJlbF9pZCIsICJsYWJlbF9lbiIsCiAgICAgICAgICAgICAgICAgICAgICAgImRlZmluaXNpX2lkIiwgImthdGFfa3VuY2kiLCAiZm9ydW1fdXRhbWEiLAogICAgICAgICAgICAgICAgICAgICAgICJjb250b2hfbWFzYWxhaCIsICJydWp1a2FuIl0KICAgIGlmIG5vdCB0cm93cyBvciB0cm93c1swXSAhPSBleHBlY3RlZF9oZWFkZXI6CiAgICAgICAgZXJyb3JzLmFwcGVuZCgidGFrc29ub21pOiBoZWFkZXIgdGlkYWsgc2VzdWFpIHNrZW1hIikKICAgICAgICB0cm93cyA9IFtleHBlY3RlZF9oZWFkZXJdCiAgICBieV9jb2RlID0ge30KICAgIGNoaWxkcmVuID0ge30KICAgIGZvciBpLCByb3cgaW4gZW51bWVyYXRlKHRyb3dzWzE6XSwgc3RhcnQ9Mik6CiAgICAgICAgaWYgbGVuKHJvdykgIT0gbGVuKGV4cGVjdGVkX2hlYWRlcik6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ0YWtzb25vbWkgYmFyaXMge2l9OiBoYXJ1cyB7bGVuKGV4cGVjdGVkX2hlYWRlcil9IGtvbG9tIikKICAgICAgICAgICAgY29udGludWUKICAgICAgICBrb2RlLCBsZXZlbCwgaW5kdWssIGxhYmVsX2lkID0gcm93WzBdLnN0cmlwKCksIHJvd1sxXS5zdHJpcCgpLCByb3dbMl0uc3RyaXAoKSwgcm93WzNdLnN0cmlwKCkKICAgICAgICBpZiBrb2RlIGluIGJ5X2NvZGU6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ0YWtzb25vbWkgYmFyaXMge2l9OiBrb2RlIGR1cGxpa2F0OiB7a29kZX0iKQogICAgICAgIGJ5X2NvZGVba29kZV0gPSByb3cKICAgICAgICBjaGlsZHJlbi5zZXRkZWZhdWx0KGluZHVrLCBbXSkuYXBwZW5kKGtvZGUpCiAgICAgICAgc2VnbWVudHMgPSBrb2RlLnNwbGl0KCItIikKICAgICAgICBpZiBsZXZlbCBub3QgaW4gKCIxIiwgIjIiLCAiMyIpIG9yIGxlbihzZWdtZW50cykgIT0gaW50KGxldmVsKSBvciBub3QgcmUubWF0Y2gociJeW0EtWl17Myw0fSQiLCBzZWdtZW50c1swXSk6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ0YWtzb25vbWkgYmFyaXMge2l9OiBrb2RlL2xldmVsIHRpZGFrIGtvbnNpc3Rlbjoge2tvZGV9IGxldmVsIHtsZXZlbH0iKQogICAgICAgIGlmIGxldmVsID09ICIxIjoKICAgICAgICAgICAgdGF4b25vbXlfbDFfbGFiZWxzLmFwcGVuZChsYWJlbF9pZCkKICAgICAgICAgICAgaWYgaW5kdWs6CiAgICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKGYidGFrc29ub21pIGJhcmlzIHtpfTogbGV2ZWwgMSB0aWRhayBib2xlaCBwdW55YSBrb2RlX2luZHVrIikKICAgICAgICBlbHNlOgogICAgICAgICAgICBpZiBpbmR1ayBub3QgaW4gYnlfY29kZSBhbmQgaW5kdWsgbm90IGluIFtyWzBdIGZvciByIGluIHRyb3dzWzE6XV06CiAgICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKGYidGFrc29ub21pIGJhcmlzIHtpfToga29kZV9pbmR1ayB0aWRhayBkaXRlbXVrYW46IHtpbmR1a30iKQogICAgICAgICAgICBpZiBub3Qga29kZS5zdGFydHN3aXRoKGluZHVrICsgIi0iKToKICAgICAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ0YWtzb25vbWkgYmFyaXMge2l9OiBrb2RlIHtrb2RlfSB0aWRhayBkaWF3YWxpIGluZHVrIHtpbmR1a30iKQogICAgICAgIGlmIG5vdCBsYWJlbF9pZCBvciBub3Qgcm93WzVdLnN0cmlwKCk6CiAgICAgICAgICAgIGVycm9ycy5hcHBlbmQoZiJ0YWtzb25vbWkgYmFyaXMge2l9OiBsYWJlbF9pZC9kZWZpbmlzaV9pZCBrb3NvbmciKQogICAgICAgIGlmIGxldmVsID09ICIzIjoKICAgICAgICAgICAga2V5d29yZHMgPSBbay5zdHJpcCgpIGZvciBrIGluIHJvd1s2XS5zcGxpdCgiOyIpIGlmIGsuc3RyaXAoKV0KICAgICAgICAgICAgaWYgbGVuKGtleXdvcmRzKSA8IDI6CiAgICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKGYidGFrc29ub21pIGJhcmlzIHtpfTogc3ViLWlzdSBoYXJ1cyBwdW55YSBtaW5pbWFsIDIga2F0YSBrdW5jaSIpCiAgICAgICAgICAgIGlmIG5vdCByb3dbN10uc3RyaXAoKSBvciBub3Qgcm93WzhdLnN0cmlwKCkgb3Igbm90IHJvd1s5XS5zdHJpcCgpOgogICAgICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmInRha3Nvbm9taSBiYXJpcyB7aX06IGZvcnVtX3V0YW1hL2NvbnRvaF9tYXNhbGFoL3J1anVrYW4ga29zb25nIikKICAgIGZvciBrb2RlLCByb3cgaW4gYnlfY29kZS5pdGVtcygpOgogICAgICAgIGlmIHJvd1sxXS5zdHJpcCgpID09ICIxIiBhbmQgbGVuKGNoaWxkcmVuLmdldChrb2RlLCBbXSkpIDwgMjoKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmInRha3Nvbm9taTogYmlkYW5nIHtrb2RlfSBoYXJ1cyBwdW55YSBtaW5pbWFsIDIga2F0ZWdvcmkiKQogICAgICAgIGlmIHJvd1sxXS5zdHJpcCgpID09ICIyIiBhbmQgbm90IGNoaWxkcmVuLmdldChrb2RlKToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZChmInRha3Nvbm9taToga2F0ZWdvcmkge2tvZGV9IGhhcnVzIHB1bnlhIG1pbmltYWwgMSBzdWItaXN1IikKCiMgLS0tIEthdGVnb3JpIGludGFrZSBoYXJ1cyBzYW1hIGRlbmdhbiBiaWRhbmcgdGFrc29ub21pIC0tLQppZiB5YW1sIGlzIG5vdCBOb25lIGFuZCB0YXhvbm9teV9sMV9sYWJlbHM6CiAgICBpbnRha2VfcGF0aCA9IFJPT1QgLyAiZG9jYXNzZW1ibGUiIC8gImludGFrZS1iYW50dWFuLWh1a3VtLnltbCIKICAgIGlmIGludGFrZV9wYXRoLmlzX2ZpbGUoKToKICAgICAgICB0cnk6CiAgICAgICAgICAgIGludGFrZV9kb2NzID0gbGlzdCh5YW1sLnNhZmVfbG9hZF9hbGwoaW50YWtlX3BhdGgucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpKSkKICAgICAgICBleGNlcHQgeWFtbC5ZQU1MRXJyb3I6CiAgICAgICAgICAgIGludGFrZV9kb2NzID0gW10KICAgICAgICBjaG9pY2VzID0gTm9uZQogICAgICAgIGZvciBkIGluIGludGFrZV9kb2NzOgogICAgICAgICAgICBpZiBub3QgaXNpbnN0YW5jZShkLCBkaWN0KToKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGZvciBmIGluIGQuZ2V0KCJmaWVsZHMiKSBvciBbXToKICAgICAgICAgICAgICAgIGlmIGlzaW5zdGFuY2UoZiwgZGljdCkgYW5kIGYuZ2V0KCJLYXRlZ29yaSBtYXNhbGFoIikgPT0gImthdGVnb3JpX21hc2FsYWgiOgogICAgICAgICAgICAgICAgICAgIGNob2ljZXMgPSBmLmdldCgiY2hvaWNlcyIpCiAgICAgICAgaWYgY2hvaWNlcyAhPSB0YXhvbm9teV9sMV9sYWJlbHMgKyBbIkxhaW5ueWEiXToKICAgICAgICAgICAgZXJyb3JzLmFwcGVuZCgiaW50YWtlOiBwaWxpaGFuIEthdGVnb3JpIG1hc2FsYWggdGlkYWsgc2FtYSBkZW5nYW4gYmlkYW5nIHRha3Nvbm9taSArIExhaW5ueWEiKQoKZm9yIHcgaW4gd2FybmluZ3M6CiAgICBwcmludCgiUEVSSU5HQVRBTjoiLCB3KQppZiBlcnJvcnM6CiAgICBwcmludCgiY2hlY2s6IEdBR0FMIikKICAgIGZvciBlIGluIGVycm9yczoKICAgICAgICBwcmludCgiIC0iLCBlKQogICAgc3lzLmV4aXQoMSkKcHJpbnQoImNoZWNrOiBPSyIpCg==
+#!/usr/bin/env python3
+"""Pemeriksa berkas Lab Legal Tech — dijalankan CI pada setiap push.
+
+Memeriksa: berkas wajib ada, LICENSE sesuai repo ini, CSV glosarium dapat
+dibaca tanpa duplikat, tautan relatif Markdown valid, dan wawancara
+Docassemble terstruktur benar (metadata, attachment, variabel checkboxes).
+Tidak memeriksa kebenaran hukum apa pun — hanya kerapian berkas.
+
+Pemeriksaan YAML mendalam memakai PyYAML bila tersedia (CI memasangnya).
+Tanpa PyYAML, pemeriksaan dasar tetap berjalan dengan peringatan.
+"""
+import csv
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+errors = []
+warnings = []
+
+INTERVIEWS = [
+    "docassemble/intake-bantuan-hukum.yml",
+    "docassemble/surat-kuasa-khusus.yml",
+]
+
+for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
+            "glosarium/glosarium-legal-tech.csv",
+            "taksonomi/taksonomi-masalah-hukum.csv",
+            "taksonomi/README.md", "docs/index.html",
+            ".github/workflows/validate.yml"] + INTERVIEWS:
+    if not (ROOT / rel).is_file():
+        errors.append(f"berkas wajib hilang: {rel}")
+
+# --- LICENSE harus milik repo ini, bukan salinan repo lain ---
+license_path = ROOT / "LICENSE"
+if license_path.is_file():
+    license_text = license_path.read_text(encoding="utf-8")
+    if "Lab Legal Tech" not in license_text:
+        errors.append("LICENSE: tidak menyebut Lab Legal Tech")
+    if "geometryqu" in license_text.lower():
+        errors.append("LICENSE: masih menyebut geometryqu (repo lain)")
+    if "MIT License" not in license_text:
+        errors.append("LICENSE: teks MIT License tidak ditemukan")
+    if "Creative Commons Attribution 4.0" not in license_text:
+        errors.append("LICENSE: teks CC BY 4.0 tidak ditemukan")
+
+# --- Glosarium CSV ---
+csv_path = ROOT / "glosarium" / "glosarium-legal-tech.csv"
+if csv_path.is_file():
+    with csv_path.open(encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    if not rows or rows[0] != ["istilah_id", "istilah_en", "definisi_id"]:
+        errors.append("header glosarium tidak sesuai skema")
+    seen = set()
+    for i, row in enumerate(rows[1:], start=2):
+        if len(row) != 3 or not all(cell.strip() for cell in row):
+            errors.append(f"glosarium baris {i}: harus 3 kolom terisi")
+            continue
+        key = row[0].strip().lower()
+        if key in seen:
+            errors.append(f"glosarium baris {i}: istilah duplikat: {row[0]}")
+        seen.add(key)
+
+# --- Tautan relatif Markdown harus menunjuk berkas yang ada ---
+for rel in ["README.md", "riset/peta-lab-legal-tech.md"]:
+    md_path = ROOT / rel
+    if not md_path.is_file():
+        continue
+    for target in re.findall(r"\]\(([^)]+)\)", md_path.read_text(encoding="utf-8")):
+        target = target.strip().split("#")[0]
+        if not target or target.startswith(("http://", "https://", "mailto:")):
+            continue
+        if not (md_path.parent / target).exists():
+            errors.append(f"{rel}: tautan relatif rusak: {target}")
+
+# --- Workflow CI (peringatan: berkas workflow hanya dapat diubah
+# --- pemilik akun atau App dengan izin workflows) ---
+workflow_path = ROOT / ".github" / "workflows" / "validate.yml"
+if workflow_path.is_file():
+    workflow_text = workflow_path.read_text(encoding="utf-8")
+    if "contents: read" not in workflow_text:
+        warnings.append("workflow: permissions contents: read belum ada; tambahkan manual di .github/workflows/validate.yml")
+    if "pyyaml" not in workflow_text.lower():
+        warnings.append("workflow: langkah install PyYAML belum ada; pemeriksaan YAML mendalam belum berjalan di CI")
+
+# --- Halaman publik Kesenen Legi harus membawa label kejujurannya ---
+page_path = ROOT / "docs" / "index.html"
+if page_path.is_file():
+    page_text = page_path.read_text(encoding="utf-8")
+    if "Kesenen Legi" not in page_text:
+        errors.append("docs/index.html: nama Kesenen Legi tidak ditemukan")
+    if "belum diuji di server" not in page_text:
+        errors.append("docs/index.html: label status 'belum diuji di server' hilang")
+    if "bukan nasihat hukum" not in page_text:
+        errors.append("docs/index.html: penafian 'bukan nasihat hukum' hilang")
+
+# --- Wawancara Docassemble ---
+try:
+    import yaml
+except ImportError:
+    warnings.append("PyYAML tidak tersedia; pemeriksaan YAML mendalam dilewati")
+    yaml = None
+
+for rel in INTERVIEWS:
+    yml_path = ROOT / rel
+    if not yml_path.is_file():
+        continue
+    text = yml_path.read_text(encoding="utf-8")
+    if "metadata:" not in text or "question:" not in text:
+        errors.append(f"{rel}: blok metadata/question tidak ditemukan")
+    if yaml is None:
+        continue
+    try:
+        docs = list(yaml.safe_load_all(text))
+    except yaml.YAMLError as exc:
+        errors.append(f"{rel}: YAML tidak valid: {exc}")
+        continue
+    if docs and not all(isinstance(d, dict) for d in docs):
+        errors.append(f"{rel}: blok YAML bukan dict")
+        continue
+    meta = next((d["metadata"] for d in docs if "metadata" in d), None)
+    if not meta or not meta.get("title"):
+        errors.append(f"{rel}: metadata.title tidak ditemukan")
+    elif not isinstance(meta.get("version"), str):
+        errors.append(f"{rel}: metadata.version harus string (beri tanda kutip)")
+    checkbox_vars = set()
+    attachment_names = []
+    mandatory_questions = []
+    for d in docs:
+        for f in d.get("fields") or []:
+            if isinstance(f, dict) and f.get("datatype") == "checkboxes":
+                for v in f.values():
+                    if isinstance(v, str) and re.match(r"^[A-Za-z_]\w*$", v.strip()):
+                        checkbox_vars.add(v.strip())
+        if isinstance(d.get("attachment"), dict):
+            attachment_names.append(str(d["attachment"].get("name", "")))
+            if "${" in str(d["attachment"].get("filename", "")):
+                errors.append(f"{rel}: filename attachment tidak boleh memakai Mako")
+        if d.get("mandatory") is True and "question" in d:
+            mandatory_questions.append(d)
+    for name in attachment_names:
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
+            errors.append(f"{rel}: nama attachment bukan identifier valid: {name!r}")
+    final_atts = []
+    if mandatory_questions:
+        raw = mandatory_questions[-1].get("attachment") or []
+        if isinstance(raw, list):
+            final_atts = [a if isinstance(a, str) else str(a.get("name", "")) for a in raw]
+    for name in attachment_names:
+        if name not in final_atts:
+            errors.append(f"{rel}: attachment {name!r} tidak dirujuk di pertanyaan akhir")
+    for v in checkbox_vars:
+        if re.search(r"\$\{\s*" + re.escape(v) + r"\s*\}", text):
+            errors.append(f"{rel}: variabel checkboxes dicetak mentah: ${{ {v} }}")
+
+# --- Taksonomi masalah hukum ---
+taxonomy_path = ROOT / "taksonomi" / "taksonomi-masalah-hukum.csv"
+taxonomy_l1_labels = []
+if taxonomy_path.is_file():
+    with taxonomy_path.open(encoding="utf-8") as fh:
+        trows = list(csv.reader(fh))
+    expected_header = ["kode", "level", "kode_induk", "label_id", "label_en",
+                       "definisi_id", "kata_kunci", "forum_utama",
+                       "contoh_masalah", "rujukan"]
+    if not trows or trows[0] != expected_header:
+        errors.append("taksonomi: header tidak sesuai skema")
+        trows = [expected_header]
+    by_code = {}
+    children = {}
+    for i, row in enumerate(trows[1:], start=2):
+        if len(row) != len(expected_header):
+            errors.append(f"taksonomi baris {i}: harus {len(expected_header)} kolom")
+            continue
+        kode, level, induk, label_id = row[0].strip(), row[1].strip(), row[2].strip(), row[3].strip()
+        if kode in by_code:
+            errors.append(f"taksonomi baris {i}: kode duplikat: {kode}")
+        by_code[kode] = row
+        children.setdefault(induk, []).append(kode)
+        segments = kode.split("-")
+        if level not in ("1", "2", "3") or len(segments) != int(level) or not re.match(r"^[A-Z]{3,4}$", segments[0]):
+            errors.append(f"taksonomi baris {i}: kode/level tidak konsisten: {kode} level {level}")
+        if level == "1":
+            taxonomy_l1_labels.append(label_id)
+            if induk:
+                errors.append(f"taksonomi baris {i}: level 1 tidak boleh punya kode_induk")
+        else:
+            if induk not in by_code and induk not in [r[0] for r in trows[1:]]:
+                errors.append(f"taksonomi baris {i}: kode_induk tidak ditemukan: {induk}")
+            if not kode.startswith(induk + "-"):
+                errors.append(f"taksonomi baris {i}: kode {kode} tidak diawali induk {induk}")
+        if not label_id or not row[5].strip():
+            errors.append(f"taksonomi baris {i}: label_id/definisi_id kosong")
+        if level == "3":
+            keywords = [k.strip() for k in row[6].split(";") if k.strip()]
+            if len(keywords) < 2:
+                errors.append(f"taksonomi baris {i}: sub-isu harus punya minimal 2 kata kunci")
+            if not row[7].strip() or not row[8].strip() or not row[9].strip():
+                errors.append(f"taksonomi baris {i}: forum_utama/contoh_masalah/rujukan kosong")
+    for kode, row in by_code.items():
+        if row[1].strip() == "1" and len(children.get(kode, [])) < 2:
+            errors.append(f"taksonomi: bidang {kode} harus punya minimal 2 kategori")
+        if row[1].strip() == "2" and not children.get(kode):
+            errors.append(f"taksonomi: kategori {kode} harus punya minimal 1 sub-isu")
+
+# --- Kategori intake harus sama dengan bidang taksonomi ---
+if yaml is not None and taxonomy_l1_labels:
+    intake_path = ROOT / "docassemble" / "intake-bantuan-hukum.yml"
+    if intake_path.is_file():
+        try:
+            intake_docs = list(yaml.safe_load_all(intake_path.read_text(encoding="utf-8")))
+        except yaml.YAMLError:
+            intake_docs = []
+        choices = None
+        for d in intake_docs:
+            if not isinstance(d, dict):
+                continue
+            for f in d.get("fields") or []:
+                if isinstance(f, dict) and f.get("Kategori masalah") == "kategori_masalah":
+                    choices = f.get("choices")
+        if choices != taxonomy_l1_labels + ["Lainnya"]:
+            errors.append("intake: pilihan Kategori masalah tidak sama dengan bidang taksonomi + Lainnya")
+
+for w in warnings:
+    print("PERINGATAN:", w)
+if errors:
+    print("check: GAGAL")
+    for e in errors:
+        print(" -", e)
+    sys.exit(1)
+print("check: OK")

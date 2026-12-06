@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Docassemble / artefak lokal
+*.pdf
+docassemble/data/
+docassemble/static/
+
+# Sistem
+.DS_Store

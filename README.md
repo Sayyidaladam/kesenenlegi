@@ -17,7 +17,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 | Folder | Isi |
 |---|---|
 | `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
-| `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum + surat kuasa) |
+| `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum) |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
 | `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
 
@@ -25,14 +25,14 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 
 - [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
 - [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
-- [ ] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum)
+- [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
 - [ ] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu
 - [ ] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia)
 - [ ] Halaman lab publik (GitHub Pages) mengikuti pola geometryqu
 
 ## Status kejujuran
 
-Wawancara Docassemble v0.1 adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble, tetapi belum dijalankan. Status ini akan diperbarui begitu pengujian dilakukan; tidak ada klaim fungsi sebelum itu.
+Wawancara Docassemble v0.1 (intake bantuan hukum dan surat kuasa khusus) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal, tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu.
 
 ## Lisensi
 

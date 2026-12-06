@@ -1,0 +1,309 @@
+---
+metadata:
+  title: Surat Kuasa Khusus
+  short title: Surat Kuasa Khusus
+  description: >-
+    Wawancara terpandu berbahasa Indonesia untuk menyusun draf surat kuasa
+    khusus, dengan pemberi kuasa perorangan atau badan hukum dan penerima
+    kuasa advokat. Bagian dari Lab Legal Tech —
+    https://github.com/Sayyidaladam/legal-tech-lab
+  authors:
+    - name: Ahmad Sayyid Al Adam
+  revision_date: 2026-12-05
+  version: "0.1"
+---
+objects:
+  - pemberi: Individual
+  - penerima_kuasa: DAList.using(object_type=Individual, there_are_any=True)
+---
+mandatory: True
+question: Surat Kuasa Khusus
+subquestion: |
+  Wawancara ini menyusun draf **surat kuasa khusus**: kuasa yang menyebut
+  secara khusus perkara, pengadilan atau lembaga tujuan, pihak terkait, dan
+  tindakan yang dikuasakan kepada advokat.
+
+  Pemberi kuasa dapat berupa perorangan atau badan hukum. Hasil akhir berupa
+  ringkasan dan draf surat kuasa khusus yang siap ditinjau advokat sebelum
+  ditandatangani di atas materai.
+
+  Data yang Anda isi hanya tersimpan pada sesi ini.
+buttons:
+  - Mulai: continue
+---
+question: Jenis pemberi kuasa
+fields:
+  - Pemberi kuasa adalah: jenis_pemberi
+    datatype: radio
+    choices:
+      - Perorangan
+      - Badan hukum
+---
+question: Data pemberi kuasa (perorangan)
+fields:
+  - Nama lengkap: pemberi.name.full
+    datatype: text
+  - NIK (opsional): pemberi.nik
+    datatype: text
+    required: False
+    help: |
+      NIK membantu identifikasi pemberi kuasa. Kosongkan bila Anda tidak
+      ingin mencantumkannya pada draf.
+  - Tempat, tanggal lahir: pemberi.tempat_tanggal_lahir
+    datatype: text
+  - Pekerjaan: pemberi.pekerjaan
+    datatype: text
+  - Alamat domisili: pemberi.address.address
+    datatype: text
+---
+question: Data pemberi kuasa (badan hukum)
+fields:
+  - Nama badan hukum: nama_badan_hukum
+    datatype: text
+    help: |
+      Contoh: PT Sinar Contoh Sejahtera.
+  - Bentuk badan hukum: bentuk_badan_hukum
+    datatype: radio
+    choices:
+      - Perseroan Terbatas (PT)
+      - Commanditaire Vennootschap (CV)
+      - Firma
+      - Yayasan
+      - Koperasi
+      - Lainnya
+  - Alamat kantor: alamat_badan_hukum
+    datatype: text
+  - NPWP badan hukum (opsional): npwp_badan_hukum
+    datatype: text
+    required: False
+  - Nama perwakilan yang menandatangani: perwakilan_nama
+    datatype: text
+  - Jabatan perwakilan: perwakilan_jabatan
+    datatype: text
+    help: |
+      Contoh: Direktur Utama, Direktur, Ketua Pengurus, atau jabatan lain
+      yang berwenang mewakili badan hukum menurut anggaran dasar.
+  - Dasar kewenangan perwakilan: dasar_kewenangan
+    input type: area
+    help: |
+      Sebutkan akta dan pengesahan yang menjadi dasar kewenangan, misalnya:
+      Akta Pendirian No. 12 tanggal 3 Maret 2020 di hadapan Notaris X, S.H.,
+      disahkan dengan Keputusan Menteri Hukum dan HAM No. AHU-... .
+---
+code: |
+  if jenis_pemberi == "Badan hukum":
+      pemberi_baris = [
+          f"**Nama badan hukum:** {nama_badan_hukum}",
+          f"**Bentuk:** {bentuk_badan_hukum}",
+          f"**Alamat kantor:** {alamat_badan_hukum}",
+      ]
+      if defined("npwp_badan_hukum") and npwp_badan_hukum:
+          pemberi_baris.append(f"**NPWP:** {npwp_badan_hukum}")
+      pemberi_baris.append(f"**Diwakili oleh:** {perwakilan_nama}, selaku {perwakilan_jabatan}")
+      pemberi_baris.append(f"**Dasar kewenangan:** {dasar_kewenangan}")
+      pemberi_blok = "\n\n".join(pemberi_baris)
+      pemberi_ringkas = f"{nama_badan_hukum} (diwakili {perwakilan_nama}, {perwakilan_jabatan})"
+      pemberi_ttd = f"{nama_badan_hukum}\n\n(materai Rp10.000 dan stempel perusahaan)\n\n**{perwakilan_nama}**\n{perwakilan_jabatan}"
+  else:
+      pemberi_baris = [
+          f"**Nama:** {pemberi.name.full}",
+      ]
+      if defined("pemberi.nik") and pemberi.nik:
+          pemberi_baris.append(f"**NIK:** {pemberi.nik}")
+      pemberi_baris.append(f"**Tempat, tanggal lahir:** {pemberi.tempat_tanggal_lahir}")
+      pemberi_baris.append(f"**Pekerjaan:** {pemberi.pekerjaan}")
+      pemberi_baris.append(f"**Alamat:** {pemberi.address.address}")
+      pemberi_blok = "\n\n".join(pemberi_baris)
+      pemberi_ringkas = pemberi.name.full
+      pemberi_ttd = f"(materai Rp10.000)\n\n**{pemberi.name.full}**"
+---
+question: Data penerima kuasa (advokat)
+fields:
+  - Nama lengkap advokat: penerima_kuasa[i].name.full
+    datatype: text
+  - Nomor Kartu Tanda Advokat (KTA) PERADI: penerima_kuasa[i].no_kta
+    datatype: text
+  - Nama kantor hukum (opsional): penerima_kuasa[i].kantor
+    datatype: text
+    required: False
+  - Alamat kantor: penerima_kuasa[i].address.address
+    datatype: text
+  - Email: penerima_kuasa[i].email
+    datatype: email
+---
+question: Apakah ada penerima kuasa (advokat) lain?
+yesno: penerima_kuasa.there_is_another
+---
+code: |
+  penerima_kuasa.gather()
+  penerima_baris = []
+  penerima_ttd_baris = []
+  for idx, adv in enumerate(penerima_kuasa, start=1):
+      baris = f"{idx}. **{adv.name.full}**, Advokat, KTA PERADI No. {adv.no_kta}"
+      kantor_adv = getattr(adv, "kantor", None)
+      if kantor_adv:
+          baris += f", {kantor_adv}"
+      baris += f", berkantor di {adv.address.address}, email {adv.email}"
+      penerima_baris.append(baris)
+      penerima_ttd_baris.append(f"**{adv.name.full}**\nAdvokat, KTA PERADI No. {adv.no_kta}")
+  penerima_blok = "\n\n".join(penerima_baris)
+  penerima_ttd = "\n\n".join(penerima_ttd_baris)
+  penerima_gabungan = ", baik sendiri-sendiri maupun bersama-sama," if len(penerima_kuasa) > 1 else ""
+  penerima_ringkas = ", ".join([adv.name.full for adv in penerima_kuasa])
+---
+question: Perkara atau keperluan kuasa khusus
+fields:
+  - Keperluan kuasa: jenis_keperluan
+    datatype: radio
+    choices:
+      - Mengajukan gugatan
+      - Menghadapi gugatan sebagai tergugat
+      - Mengajukan permohonan
+      - Menghadapi permohonan sebagai termohon
+      - Mengajukan banding
+      - Mengajukan kasasi
+      - Mengajukan peninjauan kembali
+      - Melaksanakan eksekusi
+      - Mediasi dan negosiasi penyelesaian sengketa
+      - Keperluan hukum lain (uraikan di bawah)
+  - Pengadilan atau lembaga tujuan: pengadilan_tujuan
+    datatype: text
+    help: |
+      Contoh: Pengadilan Negeri Jakarta Selatan, Pengadilan Agama Bandung,
+      atau lembaga mediasi terkait.
+  - Lawan atau pihak terkait (bila ada): pihak_lawan
+    datatype: text
+    required: False
+  - Nomor perkara (bila sudah ada): nomor_perkara
+    datatype: text
+    required: False
+  - Uraian perkara atau keperluan secara singkat: uraian_perkara
+    input type: area
+---
+question: Tindakan yang dikuasakan
+fields:
+  - Penerima kuasa berwenang untuk: tindakan_kuasa
+    datatype: checkboxes
+    choices:
+      - Mengajukan dan menandatangani gugatan atau permohonan
+      - Menghadapi dan menghadiri persidangan
+      - Mengajukan alat bukti, saksi, dan ahli
+      - Melakukan mediasi, negosiasi, dan perdamaian
+      - Mengajukan upaya hukum banding, kasasi, dan peninjauan kembali
+      - Melakukan eksekusi putusan
+      - Menerima salinan putusan dan dokumen perkara
+      - Menerima pembayaran atau kompensasi atas nama pemberi kuasa
+validation code: |
+  if not [k for k, v in tindakan_kuasa.items() if v]:
+      validation_error("Pilih minimal satu tindakan yang dikuasakan.")
+---
+question: Ketentuan surat kuasa
+fields:
+  - Hak substitusi: hak_substitusi
+    datatype: radio
+    choices:
+      - Dengan hak substitusi
+      - Tanpa hak substitusi
+  - Masa berlaku: masa_berlaku
+    datatype: radio
+    choices:
+      - Sampai perkara selesai (inkracht)
+      - Sampai tanggal tertentu
+  - Kota tempat penandatanganan: kota_tanda_tangan
+    datatype: text
+---
+question: Tanggal berakhir kuasa
+fields:
+  - Kuasa berlaku sampai tanggal: tanggal_berakhir
+    datatype: date
+---
+code: |
+  keperluan_teks = jenis_keperluan[0].lower() + jenis_keperluan[1:]
+  if defined("pihak_lawan") and pihak_lawan:
+      lawan_teks = f"melawan atau terkait dengan **{pihak_lawan}**"
+  else:
+      lawan_teks = "tanpa pihak lawan yang disebutkan pada tahap ini"
+  if defined("nomor_perkara") and nomor_perkara:
+      nomor_teks = f"Nomor perkara: {nomor_perkara}."
+  else:
+      nomor_teks = "Nomor perkara: belum ada atau akan didaftarkan."
+  tindakan_terpilih = [str(k) for k, v in tindakan_kuasa.items() if v]
+  tindakan_blok = "\n".join([f"- {t}" for t in tindakan_terpilih])
+  tindakan_ringkas = ", ".join(tindakan_terpilih)
+  if hak_substitusi == "Dengan hak substitusi":
+      substitusi_teks = "dengan hak substitusi, yaitu penerima kuasa dapat melimpahkan kuasa ini kepada advokat lain"
+  else:
+      substitusi_teks = "tanpa hak substitusi"
+  if masa_berlaku == "Sampai tanggal tertentu":
+      masa_teks = "berlaku sampai dengan tanggal " + format_date(tanggal_berakhir)
+  else:
+      masa_teks = "berlaku sampai perkara selesai dan putusan berkekuatan hukum tetap (inkracht van gewijsde)"
+---
+attachment:
+  name: surat_kuasa_khusus
+  filename: surat-kuasa-khusus
+  format: pdf
+  content: |
+    # SURAT KUASA KHUSUS
+
+    Yang bertanda tangan di bawah ini:
+
+    ${ pemberi_blok }
+
+    (selanjutnya disebut **Pemberi Kuasa**)
+
+    Dengan ini memberi kuasa khusus kepada:
+
+    ${ penerima_blok }
+
+    (selanjutnya disebut **Penerima Kuasa**)${ penerima_gabungan } untuk dan
+    atas nama Pemberi Kuasa melakukan tindakan hukum berikut:
+
+    **KHUSUS** untuk ${ keperluan_teks } di ${ pengadilan_tujuan },
+    ${ lawan_teks }, mengenai ${ uraian_perkara } ${ nomor_teks }
+
+    Untuk keperluan tersebut, Penerima Kuasa berwenang untuk:
+
+    ${ tindakan_blok }
+
+    Surat kuasa ini diberikan ${ substitusi_teks } dan ${ masa_teks }.
+    Penerima Kuasa wajib melaporkan perkembangan perkara kepada Pemberi Kuasa
+    dan bertindak sesuai kode etik advokat serta ketentuan peraturan
+    perundang-undangan.
+
+    Surat kuasa ini adalah draf hasil wawancara terpandu Lab Legal Tech dan
+    wajib ditinjau advokat serta diperiksa syarat formalnya di pengadilan
+    tujuan sebelum ditandatangani.
+
+    Ditandatangani di ${ kota_tanda_tangan }, pada tanggal ${ today() }.
+
+    Pemberi Kuasa,
+
+    ${ pemberi_ttd }
+
+    Penerima Kuasa,
+
+    ${ penerima_ttd }
+---
+mandatory: True
+question: Ringkasan surat kuasa khusus Anda
+subquestion: |
+  **Pemberi kuasa:** ${ pemberi_ringkas }
+
+  **Penerima kuasa:** ${ penerima_ringkas }
+
+  **Keperluan:** ${ keperluan_teks } di ${ pengadilan_tujuan }
+
+  **Lawan / pihak terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
+
+  **Tindakan yang dikuasakan:** ${ tindakan_ringkas }
+
+  **Ketentuan:** ${ substitusi_teks }; ${ masa_teks }.
+
+  Draf surat kuasa khusus terlampir pada halaman ini (tombol unduh di bawah).
+  Periksa kembali nama, nomor KTA, dan uraian perkara, lalu tandatangani di
+  atas materai setelah ditinjau advokat.
+attachment:
+  - surat_kuasa_khusus
+buttons:
+  - Selesai: exit

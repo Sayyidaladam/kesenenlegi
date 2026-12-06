@@ -1,0 +1,78 @@
+# Otak — Korpus Pengetahuan Kesenen Legi (Second Brain)
+
+Folder ini adalah lapisan korpus (*second brain*) di bawah program
+kajian celah peraturan. Programnya sendiri — alur tujuh tahap,
+tipologi celah C1–C8, register temuan, dan templat dossier — ada di
+[`riset/program-kajian-celah-uji-materiil.md`](../riset/program-kajian-celah-uji-materiil.md)
+dan [`kajian-celah/`](../kajian-celah/README.md). Folder ini tidak
+menduplikasi register itu; ia menyediakan bahan terstruktur yang
+dirujuk register: peraturan, pasal, putusan, dan konsep.
+
+Urutan pilot yang disetujui pengguna (6 Desember 2026):
+**Waris/KHI → Pinjol → Ketenagakerjaan**. Isi awal folder ini adalah
+korpus Pilot 1 Waris/KHI, diekstrak dari peta korpus
+[`kajian-celah/pilot-waris-khi.md`](../kajian-celah/pilot-waris-khi.md)
+yang sudah terverifikasi. Pilot berikutnya menambah baris ke CSV
+yang sama sesudah temuannya ter-merge, bukan membuat folder korpus
+baru.
+
+## Isi
+
+| Berkas | Isi | Kunci |
+|---|---|---|
+| `peraturan.csv` | Satu baris per peraturan: jenis, hierarki, status, induk delegasi, bidang taksonomi, sumber resmi, tanggal cek | `id_peraturan` |
+| `pasal.csv` | Satu baris per pasal kunci: ringkasan norma, jenis norma, frasa kunci, temuan terkait | `id_pasal` |
+| `putusan.csv` | Satu baris per putusan/SEMA: amar ringkas, pasal yang ditafsir, nilai preseden | `id_putusan` |
+| `konsep/*.md` | Catatan konsep/kaidah dengan wikilink ke kode taksonomi, pasal, dan temuan | slug berkas |
+
+## Aturan penautan (dijaga pemeriksa CI)
+
+- Setiap `id_pasal` menunjuk `id_peraturan` yang ada; setiap pasal
+  yang ditafsir putusan ada di `pasal.csv`.
+- Setiap baris peraturan, pasal, dan putusan membawa `sumber_url`
+  resmi (JDIH, peraturan.bpk.go.id, laman pengadilan/MK) dan
+  peraturan membawa `tanggal_cek`. Ringkasan norma tidak
+  menggantikan teks resmi; kutipan verbatim penuh hanya untuk pasal
+  inti dossier dengan atribusi.
+- Wikilink `[[KODE]]` di `konsep/` harus menunjuk kode taksonomi,
+  `id_pasal`, atau `kode_temuan` yang ada.
+- Register temuan tetap tunggal di
+  [`kajian-celah/temuan-celah.csv`](../kajian-celah/temuan-celah.csv).
+  Pemeriksa menjaga kosakatanya: `jenis_celah` hanya C1–C8,
+  `jalur` hanya MK/MA/harmonisasi, `kekuatan_bukti` 1–5, dan
+  `status` hanya nilai tangga berikut.
+
+## Tangga status temuan
+
+`kandidat` → `temuan terverifikasi` → `dossier selesai` →
+`siap tinjau` → `keputusan pengguna`; cabang `gugur` (gugur pada
+verifikasi adversarial) tetap tercatat; sesudah pengajuan:
+`berperkara` → `diputus`.
+Kenaikan status mensyaratkan bukti tahap alur program yang
+bersangkutan (deteksi, verifikasi adversarial, penilaian
+*standing*), bukan sekadar berlalunya waktu. Dua nilai pertama yang
+sudah dipakai Pilot 1 (`temuan terverifikasi`, `dossier selesai`)
+adalah bagian tangga ini.
+
+## Cara menambah korpus pilot berikutnya
+
+1. Sesudah pilot ter-merge, tambahkan peraturannya ke
+   `peraturan.csv` (sumber resmi + tanggal cek hari itu).
+2. Tambahkan pasal objek dan pasal pembanding temuannya ke
+   `pasal.csv`, dengan `kode_temuan_terkait` terisi.
+3. Tambahkan putusan/SEMA yang benar-benar dipakai ke
+   `putusan.csv`; jangan mengarang tautan — bila salinan resmi
+   belum ditemukan, tulis rujukan sekunder resmi apa adanya di
+   kolom `catatan`.
+4. Tulis catatan konsep untuk kaidah yang dipakai berulang, lalu
+   jalankan `python3 scripts/check_files.py`.
+
+## Batas kejujuran
+
+Korpus ini adalah bahan kajian akademik, bukan nasihat hukum.
+Temuan berstatus `kandidat` adalah hipotesis; hanya temuan
+`temuan terverifikasi` ke atas yang boleh ditampilkan sebagai celah
+terverifikasi, dan pengajuan gugatan tetap memerlukan pemohon
+ber-*standing* atas keputusan pengguna. Cermin Notion korpus ini
+menyusul sesudah korpus pilot stabil; repo adalah sumber
+kebenarannya.

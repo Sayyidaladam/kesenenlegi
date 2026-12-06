@@ -19,16 +19,23 @@ errors = []
 warnings = []
 
 INTERVIEWS = [
-    "docassemble/intake-bantuan-hukum.yml",
-    "docassemble/surat-kuasa-khusus.yml",
-    "docassemble/kalkulator-faraid.yml",
+    "docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml",
+    "docassemble/kesenenlegi/data/questions/surat-kuasa-khusus.yml",
+    "docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
+]
+
+PACKAGE_FILES = [
+    "setup.py",
+    "MANIFEST.in",
+    "docassemble/__init__.py",
+    "docassemble/kesenenlegi/__init__.py",
 ]
 
 for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
             "glosarium/glosarium-legal-tech.csv",
             "taksonomi/taksonomi-masalah-hukum.csv",
             "taksonomi/README.md", "docs/index.html",
-            ".github/workflows/validate.yml"] + INTERVIEWS:
+            ".github/workflows/validate.yml"] + INTERVIEWS + PACKAGE_FILES:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")
 
@@ -205,7 +212,7 @@ if taxonomy_path.is_file():
 
 # --- Kategori intake harus sama dengan bidang taksonomi ---
 if yaml is not None and taxonomy_l1_labels:
-    intake_path = ROOT / "docassemble" / "intake-bantuan-hukum.yml"
+    intake_path = ROOT / "docassemble" / "kesenenlegi" / "data" / "questions" / "intake-bantuan-hukum.yml"
     if intake_path.is_file():
         try:
             intake_docs = list(yaml.safe_load_all(intake_path.read_text(encoding="utf-8")))

@@ -210,7 +210,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <div class="stepper" id="stepper"></div>
       <div class="stepdetail" id="stepdetail"></div>
       <p style="margin-bottom:0"><small>Sumber wawancara:
-      <a id="mod-src" href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/intake-bantuan-hukum.yml">berkas YAML di GitHub</a>
+      <a id="mod-src" href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml">berkas YAML di GitHub</a>
       · Data yang diisi pengguna hanya tersimpan pada sesi wawancara.</small></p>
     </div>
 
@@ -387,7 +387,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
 const MODUL = {
   intake: {
     desc: "<strong>Intake Bantuan Hukum</strong> — pencatatan awal permohonan bantuan hukum: siapa pemohon, masalah hukum yang dihadapi, dan apa yang sudah pernah ditempuh. Ditutup dengan ringkasan dan draf surat kuasa yang dapat dibawa ke pemberi bantuan hukum.",
-    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/intake-bantuan-hukum.yml",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml",
     steps: [
       {t:"Data pemohon", d:"Nama lengkap, tempat/tanggal lahir, alamat domisili, nomor HP/WhatsApp, dan pekerjaan — agar pemberi bantuan hukum dapat menghubungi dan mengidentifikasi pemohon."},
       {t:"Masalah hukum", d:"Kategori masalah (keluarga, ketenagakerjaan, tanah, pidana, perdata, administrasi), pihak lawan, dan kronologi kejadian secara berurutan."},
@@ -398,7 +398,7 @@ const MODUL = {
   },
   kuasa: {
     desc: "<strong>Surat Kuasa Khusus</strong> — kuasa yang menyebut secara khusus perkara, pengadilan tujuan, pihak terkait, dan tindakan yang dikuasakan kepada advokat. Pemberi kuasa dapat berupa perorangan atau badan hukum; hasilnya draf siap ditinjau advokat sebelum ditandatangani di atas materai.",
-    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/surat-kuasa-khusus.yml",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/surat-kuasa-khusus.yml",
     steps: [
       {t:"Jenis pemberi kuasa", d:"Perorangan atau badan hukum — pilihan ini menentukan data dan blok tanda tangan yang disusun."},
       {t:"Data pemberi kuasa", d:"Perorangan: identitas pemberi kuasa. Badan hukum: nama perusahaan, perwakilan dan jabatannya, serta dasar kewenangan (akta pendirian dan pengesahan Kemenkumham), lengkap dengan ruang stempel."},
@@ -409,7 +409,7 @@ const MODUL = {
   },
   faraid: {
     desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI (ahli waris pengganti, wasiat wajibah, radd Pasal 193). Lulus 49/49 kasus uji lokal.",
-    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kalkulator-faraid.yml",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
     steps: [
       {t:"Pewaris & pasangan", d:"Nama pewaris (boleh dikosongkan), pewaris laki-laki atau perempuan, lalu pasangannya: istri 0–4 yang berbagi rata bagian istri, atau suami yang masih hidup."},
       {t:"Harta pewaris", d:"Faraid dihitung dari harta bersih: total harta dikurangi biaya pengurusan jenazah, utang, dan wasiat (maksimal sepertiga). Harta bersama menurut KHI dikeluarkan sebelum pembagian."},

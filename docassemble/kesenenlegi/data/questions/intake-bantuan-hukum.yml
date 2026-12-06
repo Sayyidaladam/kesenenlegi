@@ -1,0 +1,165 @@
+---
+metadata:
+  title: Intake Bantuan Hukum
+  short title: Intake LBH
+  description: >-
+    Wawancara terpandu berbahasa Indonesia untuk pencatatan awal (intake)
+    permohonan bantuan hukum, ditutup dengan draf surat kuasa.
+    Bagian dari Lab Legal Tech — https://github.com/Sayyidaladam/kesenenlegi
+  authors:
+    - name: Ahmad Sayyid Al Adam
+  revision_date: 2026-12-05
+  version: "0.1"
+---
+objects:
+  - pemohon: Individual
+---
+mandatory: True
+question: Intake Bantuan Hukum
+subquestion: |
+  Selamat datang. Wawancara singkat ini mencatat kebutuhan hukum Anda secara
+  terstruktur: siapa Anda, masalah hukum yang dihadapi, dan apa yang sudah
+  pernah ditempuh. Di akhir, Anda menerima ringkasan dan draf surat kuasa
+  yang dapat dibawa ke pemberi bantuan hukum.
+
+  Data yang Anda isi hanya tersimpan pada sesi ini.
+buttons:
+  - Mulai: continue
+---
+question: Data pemohon
+fields:
+  - Nama lengkap: pemohon.name.full
+    datatype: text
+  - Tempat, tanggal lahir: pemohon.tempat_tanggal_lahir
+    datatype: text
+  - Alamat domisili: pemohon.address.address
+    datatype: text
+  - Nomor HP / WhatsApp: pemohon.no_hp
+    datatype: text
+    help: |
+      Format: 08xxxxxxxxxx. Nomor ini dipakai pemberi bantuan hukum
+      untuk menghubungi Anda.
+  - Pekerjaan: pemohon.pekerjaan
+    datatype: text
+---
+question: Masalah hukum yang dihadapi
+fields:
+  - Kategori masalah: kategori_masalah
+    datatype: radio
+    choices:
+      - Keluarga & perkawinan
+      - Waris & wasiat
+      - Tanah & properti
+      - Ketenagakerjaan
+      - Konsumen
+      - Usaha & korporasi
+      - Keuangan & perbankan
+      - Pidana
+      - Perdata umum
+      - Tata usaha negara & administrasi
+      - Lingkungan hidup & sumber daya alam
+      - Digital, data & kekayaan intelektual
+      - Kesehatan
+      - Lainnya
+  - Ceritakan masalahnya secara singkat: uraian_masalah
+    input type: area
+  - Pihak lawan / pihak terkait (bila ada): pihak_lawan
+    datatype: text
+    required: False
+  - Seberapa mendesak masalah ini?: urgensi
+    datatype: radio
+    choices:
+      - Ada tenggat / panggilan resmi dalam 14 hari
+      - Sedang berjalan, tanpa tenggat dekat
+      - Baru rencana / konsultasi awal
+---
+question: Langkah yang sudah ditempuh
+fields:
+  - Apa yang sudah pernah dilakukan?: langkah_diambil
+    datatype: checkboxes
+    choices:
+      - Musyawarah langsung dengan pihak lawan
+      - Mediasi (desa / lembaga / pengadilan)
+      - Somasi / surat teguran
+      - Lapor polisi / pengaduan resmi
+      - Sudah ada gugatan / proses pengadilan
+      - Belum ada langkah apa pun
+  - Hasil atau keterangan tambahan: keterangan_langkah
+    input type: area
+    required: False
+validation code: |
+  terpilih = [k for k, v in langkah_diambil.items() if v]
+  if "Belum ada langkah apa pun" in terpilih and len(terpilih) > 1:
+      validation_error("Pilihan 'Belum ada langkah apa pun' tidak dapat digabung dengan langkah lain. Hilangkan pilihan lain, atau hilangkan pilihan tersebut.")
+---
+code: |
+  langkah_terpilih = [str(k) for k, v in langkah_diambil.items() if v]
+  langkah_teks = ", ".join(langkah_terpilih) if langkah_terpilih else "—"
+---
+question: Harapan pemohon
+fields:
+  - Hasil yang diharapkan: harapan
+    datatype: radio
+    choices:
+      - Penyelesaian damai / mediasi
+      - Pendampingan hukum di pengadilan
+      - Konsultasi dan pendapat hukum tertulis
+      - Belum tahu — minta arahan
+---
+attachment:
+  name: surat_kuasa
+  filename: surat-kuasa
+  format: pdf
+  content: |
+    # SURAT KUASA
+
+    Yang bertanda tangan di bawah ini:
+
+    **Nama:** ${ pemohon.name.full }
+    **Tempat, tanggal lahir:** ${ pemohon.tempat_tanggal_lahir }
+    **Alamat:** ${ pemohon.address.address }
+    **Pekerjaan:** ${ pemohon.pekerjaan }
+
+    (selanjutnya disebut **Pemberi Kuasa**)
+
+    Dengan ini memberi kuasa kepada penerima kuasa yang namanya akan diisi
+    oleh kantor / lembaga bantuan hukum penerima, untuk mendampingi dan
+    mewakili Pemberi Kuasa dalam permasalahan hukum kategori
+    **${ kategori_masalah }** sebagaimana diuraikan dalam formulir intake,
+    termasuk melakukan musyawarah, mediasi, dan langkah hukum lain yang
+    diperlukan sesuai kesepakatan tertulis terpisah.
+
+    **Pihak lawan / pihak terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
+
+    Surat kuasa ini adalah draf awal hasil wawancara terpandu dan wajib
+    ditinjau serta dilengkapi sebelum ditandatangani.
+
+    Ditandatangani di ____________________, pada tanggal ${ today() }.
+
+    Pemberi Kuasa,                Penerima Kuasa,
+
+    (materai Rp10.000)            ____________________
+
+    **${ pemohon.name.full }**    (nama terang dan tanda tangan)
+---
+mandatory: True
+question: Ringkasan permohonan Anda
+subquestion: |
+  **Pemohon:** ${ pemohon.name.full } (${ pemohon.no_hp })
+
+  **Kategori:** ${ kategori_masalah } — urgensi: ${ urgensi }
+
+  **Pihak lawan / terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
+
+  **Uraian:** ${ uraian_masalah }
+
+  **Langkah yang sudah ditempuh:** ${ langkah_teks }
+
+  **Harapan:** ${ harapan }
+
+  Draf surat kuasa terlampir pada halaman ini (tombol unduh di bawah).
+  Bawa ringkasan dan draf ini saat bertemu pemberi bantuan hukum.
+attachment:
+  - surat_kuasa
+buttons:
+  - Selesai: exit

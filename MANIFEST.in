@@ -1,0 +1,2 @@
+recursive-include docassemble/kesenenlegi/data *
+global-exclude *.pyc

@@ -20,7 +20,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 |---|---|
 | `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
 | `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum; kalkulator waris faraid) |
-| `tests/faraid/` | Implementasi referensi faraid, 66 kasus uji (termasuk mode KHI v0.3 dan radd), dan uji wawancara kalkulator faraid |
+| `tests/faraid/` | Implementasi referensi faraid, 83 kasus uji (termasuk mode KHI v0.3, radd, saudara seayah, dan paman), dan uji wawancara kalkulator faraid |
 | `docs/faraid/` | Spesifikasi kaidah kalkulator faraid (furud, hijab, asabah, aul, radd) dan jembatan KHI |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
 | `taksonomi/` | Taksonomi masalah hukum Indonesia untuk *issue spotting* (CSV 3 tingkat: bidang, kategori, sub-isu berkode stabil) |
@@ -32,13 +32,13 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 - [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
 - [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
 - [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
-- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 66 kasus uji lulus lokal (termasuk mode muqasamah Syafi'i, mode KHI v0.3 Pasal 171/173/185/186/193/195/201/209 sesudah peninjauan AI putaran 1, dan radd Pasal 193), belum diuji di server
+- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 83 kasus uji lulus lokal (termasuk mode muqasamah Syafi'i, mode KHI v0.3 Pasal 171/173/185/186/193/195/201/209 sesudah peninjauan AI putaran 1, dan radd Pasal 193), belum diuji di server
 - [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.2: 13 bidang, 59 kategori, 129 sub-isu; ditinjau AI putaran 1 (49/49 uji spotting), belum divalidasi praktisi
 - [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — tayang di [sayyidaladam.github.io/kesenenlegi](https://sayyidaladam.github.io/kesenenlegi/) dengan latar karung goni khas almamater UGM
 
 ## Status kejujuran
 
-Wawancara Docassemble v0.1 (intake bantuan hukum, surat kuasa khusus, dan kalkulator waris faraid) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal (kalkulator faraid juga lulus 66 kasus uji terhadap implementasi referensinya), tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi sudah tayang dan menampilkan label status yang sama; isinya bersifat edukasi, bukan nasihat hukum.
+Wawancara Docassemble v0.1 (intake bantuan hukum, surat kuasa khusus, dan kalkulator waris faraid) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal (kalkulator faraid juga lulus 83 kasus uji terhadap implementasi referensinya), tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi sudah tayang dan menampilkan label status yang sama; isinya bersifat edukasi, bukan nasihat hukum.
 
 ## Lisensi
 

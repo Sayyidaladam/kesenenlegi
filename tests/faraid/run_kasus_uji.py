@@ -44,6 +44,18 @@ def main():
                         masalah.append(f"pengganti[{i}] dari: dapat {v}, harap {nilai}")
                 elif v != parse(nilai):
                     masalah.append(f"pengganti[{i}] {kunci}: dapat {v}, harap {nilai}")
+        for i, harap in enumerate(kasus.get("hasil_munasakhah", [])):
+            dapat = hasil.get("munasakhah", [])
+            if i >= len(dapat):
+                masalah.append(f"munasakhah[{i}] tidak ada")
+                continue
+            for kunci, nilai in harap.items():
+                v = dapat[i].get(kunci)
+                if kunci == "dari":
+                    if v != nilai:
+                        masalah.append(f"munasakhah[{i}] dari: dapat {v}, harap {nilai}")
+                elif v != parse(nilai):
+                    masalah.append(f"munasakhah[{i}] {kunci}: dapat {v}, harap {nilai}")
         status = "OK " if not masalah else "GAGAL"
         if masalah:
             gagal += 1

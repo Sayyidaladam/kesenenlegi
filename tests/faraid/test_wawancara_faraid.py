@@ -86,6 +86,12 @@ def main():
             persetujuan=bool(h.get("persetujuan_semua_ahli_waris", 0)),
             penerima_sudah_wasiat=bool(h.get("penerima_sudah_menerima_wasiat", 0)),
             ww_topup=bool(h.get("ww_topup", 0)),
+            say_lk=h.get("saudara_laki_seayah", 0),
+            say_pr=h.get("saudara_perempuan_seayah", 0),
+            paman_kandung=h.get("paman_kandung", 0),
+            paman_seayah=h.get("paman_seayah", 0),
+            munasakhah_lk=h.get("munasakhah_anak_laki", 0),
+            munasakhah_pr=h.get("munasakhah_anak_perempuan", 0),
         )
         ref = hitung_referensi(h, mode_kakek=kasus.get("mode_kakek", "hanafi"),
                                mode_khi=kasus.get("mode_khi", False))
@@ -106,6 +112,8 @@ def main():
                         masalah.append(f"pengganti[{i}] dari beda: {v} vs {nilai}")
                 elif v != Fraction(nilai):
                     masalah.append(f"pengganti[{i}] {kunci} beda: {v} vs {nilai}")
+        if hasil.get("munasakhah", []) != ref.get("munasakhah", []):
+            masalah.append("munasakhah beda dari referensi")
         if sum(hasil["kelompok"].values(), Fraction(0)) != 1:
             masalah.append("total bagian tidak tepat 1")
         if hasil["asal_masalah"] != kasus["asal_masalah"]:

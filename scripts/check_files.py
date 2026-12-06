@@ -18,10 +18,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 warnings = []
 
+INTERVIEWS = [
+    "docassemble/intake-bantuan-hukum.yml",
+    "docassemble/surat-kuasa-khusus.yml",
+]
+
 for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
-            "docassemble/intake-bantuan-hukum.yml",
             "glosarium/glosarium-legal-tech.csv",
-            ".github/workflows/validate.yml"]:
+            ".github/workflows/validate.yml"] + INTERVIEWS:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")
 
@@ -78,59 +82,63 @@ if workflow_path.is_file():
         warnings.append("workflow: langkah install PyYAML belum ada; pemeriksaan YAML mendalam belum berjalan di CI")
 
 # --- Wawancara Docassemble ---
-yml_path = ROOT / "docassemble" / "intake-bantuan-hukum.yml"
-if yml_path.is_file():
+try:
+    import yaml
+except ImportError:
+    warnings.append("PyYAML tidak tersedia; pemeriksaan YAML mendalam dilewati")
+    yaml = None
+
+for rel in INTERVIEWS:
+    yml_path = ROOT / rel
+    if not yml_path.is_file():
+        continue
     text = yml_path.read_text(encoding="utf-8")
     if "metadata:" not in text or "question:" not in text:
-        errors.append("wawancara Docassemble: blok metadata/question tidak ditemukan")
+        errors.append(f"{rel}: blok metadata/question tidak ditemukan")
+    if yaml is None:
+        continue
     try:
-        import yaml
-    except ImportError:
-        warnings.append("PyYAML tidak tersedia; pemeriksaan YAML mendalam dilewati")
-        yaml = None
-    if yaml is not None:
-        try:
-            docs = list(yaml.safe_load_all(text))
-        except yaml.YAMLError as exc:
-            errors.append(f"wawancara Docassemble: YAML tidak valid: {exc}")
-            docs = []
-        if docs and not all(isinstance(d, dict) for d in docs):
-            errors.append("wawancara Docassemble: blok YAML bukan dict")
-            docs = []
-        meta = next((d["metadata"] for d in docs if "metadata" in d), None)
-        if not meta or not meta.get("title"):
-            errors.append("wawancara Docassemble: metadata.title tidak ditemukan")
-        elif not isinstance(meta.get("version"), str):
-            errors.append("wawancara Docassemble: metadata.version harus string (beri tanda kutip)")
-        checkbox_vars = set()
-        attachment_names = []
-        mandatory_questions = []
-        for d in docs:
-            for f in d.get("fields") or []:
-                if isinstance(f, dict) and f.get("datatype") == "checkboxes":
-                    for v in f.values():
-                        if isinstance(v, str) and re.match(r"^[A-Za-z_]\w*$", v.strip()):
-                            checkbox_vars.add(v.strip())
-            if isinstance(d.get("attachment"), dict):
-                attachment_names.append(str(d["attachment"].get("name", "")))
-                if "${" in str(d["attachment"].get("filename", "")):
-                    errors.append("wawancara Docassemble: filename attachment tidak boleh memakai Mako")
-            if d.get("mandatory") is True and "question" in d:
-                mandatory_questions.append(d)
-        for name in attachment_names:
-            if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
-                errors.append(f"wawancara Docassemble: nama attachment bukan identifier valid: {name!r}")
-        final_atts = []
-        if mandatory_questions:
-            raw = mandatory_questions[-1].get("attachment") or []
-            if isinstance(raw, list):
-                final_atts = [a if isinstance(a, str) else str(a.get("name", "")) for a in raw]
-        for name in attachment_names:
-            if name not in final_atts:
-                errors.append(f"wawancara Docassemble: attachment {name!r} tidak dirujuk di pertanyaan akhir")
-        for v in checkbox_vars:
-            if re.search(r"\$\{\s*" + re.escape(v) + r"\s*\}", text):
-                errors.append(f"wawancara Docassemble: variabel checkboxes dicetak mentah: ${{ {v} }}")
+        docs = list(yaml.safe_load_all(text))
+    except yaml.YAMLError as exc:
+        errors.append(f"{rel}: YAML tidak valid: {exc}")
+        continue
+    if docs and not all(isinstance(d, dict) for d in docs):
+        errors.append(f"{rel}: blok YAML bukan dict")
+        continue
+    meta = next((d["metadata"] for d in docs if "metadata" in d), None)
+    if not meta or not meta.get("title"):
+        errors.append(f"{rel}: metadata.title tidak ditemukan")
+    elif not isinstance(meta.get("version"), str):
+        errors.append(f"{rel}: metadata.version harus string (beri tanda kutip)")
+    checkbox_vars = set()
+    attachment_names = []
+    mandatory_questions = []
+    for d in docs:
+        for f in d.get("fields") or []:
+            if isinstance(f, dict) and f.get("datatype") == "checkboxes":
+                for v in f.values():
+                    if isinstance(v, str) and re.match(r"^[A-Za-z_]\w*$", v.strip()):
+                        checkbox_vars.add(v.strip())
+        if isinstance(d.get("attachment"), dict):
+            attachment_names.append(str(d["attachment"].get("name", "")))
+            if "${" in str(d["attachment"].get("filename", "")):
+                errors.append(f"{rel}: filename attachment tidak boleh memakai Mako")
+        if d.get("mandatory") is True and "question" in d:
+            mandatory_questions.append(d)
+    for name in attachment_names:
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
+            errors.append(f"{rel}: nama attachment bukan identifier valid: {name!r}")
+    final_atts = []
+    if mandatory_questions:
+        raw = mandatory_questions[-1].get("attachment") or []
+        if isinstance(raw, list):
+            final_atts = [a if isinstance(a, str) else str(a.get("name", "")) for a in raw]
+    for name in attachment_names:
+        if name not in final_atts:
+            errors.append(f"{rel}: attachment {name!r} tidak dirujuk di pertanyaan akhir")
+    for v in checkbox_vars:
+        if re.search(r"\$\{\s*" + re.escape(v) + r"\s*\}", text):
+            errors.append(f"{rel}: variabel checkboxes dicetak mentah: ${{ {v} }}")
 
 for w in warnings:
     print("PERINGATAN:", w)

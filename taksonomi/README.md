@@ -78,15 +78,18 @@ positive dari peninjauan AI) dan korpus hold-out kasus nyata di
 `tests/taksonomi/uji_holdout.py`:
 
 1. Normalisasi cerita pengguna menjadi huruf kecil.
-2. Cocokkan frasa `kata_kunci` setiap sub-isu sebagai frasa **berbatas
-   kata**, bukan substring bebas (agar "rups" tidak cocok di dalam
-   "korupsi").
+2. Stemming sederhana bahasa Indonesia pada kata kunci dan teks
+   (awalan/akhiran umum dilucuti), lalu cocokkan frasa `kata_kunci`
+   setiap sub-isu sebagai frasa **berbatas kata**, bukan substring
+   bebas (agar "rups" tidak cocok di dalam "korupsi").
 3. Untuk satu sub-isu, frasa cocok terpanjang menang dan frasa yang
    tumpang tindih tidak dihitung lagi, mencegah penghitungan ganda
    frasa bersarang.
-4. Skor sub-isu adalah (jumlah frasa, total karakter frasa); seri
-   diputus oleh kode terkecil agar deterministik. Bidang adalah
-   awalan kode sub-isu teratas.
+4. Skor sub-isu adalah jumlah bobot frasa: frasa khas 1,0, kata
+   generik lintas bidang (ganti rugi, tersangka, mitra, bocor, ktp,
+   kk, izin) 0,4. Seri diputus oleh total karakter frasa, lalu kode
+   terkecil, agar deterministik. Bidang adalah awalan kode sub-isu
+   teratas.
 5. Keluaran bersifat **multi-label**: semua sub-isu yang cocok
    ditampilkan terurut. Pasangan tumpang tindih yang dikenal
    (misalnya KDRT pada KEL-05-01 dan PID-01-02) keduanya tampil,

@@ -96,9 +96,12 @@ Sisa setelah bagian tetap diberikan berurutan:
 - **ʿAul**: bila jumlah bagian tetap melebihi harta, asal masalah dinaikkan
   dan setiap bagian dikurangi sebanding. Contoh kasus F04 dan F16.
 - **Radd**: bila ada sisa dan tidak ada ʿaṣabah, sisa dikembalikan kepada
-  ahli waris bagian tetap sebanding bagian mereka, **kecuali suami/istri**.
-  Bila hanya pasangan yang tersisa, sisa kembali kepada pasangan (posisi
-  v0.1; pendapat baitul mal dicatat sebagai alternatif).
+  ahli waris bagian tetap sebanding bagian mereka. Perlakuan terhadap
+  pasangan mengikuti keputusan lab 5 Desember 2026: mode fikih mengikuti
+  jumhur (pasangan tidak menerima radd; sisa ke baitul mal bila hanya
+  pasangan yang tersisa), mode KHI mengikuti Pasal 193 KHI (pasangan
+  ikut berbagi sisa berimbang). Rincian dan kasus ujinya (R01–R05) ada
+  di bagian "Radd dan pasangan" di bawah.
 
 ## Kasus khusus
 

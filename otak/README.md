@@ -47,6 +47,19 @@ pencocok semantik taksonomi mencapai tepat-1 13/26 (50%) dan bidang
 benar dalam tiga teratas 21/26 (81%). Peringkat hasil wajib
 diverifikasi terhadap teks resmi sebelum dipakai menyusun temuan.
 
+## Cermin Notion
+
+Korpus ini dicerminkan ke Notion (keputusan D3, dibuat 6 Desember
+2026 sesudah korpus tiga pilot stabil) di bawah halaman induk
+Legal-Tech-Lab:
+
+- [Peraturan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81dab376fb175ae8217d) — 18 peraturan, berelasi ke bidang Taksonomi.
+- [Putusan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81d59101ff5523b108b6) — 3 putusan/SEMA.
+- [Register Temuan Celah Kesenen Legi](https://app.notion.com/p/42e8d499986d811d9db2f3e07081530b) — 19 temuan dengan tangga status.
+
+Repo ini adalah sumber kebenaran; cermin Notion untuk penelusuran
+visual dan disinkronkan manual setiap ingest korpus baru.
+
 ## Aturan penautan (dijaga pemeriksa CI)
 
 - Setiap `id_pasal` menunjuk `id_peraturan` yang ada; setiap pasal

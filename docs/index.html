@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kesenen Legi — Lab Legal Tech Terbuka Indonesia</title>
-<meta name="description" content="Kesenen Legi adalah halaman publik Lab Legal Tech terbuka milik Ahmad Sayyid Al Adam: otomasi dokumen berbahasa Indonesia dan jembatan hukum positif × hukum Islam, dibangun di publik dengan lisensi terbuka.">
+<meta name="description" content="Kesenen Legi — seni menyikapi hukum. Halaman publik Lab Legal Tech terbuka milik Ahmad Sayyid Al Adam: otomasi dokumen berbahasa Indonesia dan jembatan hukum positif × hukum Islam, dibangun di publik dengan lisensi terbuka.">
 <style>
 :root{
-  --paper:#faf6ec; --paper2:#f3ecdb; --ink:#1d2433; --ink-soft:#3c4457;
-  --muted:#6b7280; --gold:#b8860b; --gold-soft:#c9a227; --gold-bg:#f7ecd2;
-  --navy:#16283f; --line:#e2d9c3; --card:#fffdf7;
-  --green:#2e7d4f; --green-bg:#e3f0e7; --amber:#9a6a12; --amber-bg:#f8ecd0;
+  /* Karung goni — cokelat kehijauan khas jas almamater UGM */
+  --paper:#c0af7e; --paper2:#b3a06e; --ink:#292410; --ink-soft:#3f3822;
+  --muted:#4a4028; --gold:#8a6508; --gold-soft:#a97e10; --gold-bg:#e9dcb8;
+  --navy:#3e3823; --line:#96855c; --card:#f8f3e2;
+  --green:#2e7d4f; --green-bg:#e3f0e7; --amber:#7a5510; --amber-bg:#f0e2bc;
   --radius:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
+body{margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:repeating-linear-gradient(0deg,rgba(58,48,22,.055) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(58,48,22,.055) 0 2px,transparent 2px 5px);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   line-height:1.65;font-size:16.5px}
 h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.25}
 a{color:var(--navy);text-decoration-color:var(--gold-soft);text-underline-offset:3px}
 a:hover{color:var(--gold)}
 .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(250,246,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(192,175,126,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
 .brand{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--navy);text-decoration:none}
 .brand span{color:var(--gold)}
@@ -30,7 +32,7 @@ nav.main{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;font-size:.92rem}
 nav.main a{text-decoration:none;color:var(--ink-soft)}
 nav.main a:hover{color:var(--gold)}
 .hero{padding:64px 0 40px;text-align:center;
-  background:radial-gradient(ellipse at 50% -10%,#f3e5c3 0%,transparent 55%)}
+  background:radial-gradient(ellipse at 50% -10%,#e6d9ae 0%,transparent 55%)}
 .eyebrow{letter-spacing:.22em;font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase}
 .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:.15em 0 .1em;color:var(--navy)}
 .hero .tag{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--ink-soft);max-width:720px;margin:0 auto}
@@ -71,7 +73,7 @@ section h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:.1em 0 .4em;color:var(--nav
 .stepper{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .stepbtn{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem}
 .stepbtn.active{background:var(--gold-bg);border-color:var(--gold-soft);font-weight:700;color:var(--navy)}
-.stepdetail{background:var(--paper);border:1px dashed var(--gold-soft);border-radius:var(--radius);padding:16px 18px;min-height:120px}
+.stepdetail{background:#efe7cb;border:1px dashed var(--gold-soft);border-radius:var(--radius);padding:16px 18px;min-height:120px}
 .stepdetail h3{margin:.1em 0 .3em}
 .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0}
 .demobtn{padding:14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;font-size:.98rem;font-weight:600;color:var(--navy)}
@@ -124,7 +126,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <a href="#jembatan">Jembatan</a>
       <a href="#glosarium">Glosarium</a>
       <a href="#status">Status</a>
-      <a href="https://github.com/Sayyidaladam/legal-tech-lab">GitHub</a>
+      <a href="https://github.com/Sayyidaladam/kesenenlegi">GitHub</a>
     </nav>
   </div>
 </header>
@@ -133,23 +135,24 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
   <div class="wrap">
     <div class="eyebrow">Lab Legal Tech Terbuka · Indonesia</div>
     <h1>Kesenen Legi</h1>
-    <p class="tag">Hukum yang bisa dibuka, dibaca, dan diuji siapa saja.</p>
+    <p class="tag">Seni menyikapi hukum</p>
     <p class="sub">Kesenen Legi adalah halaman publik <strong>Lab Legal Tech</strong> milik
     <a href="https://github.com/Sayyidaladam">Ahmad Sayyid Al Adam</a> — sarjana hukum UGM, peneliti hukum Islam dan etika AI.
     Lab ini membangun perangkat legal tech dari nol untuk konteks Indonesia: otomasi dokumen berbahasa Indonesia
-    dan jembatan hukum positif × hukum Islam, semuanya di publik dengan lisensi terbuka.</p>
+    dan jembatan hukum positif × hukum Islam, semuanya di publik dengan lisensi terbuka —
+    hukum yang bisa dibuka, dibaca, dan diuji siapa saja.</p>
     <div class="stats">
-      <div class="stat"><b>2</b><small>modul wawancara terpandu</small></div>
+      <div class="stat"><b>3</b><small>modul wawancara terpandu</small></div>
       <div class="stat"><b>25</b><small>istilah glosarium terbuka</small></div>
-      <div class="stat"><b>3</b><small>celah yang digarap lab ini</small></div>
+      <div class="stat"><b>184</b><small>baris taksonomi masalah hukum</small></div>
       <div class="stat"><b>MIT + CC BY</b><small>lisensi terbuka</small></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="#modul">Jelajahi modul</a>
-      <a class="btn ghost" href="https://github.com/Sayyidaladam/legal-tech-lab">Lihat repo di GitHub</a>
+      <a class="btn ghost" href="https://github.com/Sayyidaladam/kesenenlegi">Lihat repo di GitHub</a>
     </div>
-    <div class="honesty"><strong>Status kejujuran.</strong> Kedua modul wawancara di lab ini berstatus
-    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal, tetapi
+    <div class="honesty"><strong>Status kejujuran.</strong> Ketiga modul wawancara di lab ini berstatus
+    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 34 kasus uji), tetapi
     <strong>belum diuji di server Docassemble</strong>. Seperti lab saudara kami
     <a href="https://sayyidaladam.github.io/geometryqu/">geometryqu</a>, setiap klaim di halaman ini berlabel statusnya:
     uji, jangan langsung percaya.</div>
@@ -193,26 +196,28 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
   <div class="wrap">
     <div class="sec-num">2</div>
     <h2>Penjelajah modul</h2>
-    <p class="lead">Dua wawancara terpandu Docassemble berbahasa Indonesia adalah karya v0.1 lab ini.
-    <strong>Klik satu langkah</strong> untuk membaca pertanyaan dan hasil tiap tahapnya. Keduanya berstatus
+    <p class="lead">Tiga wawancara terpandu Docassemble berbahasa Indonesia adalah karya v0.1 lab ini.
+    <strong>Klik satu langkah</strong> untuk membaca pertanyaan dan hasil tiap tahapnya. Ketiganya berstatus
     <span class="pill draf">DRAF v0.1</span> — struktur mengikuti dokumentasi resmi Docassemble dan lulus
     pemeriksaan lokal, tetapi belum dijalankan di server.</p>
     <div class="tabs">
       <button class="tab active" data-mod="intake">Intake Bantuan Hukum</button>
       <button class="tab" data-mod="kuasa">Surat Kuasa Khusus</button>
+      <button class="tab" data-mod="faraid">Kalkulator Waris Faraid</button>
     </div>
     <div class="panel">
       <p id="mod-desc" style="margin-top:0"></p>
       <div class="stepper" id="stepper"></div>
       <div class="stepdetail" id="stepdetail"></div>
       <p style="margin-bottom:0"><small>Sumber wawancara:
-      <a id="mod-src" href="https://github.com/Sayyidaladam/legal-tech-lab/blob/main/docassemble/intake-bantuan-hukum.yml">berkas YAML di GitHub</a>
+      <a id="mod-src" href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/intake-bantuan-hukum.yml">berkas YAML di GitHub</a>
       · Data yang diisi pengguna hanya tersimpan pada sesi wawancara.</small></p>
     </div>
 
     <h3 style="margin-top:34px">Coba: dari masalah ke jalur awal</h3>
-    <p class="lead">Demo edukasi singkat — pilih kategori masalah untuk melihat langkah pertama yang lazim
-    dan dokumen yang perlu disiapkan sebelum datang ke pemberi bantuan hukum. Ini <strong>bukan nasihat hukum</strong>
+    <p class="lead">Demo edukasi singkat berbasis <strong>taksonomi masalah hukum Indonesia</strong> lab ini
+    (184 baris: 13 bidang, 58 kategori, 113 sub-isu) — pilih satu bidang untuk melihat forum utama dan kategori terkaitnya
+    sebelum datang ke pemberi bantuan hukum. Ini <strong>bukan nasihat hukum</strong>
     dan tidak ada data yang disimpan atau dikirim ke mana pun; semuanya berjalan di peramban Anda.</p>
     <div class="demo-grid" id="demo-grid"></div>
     <div class="demoresult" id="demo-result"><p style="margin:0">Pilih satu kategori di atas untuk melihat jalur awalnya.</p></div>
@@ -226,7 +231,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <p class="lead">Lab-lab legal tech akademik dunia membangun perangkat nyata — tetapi untuk yurisdiksi dan bahasa mereka sendiri.
     Pusat-pusat kajian Indonesia berbentuk kajian kelembagaan, bukan lab terbuka yang menerbitkan perangkat.
     Di pertemuan ketiganya ada ruang kosong; ruang itulah yang digarap Kesenen Legi.
-    Peta lengkapnya ada di <a href="https://github.com/Sayyidaladam/legal-tech-lab/blob/main/riset/peta-lab-legal-tech.md">catatan riset repo</a>.</p>
+    Peta lengkapnya ada di <a href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/riset/peta-lab-legal-tech.md">catatan riset repo</a>.</p>
     <div class="filterrow">
       <button class="fbtn active" data-f="semua">Semua</button>
       <button class="fbtn" data-f="dunia">Lab dunia</button>
@@ -269,12 +274,12 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
         <ul>
           <li><strong>Intake bantuan hukum</strong> <span class="pill draf">DRAF v0.1</span></li>
           <li><strong>Surat kuasa khusus</strong> <span class="pill draf">DRAF v0.1</span></li>
-          <li>Taksonomi masalah hukum Indonesia <span class="pill terbit">PETA JALAN</span></li>
+          <li>Taksonomi masalah hukum Indonesia (13 bidang · 58 kategori · 113 sub-isu) <span class="pill terbit">TERBIT</span></li>
         </ul></div>
       <div class="mid"><b>Mesin yang sama</b><br>wawancara terpandu Docassemble<br>berbahasa Indonesia</div>
       <div class="side"><h3>Hukum Islam</h3>
         <ul>
-          <li>Kalkulator waris <em>farā'iḍ</em> <span class="pill terbit">PETA JALAN</span></li>
+          <li>Kalkulator waris <em>farā'iḍ</em> <span class="pill draf">DRAF v0.1</span></li>
           <li>Modul wasiat <span class="pill terbit">PETA JALAN</span></li>
           <li>Dokumen muamalah &amp; perbankan syariah <span class="pill terbit">PETA JALAN</span></li>
         </ul></div>
@@ -293,7 +298,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <input class="searchbox" id="glos-search" type="search" placeholder="Cari istilah… misalnya: wawancara, waris, e-filing">
     <div class="glos-count" id="glos-count"></div>
     <div class="glos" id="glos-list"></div>
-    <p><small>Data mentah: <a href="https://github.com/Sayyidaladam/legal-tech-lab/blob/main/glosarium/glosarium-legal-tech.csv">glosarium-legal-tech.csv</a> di GitHub.</small></p>
+    <p><small>Data mentah: <a href="https://github.com/Sayyidaladam/kesenenlegi/blob/main/glosarium/glosarium-legal-tech.csv">glosarium-legal-tech.csv</a> di GitHub.</small></p>
   </div>
 </section>
 
@@ -313,10 +318,18 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
         <td>Lulus: termasuk simulasi dua skenario (perorangan &amp; badan hukum) dan render draf</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
+      <tr><td><strong>Kalkulator Waris Faraid</strong></td>
+        <td>Lulus: 34/34 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i dan kasus akdariyyah</td>
+        <td>Belum diuji di server Docassemble</td>
+        <td><span class="pill draf">DRAF v0.1</span></td></tr>
+      <tr><td><strong>Taksonomi masalah hukum</strong></td>
+        <td>184 baris tervalidasi CI; uji <em>issue spotting</em> kata kunci 16/16 benar</td>
+        <td>Terbit di repo; belum divalidasi praktisi</td>
+        <td><span class="pill terbit">TERBIT</span></td></tr>
       <tr><td><strong>Halaman Kesenen Legi</strong></td>
         <td>Dibangun dan diperiksa lokal</td>
-        <td>Tayang di GitHub Pages setelah PR tergabung &amp; Pages diaktifkan</td>
-        <td><span class="pill draf">DRAF</span></td></tr>
+        <td>Tayang di sayyidaladam.github.io/kesenenlegi</td>
+        <td><span class="pill terbit">TERBIT</span></td></tr>
       <tr><td><strong>Glosarium &amp; peta riset</strong></td>
         <td>Data CSV tervalidasi CI pada setiap push</td>
         <td>Terbit terbuka di repo</td>
@@ -327,19 +340,23 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <ul class="roadmap">
       <li class="done">✔ v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI</li>
       <li class="done">✔ Modul surat kuasa khusus (perorangan &amp; badan hukum) — draf v0.1</li>
-      <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> dibangun mengikuti pola geometryqu</li>
-      <li class="next">→ Uji wawancara Docassemble di server dan perbaiki dari hasil uji</li>
-      <li class="next">→ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu</li>
-      <li class="next">→ Taksonomi masalah hukum Indonesia untuk <em>issue spotting</em></li>
+      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — draf v0.1, termasuk mode muqasamah Syafi'i (34/34 kasus uji lulus lokal)</li>
+      <li class="done">✔ Taksonomi masalah hukum Indonesia — 13 bidang, 58 kategori, 113 sub-isu</li>
+      <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> tayang di GitHub Pages, mengikuti pola geometryqu</li>
+      <li class="next">→ Uji wawancara Docassemble di server dan perbaiki dari hasil uji (terjadwal Desember 2026)</li>
+      <li class="next">→ Validasi taksonomi oleh praktisi dan uji pada data cerita nyata</li>
+      <li class="next">→ Modul wasiat dan dokumen muamalah</li>
     </ul>
 
     <h3>Berkontribusi</h3>
     <p>Lab ini dibangun di publik. Koreksi istilah, usulan modul, dan laporan hasil uji server sangat diterima melalui
-    <a href="https://github.com/Sayyidaladam/legal-tech-lab/issues">issue</a> dan pull request di GitHub.
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/issues">issue</a> dan pull request di GitHub.
     Pemeriksaan lokal yang sama dengan CI dapat dijalankan siapa pun:</p>
     <p><code>pip install pyyaml</code><br><code>python3 scripts/check_files.py</code></p>
-    <p>Perkembangan terkini: <a href="https://github.com/Sayyidaladam/legal-tech-lab/pull/1">PR #1 — review &amp; perbaikan v0.1</a> ·
-    <a href="https://github.com/Sayyidaladam/legal-tech-lab/pull/2">PR #2 — modul surat kuasa khusus</a>.</p>
+    <p>Perkembangan terkini: <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/3">PR #3 — halaman Kesenen Legi</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/7">PR #7 — kalkulator faraid</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/9">PR #9 — taksonomi masalah hukum</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/11">PR #11 — mode muqasamah Syafi'i</a>.</p>
   </div>
 </section>
 
@@ -351,13 +368,14 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <div><h3>Lab saudara</h3>
       <p><a href="https://sayyidaladam.github.io/geometryqu/">geometryqu — Lab Geometri Al-Qur'an</a><br>
       <a href="https://github.com/Sayyidaladam/nazm-corpus">nazm-corpus</a><br>
-      <a href="https://github.com/Sayyidaladam/legal-tech-lab">legal-tech-lab di GitHub</a></p></div>
+      <a href="https://github.com/Sayyidaladam/kesenenlegi">kesenenlegi di GitHub</a></p></div>
       <div><h3>Lisensi</h3>
       <p>Kode di bawah <strong>MIT</strong>; konten &amp; data di bawah <strong>CC BY 4.0</strong>.
       Pakai ulang dengan atribusi: Ahmad Sayyid Al Adam, Lab Legal Tech.</p></div>
     </div>
     <p style="margin-top:22px">© 2026 Ahmad Sayyid Al Adam · Halaman ini bersifat edukasi dan <strong>bukan nasihat hukum</strong>.
     Modul berlabel DRAF belum diuji di server Docassemble.</p>
+    <p>Warna latar halaman ini <strong>karung goni</strong> — cokelat kehijauan khas jas almamater Universitas Gadjah Mada, almamater penulis lab.</p>
   </div>
 </footer>
 
@@ -365,7 +383,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
 const MODUL = {
   intake: {
     desc: "<strong>Intake Bantuan Hukum</strong> — pencatatan awal permohonan bantuan hukum: siapa pemohon, masalah hukum yang dihadapi, dan apa yang sudah pernah ditempuh. Ditutup dengan ringkasan dan draf surat kuasa yang dapat dibawa ke pemberi bantuan hukum.",
-    src: "https://github.com/Sayyidaladam/legal-tech-lab/blob/main/docassemble/intake-bantuan-hukum.yml",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/intake-bantuan-hukum.yml",
     steps: [
       {t:"Data pemohon", d:"Nama lengkap, tempat/tanggal lahir, alamat domisili, nomor HP/WhatsApp, dan pekerjaan — agar pemberi bantuan hukum dapat menghubungi dan mengidentifikasi pemohon."},
       {t:"Masalah hukum", d:"Kategori masalah (keluarga, ketenagakerjaan, tanah, pidana, perdata, administrasi), pihak lawan, dan kronologi kejadian secara berurutan."},
@@ -376,13 +394,25 @@ const MODUL = {
   },
   kuasa: {
     desc: "<strong>Surat Kuasa Khusus</strong> — kuasa yang menyebut secara khusus perkara, pengadilan tujuan, pihak terkait, dan tindakan yang dikuasakan kepada advokat. Pemberi kuasa dapat berupa perorangan atau badan hukum; hasilnya draf siap ditinjau advokat sebelum ditandatangani di atas materai.",
-    src: "https://github.com/Sayyidaladam/legal-tech-lab/blob/main/docassemble/surat-kuasa-khusus.yml",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/surat-kuasa-khusus.yml",
     steps: [
       {t:"Jenis pemberi kuasa", d:"Perorangan atau badan hukum — pilihan ini menentukan data dan blok tanda tangan yang disusun."},
       {t:"Data pemberi kuasa", d:"Perorangan: identitas pemberi kuasa. Badan hukum: nama perusahaan, perwakilan dan jabatannya, serta dasar kewenangan (akta pendirian dan pengesahan Kemenkumham), lengkap dengan ruang stempel."},
       {t:"Penerima kuasa", d:"Satu atau lebih advokat penerima kuasa, masing-masing dengan nomor KTA PERADI."},
       {t:"Ruang lingkup kuasa", d:"Keperluan khusus pemberian kuasa, pengadilan atau lembaga tujuan, pihak lawan, nomor perkara bila sudah ada, tindakan yang dikuasakan, dan hak substitusi."},
       {t:"Masa berlaku & hasil", d:"Masa berlaku kuasa, lalu ringkasan dan draf surat kuasa khusus siap ditinjau advokat sebelum ditandatangani di atas materai."}
+    ]
+  },
+  faraid: {
+    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan lulus 34/34 kasus uji lokal.",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kalkulator-faraid.yml",
+    steps: [
+      {t:"Pewaris & pasangan", d:"Nama pewaris (boleh dikosongkan), pewaris laki-laki atau perempuan, lalu pasangannya: istri 0–4 yang berbagi rata bagian istri, atau suami yang masih hidup."},
+      {t:"Harta pewaris", d:"Faraid dihitung dari harta bersih: total harta dikurangi biaya pengurusan jenazah, utang, dan wasiat (maksimal sepertiga). Harta bersama menurut KHI dikeluarkan sebelum pembagian."},
+      {t:"Ahli waris", d:"Siapa saja yang masih hidup: ayah, ibu, anak laki-laki dan perempuan, kakek, nenek, saudara kandung, dan saudara seibu — cakupan v0.1."},
+      {t:"Pendapat kakek", d:"Bila ada kakek bersama saudara, wawancara menanyakan pendapat yang diikuti: muqasamah Syafi'i (kakek berbagi dengan saudara, bawaan) atau kakek menghalangi saudara menurut Abu Hanifah."},
+      {t:"Kaidah yang bekerja", d:"Bagian pasti (furud), penghalang (hijab), sisa untuk asabah, lalu aul bila jumlah bagian melebihi harta atau radd bila kurang — termasuk kasus khusus umariyyah, musytarakah, dan akdariyyah."},
+      {t:"Hasil: tabel & dokumen", d:"Tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Pembagian nyata tetap memerlukan verifikasi ahli waris, harta, utang, dan wasiat — dan bila perlu penetapan Pengadilan Agama."}
     ]
   }
 };
@@ -414,24 +444,84 @@ document.querySelectorAll(".tab").forEach(t=>{
 renderModul();
 
 const DEMO = [
-  {k:"Keluarga & perkawinan", first:"Catat status perkawinan dan kronologi masalah; pertimbangkan mediasi keluarga sebelum jalur pengadilan.",
-   docs:"KTP, KK, buku nikah/akta perkawinan, akta kelahiran anak, bukti penghasilan bila soal nafkah.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum."},
-  {k:"Ketenagakerjaan", first:"Simpan semua bukti hubungan kerja; jalur lazimnya perundingan bipartit dengan perusahaan, lalu mediasi di Dinas Ketenagakerjaan.",
-   docs:"Perjanjian kerja, slip gaji, surat PHK atau mutasi, bukti komunikasi dengan perusahaan.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum."},
-  {k:"Tanah & perumahan", first:"Periksa status dan riwayat tanah di kantor pertanahan (BPN); upayakan klarifikasi dan mediasi sebelum sengketa.",
-   docs:"Sertifikat atau girik, bukti pembayaran/PBB, surat perjanjian, foto dan peta bidang tanah.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum."},
-  {k:"Pidana", first:"Tulis kronologi sedetail mungkin dan jangan menandatangani apa pun tanpa pendampingan; bantuan hukum dapat diminta sejak tahap pemeriksaan.",
-   docs:"Kronologi tertulis, bukti foto/dokumen, laporan polisi bila sudah ada, identitas saksi.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum; surat kuasa menyusul lewat modul Surat Kuasa Khusus."},
-  {k:"Perdata & utang-piutang", first:"Kumpulkan bukti perjanjian dan pembayaran; somasi tertulis sering menjadi langkah awal sebelum gugatan.",
-   docs:"Perjanjian/kwitansi, bukti transfer, catatan komunikasi, somasi yang pernah dikirim.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum."},
-  {k:"Administrasi & layanan publik", first:"Simpan surat keputusan dan bukti pengajuan; keberatan administratif adalah jalur awal sebelum gugatan ke PTUN.",
-   docs:"Surat keputusan instansi, tanda bukti pengajuan, balasan resmi, kronologi layanan.",
-   mod:"Mulai dengan modul Intake Bantuan Hukum."}
+  {
+    "k": "Keluarga & perkawinan",
+    "first": "Masalah perkawinan, perceraian, anak, dan perlindungan dalam keluarga. Forum utama: Pengadilan Agama (bagi Muslim) / Pengadilan Negeri; Pengadilan Agama.",
+    "docs": "Kategori terkait: Perceraian, Perkawinan & pencatatan, Anak, Harta & nafkah perkawinan, KDRT & perlindungan keluarga. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Waris & wasiat",
+    "first": "Pewarisan, wasiat, hibah, dan wakaf menurut hukum Islam, KUHPerdata, dan adat. Forum utama: Pengadilan Agama; Pengadilan Agama / konsultasi.",
+    "docs": "Kategori terkait: Waris Islam (faraid), Waris KUHPerdata, Waris adat, Wasiat, hibah & wakaf. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Hitung awal dengan modul Kalkulator Waris Faraid; pencatatan bantuan hukum lewat modul Intake."
+  },
+  {
+    "k": "Tanah & properti",
+    "first": "Hak atas tanah, pendaftaran, sengketa lahan, dan perumahan. Forum utama: BPN / Pengadilan Negeri / PTUN; BPN / PPAT.",
+    "docs": "Kategori terkait: Sertifikat & pendaftaran, Kepemilikan & batas, Jual beli & perjanjian tanah, Sewa & perumahan, Pengadaan tanah. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Ketenagakerjaan",
+    "first": "Hubungan kerja, upah, PHK, dan jaminan sosial pekerja. Forum utama: Disnaker / Pengadilan Hubungan Industrial; Disnaker / Pengadilan Negeri.",
+    "docs": "Kategori terkait: PHK & pesangon, Upah & hak normatif, Perjanjian & status kerja, Jaminan sosial & K3, Perselisihan industrial. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Konsumen",
+    "first": "Perlindungan konsumen atas barang, jasa, dan perdagangan elektronik. Forum utama: BPSK / Pengadilan Negeri; BPSK / platform / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Barang & jasa, Perdagangan elektronik, Layanan & tarif, Penagihan konsumen. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Usaha & korporasi",
+    "first": "Badan hukum, perizinan berusaha, kontrak bisnis, dan kepailitan. Forum utama: Notaris / AHU / OSS; Notaris / AHU / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Badan hukum, Perizinan berusaha, Kontrak bisnis, Kepailitan, Persaingan usaha. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Modul Surat Kuasa Khusus bila perlu memberi kuasa; pencatatan lewat modul Intake."
+  },
+  {
+    "k": "Keuangan & perbankan",
+    "first": "Kredit, jaminan, asuransi, pinjaman daring, dan ekonomi syariah. Forum utama: Bank / OJK / Pengadilan Negeri; KPKNL / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Kredit & pembiayaan, Jaminan, Pinjaman daring, Asuransi, Ekonomi syariah, Investasi. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Pidana",
+    "first": "Tindak pidana, proses peradilan pidana, dan hak korban serta tersangka. Forum utama: Kepolisian / Pengadilan Negeri; Kepolisian / BNN / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Pidana umum, Pidana khusus, Proses & hak. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Perdata umum",
+    "first": "Perjanjian, perbuatan melawan hukum, dan utang piutang antar pihak. Forum utama: Pengadilan Negeri; Kepolisian / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Perjanjian, Perbuatan melawan hukum, Utang piutang, Perbuatan hukum lain. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Tata usaha negara & administrasi",
+    "first": "Sengketa dengan pejabat dan badan tata usaha negara serta layanan publik. Forum utama: Pengadilan Tata Usaha Negara; PTUN / instansi pemberi izin.",
+    "docs": "Kategori terkait: Keputusan & perizinan, Kepegawaian, Layanan publik, Pemilu, Pajak. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Lingkungan hidup & sumber daya alam",
+    "first": "Pencemaran, perizinan lingkungan, kehutanan, dan pertambangan. Forum utama: DLH / Pengadilan Negeri / PTUN; DLH / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Pencemaran, Perizinan lingkungan, Kehutanan & lahan, Pertambangan & energi. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Digital, data & kekayaan intelektual",
+    "first": "Data pribadi, transaksi elektronik, dan hak kekayaan intelektual. Forum utama: Lembaga PDP / Kepolisian / Pengadilan Negeri; Kepolisian / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Data pribadi, Transaksi elektronik, Merek, Hak cipta, Paten & desain. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  },
+  {
+    "k": "Kesehatan",
+    "first": "Layanan kesehatan, sengketa medis, dan jaminan kesehatan. Forum utama: MKDKI / Pengadilan Negeri / Kepolisian; Rumah sakit / Pengadilan Negeri.",
+    "docs": "Kategori terkait: Sengketa medis, Jaminan kesehatan, Layanan & obat. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "mod": "Mulai dengan modul Intake Bantuan Hukum."
+  }
 ];
 const dg = document.getElementById("demo-grid");
 DEMO.forEach((d,i)=>{

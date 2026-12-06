@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reference implementation: kalkulator faraid v0.1 (legal-tech-lab).
+"""Reference implementation: kalkulator faraid v0.1 (kesenenlegi).
 
 Scope v0.1 heirs: suami, istri (1-4), ayah, ibu, anak laki-laki,
 anak perempuan, kakek (ayahnya ayah), nenek ibu, nenek ayah,

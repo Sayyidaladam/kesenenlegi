@@ -30,9 +30,8 @@ from fractions import Fraction
 F = Fraction
 
 
-def hitung(h, mode_kakek="hanafi"):
-    """h: dict heir counts. Returns {"kelompok": group totals,
-    "per_orang": per-person splits} as Fractions."""
+def _hitung_inti(h, mode_kakek="hanafi"):
+    """Core faraid computation (fikih) on effective heir counts."""
     suami = h.get("suami", 0)
     istri = h.get("istri", 0)
     ayah = h.get("ayah", 0)
@@ -215,3 +214,156 @@ def hitung(h, mode_kakek="hanafi"):
         per_orang["saudara_seibu"] = shares["saudara_seibu"] / seibu
 
     return {"kelompok": shares, "per_orang": per_orang}
+
+
+def hitung(h, mode_kakek="hanafi", mode_khi=False):
+    """Hitung bagian faraid; mode_khi mengaktifkan jembatan KHI v0.2.
+
+    Masukan KHI (hanya bila mode_khi=True):
+    - "pengganti_anak_laki" / "pengganti_anak_perempuan": daftar stirps
+      ahli waris pengganti (Pasal 185 KHI), tiap stirps dict
+      {"cucu_laki": n, "cucu_perempuan": m} untuk satu anak yang
+      meninggal lebih dulu dari pewaris.
+    - "wasiat_wajibah": fraksi (str/Fraction) dari harta dasar hitung
+      untuk anak angkat/orang tua angkat (Pasal 209 KHI), maksimal 1/3;
+      "penerima_wasiat_wajibah": jumlah penerima (bawaan 1).
+    - "anak_luar_kawin_laki" / "anak_luar_kawin_perempuan" dan
+      "pewaris_perempuan" (Pasal 186 KHI): anak luar kawin hanya
+      mewarisi dari pihak ibu, jadi hanya dihitung bila pewaris
+      perempuan.
+
+    Kaidah pengganti (keputusan desain v0.2, menunggu validasi
+    praktisi): anak yang meninggal lebih dulu dianggap hidup dalam
+    hitungan inti (termasuk akibat hijabnya); stirps-nya menerima
+    bagian per orang anak itu. Batas Pasal 185 ayat (2): bagian
+    stirps tidak melebihi bagian per orang terkecil di antara anak
+    kandung yang masih hidup; kelebihan di atas batas dibagikan
+    sebanding kepada ahli waris lain. Di dalam stirps, cucu berbagi
+    2:1 (laki-laki:perempuan); bila hanya cucu perempuan, dibagi rata.
+
+    Returns {"kelompok", "per_orang"} dan, bila mode KHI aktif,
+    "pengganti" (rincian per stirps) serta "catatan_khi".
+    """
+    stirps_lk = h.get("pengganti_anak_laki") or []
+    stirps_pr = h.get("pengganti_anak_perempuan") or []
+    ww = F(h.get("wasiat_wajibah", 0))
+    alk_lk = h.get("anak_luar_kawin_laki", 0)
+    alk_pr = h.get("anak_luar_kawin_perempuan", 0)
+    if not mode_khi:
+        if stirps_lk or stirps_pr or ww or alk_lk or alk_pr:
+            raise ValueError("masukan KHI memerlukan mode_khi=True")
+        return _hitung_inti(h, mode_kakek)
+    if ww < 0 or ww > F(1, 3):
+        raise ValueError("wasiat wajibah harus antara 0 dan 1/3 (Pasal 209 KHI)")
+
+    catatan = []
+    anak_lk_hidup = h.get("anak_laki", 0)
+    anak_pr_hidup = h.get("anak_perempuan", 0)
+    if alk_lk or alk_pr:
+        if h.get("pewaris_perempuan"):
+            anak_lk_hidup += alk_lk
+            anak_pr_hidup += alk_pr
+            catatan.append("Anak luar kawin dihitung sebagai anak pewaris "
+                           "perempuan (Pasal 186 KHI).")
+        else:
+            catatan.append("Anak luar kawin tidak mewarisi dari pewaris "
+                           "laki-laki; nasabnya hanya kepada ibu "
+                           "(Pasal 186 KHI).")
+
+    eff = dict(h)
+    eff["anak_laki"] = anak_lk_hidup + len(stirps_lk)
+    eff["anak_perempuan"] = anak_pr_hidup + len(stirps_pr)
+    inti = _hitung_inti(eff, mode_kakek)
+    kelompok = dict(inti["kelompok"])
+
+    pengganti = []
+    if stirps_lk or stirps_pr:
+        per_lk = inti["per_orang"].get("anak_laki")
+        per_pr = inti["per_orang"].get("anak_perempuan")
+        # Pisahkan kelompok anak efektif menjadi anak hidup + stirps.
+        if "anak_laki" in kelompok:
+            kelompok["anak_laki"] = per_lk * anak_lk_hidup
+            if anak_lk_hidup == 0:
+                del kelompok["anak_laki"]
+        if "anak_perempuan" in kelompok:
+            kelompok["anak_perempuan"] = per_pr * anak_pr_hidup
+            if anak_pr_hidup == 0:
+                del kelompok["anak_perempuan"]
+        bagian_hidup = []
+        if anak_lk_hidup and per_lk is not None:
+            bagian_hidup.append(per_lk)
+        if anak_pr_hidup and per_pr is not None:
+            bagian_hidup.append(per_pr)
+        batas = min(bagian_hidup) if bagian_hidup else None
+        kelebihan = F(0)
+        mentah = []
+        for s in stirps_lk:
+            mentah.append(("anak_laki", s, per_lk))
+        for s in stirps_pr:
+            mentah.append(("anak_perempuan", s, per_pr))
+        for dari, s, bagian in mentah:
+            if batas is not None and bagian > batas:
+                kelebihan += bagian - batas
+                bagian = batas
+                catatan.append("Bagian satu stirps pengganti dibatasi "
+                               "Pasal 185 ayat (2) KHI.")
+            cl, cp = s.get("cucu_laki", 0), s.get("cucu_perempuan", 0)
+            if cl and cp:
+                per_cl = bagian * F(2, 2 * cl + cp)
+                per_cp = bagian * F(1, 2 * cl + cp)
+            elif cl:
+                per_cl, per_cp = bagian / cl, None
+            else:
+                per_cl, per_cp = None, bagian / cp
+            pengganti.append({"dari": dari, "bagian": bagian,
+                              "cucu_laki": per_cl, "cucu_perempuan": per_cp})
+        if kelebihan:
+            dasar = sum(kelompok.values(), F(0))
+            for k in kelompok:
+                kelompok[k] += kelebihan * kelompok[k] / dasar
+        for dari, kunci in (("anak_laki", "pengganti_anak_laki"),
+                            ("anak_perempuan", "pengganti_anak_perempuan")):
+            total = sum((g["bagian"] for g in pengganti if g["dari"] == dari), F(0))
+            if total:
+                kelompok[kunci] = total
+
+    # Per-orang dihitung ulang dari kelompok akhir (anak hidup saja).
+    per_orang = {}
+    for tunggal in ("suami", "ayah", "ibu", "kakek"):
+        if tunggal in kelompok:
+            per_orang[tunggal] = kelompok[tunggal]
+    hitungan = {
+        "istri": h.get("istri", 0),
+        "anak_laki": anak_lk_hidup,
+        "anak_perempuan": anak_pr_hidup,
+        "saudara_laki_kandung": h.get("saudara_laki_kandung", 0),
+        "saudara_perempuan_kandung": h.get("saudara_perempuan_kandung", 0),
+        "saudara_seibu": h.get("saudara_seibu", 0),
+    }
+    for kunci, n in hitungan.items():
+        if n and kunci in kelompok:
+            per_orang[kunci] = kelompok[kunci] / n
+    if "nenek" in kelompok:
+        n_nenek = sum(1 for k in ("nenek_ibu", "nenek_ayah")
+                      if k in inti["per_orang"])
+        for k in ("nenek_ibu", "nenek_ayah"):
+            if k in inti["per_orang"]:
+                per_orang[k] = kelompok["nenek"] / n_nenek
+
+    if ww:
+        faktor = 1 - ww
+        kelompok = {k: v * faktor for k, v in kelompok.items()}
+        per_orang = {k: v * faktor for k, v in per_orang.items()}
+        for g in pengganti:
+            g["bagian"] *= faktor
+            if g["cucu_laki"] is not None:
+                g["cucu_laki"] *= faktor
+            if g["cucu_perempuan"] is not None:
+                g["cucu_perempuan"] *= faktor
+        kelompok["wasiat_wajibah"] = ww
+        per_orang["wasiat_wajibah"] = ww / h.get("penerima_wasiat_wajibah", 1)
+        catatan.append("Wasiat wajibah diberikan sebelum faraid "
+                       "(Pasal 209 KHI).")
+
+    return {"kelompok": kelompok, "per_orang": per_orang,
+            "pengganti": pengganti, "catatan_khi": catatan}

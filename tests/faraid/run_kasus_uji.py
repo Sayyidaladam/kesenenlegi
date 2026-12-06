@@ -17,7 +17,8 @@ def main():
     data = json.loads((Path(__file__).parent / "kasus-uji.json").read_text())
     gagal = 0
     for kasus in data["kasus"]:
-        hasil = hitung(kasus["ahli_waris"], mode_kakek=kasus.get("mode_kakek", "hanafi"))
+        hasil = hitung(kasus["ahli_waris"], mode_kakek=kasus.get("mode_kakek", "hanafi"),
+                       mode_khi=kasus.get("mode_khi", False))
         total = sum(hasil["kelompok"].values(), Fraction(0))
         masalah = []
         if total != 1:
@@ -31,6 +32,18 @@ def main():
         for kunci, nilai in kasus.get("hasil_per_orang", {}).items():
             if hasil["per_orang"].get(kunci) != parse(nilai):
                 masalah.append(f"per_orang {kunci}: dapat {hasil['per_orang'].get(kunci)}, harap {nilai}")
+        for i, harap in enumerate(kasus.get("hasil_pengganti", [])):
+            dapat = hasil.get("pengganti", [])
+            if i >= len(dapat):
+                masalah.append(f"pengganti[{i}] tidak ada")
+                continue
+            for kunci, nilai in harap.items():
+                v = dapat[i].get(kunci)
+                if kunci == "dari":
+                    if v != nilai:
+                        masalah.append(f"pengganti[{i}] dari: dapat {v}, harap {nilai}")
+                elif v != parse(nilai):
+                    masalah.append(f"pengganti[{i}] {kunci}: dapat {v}, harap {nilai}")
         status = "OK " if not masalah else "GAGAL"
         if masalah:
             gagal += 1

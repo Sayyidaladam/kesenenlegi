@@ -2,7 +2,7 @@
 """Uji wawancara kalkulator faraid tanpa server Docassemble.
 
 Menarik blok kode `hitung_faraid` dari docassemble/kalkulator-faraid.yml,
-menjalankannya terhadap 34 kasus uji di kasus-uji.json, dan memastikan
+menjalankannya terhadap 44 kasus uji di kasus-uji.json, dan memastikan
 hasilnya sama dengan implementasi referensi. Jalankan:
 
     python3 tests/faraid/test_wawancara_faraid.py
@@ -52,13 +52,34 @@ def main():
             sdra_pr=h.get("saudara_perempuan_kandung", 0),
             seibu=h.get("saudara_seibu", 0),
             mode_kakek=kasus.get("mode_kakek", "hanafi"),
+            mode_khi=kasus.get("mode_khi", False),
+            pengganti_lk=h.get("pengganti_anak_laki"),
+            pengganti_pr=h.get("pengganti_anak_perempuan"),
+            wasiat_wajibah=Fraction(h.get("wasiat_wajibah", 0)),
+            penerima_ww=h.get("penerima_wasiat_wajibah", 1),
+            alk_lk=h.get("anak_luar_kawin_laki", 0),
+            alk_pr=h.get("anak_luar_kawin_perempuan", 0),
+            pewaris_perempuan=bool(h.get("pewaris_perempuan", 0)),
         )
-        ref = hitung_referensi(h, mode_kakek=kasus.get("mode_kakek", "hanafi"))
+        ref = hitung_referensi(h, mode_kakek=kasus.get("mode_kakek", "hanafi"),
+                               mode_khi=kasus.get("mode_khi", False))
         masalah = []
         if hasil["kelompok"] != ref["kelompok"]:
             masalah.append(f"kelompok beda dari referensi: {hasil['kelompok']} vs {ref['kelompok']}")
         if hasil["per_orang"] != ref["per_orang"]:
             masalah.append("per_orang beda dari referensi")
+        for i, harap in enumerate(kasus.get("hasil_pengganti", [])):
+            dapat = hasil.get("pengganti", [])
+            if i >= len(dapat):
+                masalah.append(f"pengganti[{i}] tidak ada")
+                continue
+            for kunci, nilai in harap.items():
+                v = dapat[i].get(kunci)
+                if kunci == "dari":
+                    if v != nilai:
+                        masalah.append(f"pengganti[{i}] dari beda: {v} vs {nilai}")
+                elif v != Fraction(nilai):
+                    masalah.append(f"pengganti[{i}] {kunci} beda: {v} vs {nilai}")
         if sum(hasil["kelompok"].values(), Fraction(0)) != 1:
             masalah.append("total bagian tidak tepat 1")
         if hasil["asal_masalah"] != kasus["asal_masalah"]:

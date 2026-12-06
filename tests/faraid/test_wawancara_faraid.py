@@ -2,7 +2,7 @@
 """Uji wawancara kalkulator faraid tanpa server Docassemble.
 
 Menarik blok kode `hitung_faraid` dari docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml,
-menjalankannya terhadap 49 kasus uji di kasus-uji.json, dan memastikan
+menjalankannya terhadap kasus uji di kasus-uji.json, dan memastikan
 hasilnya sama dengan implementasi referensi. Jalankan:
 
     python3 tests/faraid/test_wawancara_faraid.py
@@ -21,6 +21,17 @@ try:
 except ImportError:
     print("PyYAML diperlukan: pip install pyyaml")
     sys.exit(2)
+
+
+def ambil_pisah_harta_bersama():
+    text = (ROOT / "docassemble" / "kesenenlegi" / "data" / "questions" / "kalkulator-faraid.yml").read_text(encoding="utf-8")
+    for doc in yaml.safe_load_all(text):
+        if isinstance(doc, dict) and "code" in doc and "def pisah_harta_bersama" in str(doc["code"]):
+            kode = str(doc["code"]).split("LABEL = {")[0]
+            namespace = {}
+            exec(kode, namespace)
+            return namespace["pisah_harta_bersama"]
+    raise RuntimeError("blok kode pisah_harta_bersama tidak ditemukan di wawancara")
 
 
 def ambil_fungsi_wawancara():
@@ -60,6 +71,21 @@ def main():
             alk_lk=h.get("anak_luar_kawin_laki", 0),
             alk_pr=h.get("anak_luar_kawin_perempuan", 0),
             pewaris_perempuan=bool(h.get("pewaris_perempuan", 0)),
+            mode_batas185=h.get("mode_batas185", "terkecil"),
+            status_alk=h.get("status_anak_luar_kawin"),
+            nonmuslim_lk=h.get("anak_nonmuslim_laki", 0),
+            nonmuslim_pr=h.get("anak_nonmuslim_perempuan", 0),
+            suami_nonmuslim=h.get("suami_nonmuslim", 0),
+            istri_nonmuslim=h.get("istri_nonmuslim", 0),
+            keponakan_lk=h.get("keponakan_laki", 0),
+            keponakan_pr=h.get("keponakan_perempuan", 0),
+            anak_angkat_lk=h.get("anak_angkat_laki", 0),
+            anak_angkat_pr=h.get("anak_angkat_perempuan", 0),
+            orang_tua_angkat=h.get("orang_tua_angkat", 0),
+            wasiat_biasa=Fraction(h.get("wasiat_biasa", 0)),
+            persetujuan=bool(h.get("persetujuan_semua_ahli_waris", 0)),
+            penerima_sudah_wasiat=bool(h.get("penerima_sudah_menerima_wasiat", 0)),
+            ww_topup=bool(h.get("ww_topup", 0)),
         )
         ref = hitung_referensi(h, mode_kakek=kasus.get("mode_kakek", "hanafi"),
                                mode_khi=kasus.get("mode_khi", False))
@@ -90,6 +116,12 @@ def main():
         print(f"[{status}] {kasus['id']} {kasus['nama']}")
         for m in masalah:
             print(f"       {m}")
+    from faraid_reference import pisah_harta_bersama as pisah_ref
+    pisah_wawancara = ambil_pisah_harta_bersama()
+    for rt, bawaan, pisah in (([100], 40, False), ([100, 60], 40, False), ([100], 40, True)):
+        if pisah_wawancara(rt, bawaan, pisah) != pisah_ref(rt, bawaan, pisah):
+            gagal += 1
+            print(f"[GAGAL] pisah_harta_bersama {rt} {bawaan} {pisah} beda dari referensi")
     print(f"\n{len(data['kasus']) - gagal}/{len(data['kasus'])} kasus wawancara lulus")
     return 1 if gagal else 0
 

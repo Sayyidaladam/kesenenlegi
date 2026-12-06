@@ -4,15 +4,16 @@ metadata:
   short title: Faraid
   description: >-
     Wawancara terpandu berbahasa Indonesia untuk menghitung pembagian harta
-    warisan menurut faraid (ahli waris v0.1: pasangan, ayah, ibu, anak,
-    kakek, nenek, saudara kandung, saudara seibu), ditutup dengan dokumen
+    warisan menurut faraid (ahli waris v0.2: pasangan, ayah, ibu, anak,
+    kakek, nenek, saudara kandung, saudara seibu, serta mode KHI untuk
+    ahli waris pengganti dan wasiat wajibah), ditutup dengan dokumen
     hasil perhitungan. Kaidah dan kasus ujinya ada di
     docs/faraid/kaidah-kalkulator-faraid.md.
     Bagian dari Lab Legal Tech — https://github.com/Sayyidaladam/kesenenlegi
   authors:
     - name: Ahmad Sayyid Al Adam
   revision_date: 2026-12-05
-  version: "0.1"
+  version: "0.2"
 ---
 mandatory: True
 question: Kalkulator Waris Faraid
@@ -159,8 +160,96 @@ validation code: |
       total_ahli_waris += jumlah_istri if defined("jumlah_istri") and jumlah_istri else 0
   else:
       total_ahli_waris += 1 if (defined("ada_suami") and ada_suami) else 0
+---
+question: Mode perhitungan
+subquestion: |
+  Pilihan berikut menentukan pendapat yang dipakai kalkulator pada dua
+  hal yang diperselisihkan: pembagian sisa (radd) dan ketentuan
+  Kompilasi Hukum Islam (KHI) tentang ahli waris pengganti serta
+  wasiat wajibah. Pilihan bawaan mengikuti keputusan lab; ubah bila
+  perkara Anda memakai pendapat lain.
+fields:
+  - Pendapat radd (pengembalian sisa): pendapat_radd
+    datatype: radio
+    choices:
+      - Jumhur — radd tidak ke pasangan; sisa ke pasangan bila hanya pasangan yang tersisa: jumhur
+      - KHI — radd berimbang ke semua ahli waris bagian tetap termasuk pasangan: khi
+      - Klasik — seperti jumhur, tetapi sisa ke baitul mal bila hanya pasangan yang tersisa: klasik
+    default: jumhur
+    help: |
+      Radd terjadi bila jumlah bagian tetap kurang dari harta dan tidak
+      ada penerima sisa (asabah). Jumhur ulama tidak memberi radd kepada
+      pasangan; Pasal 193 KHI membagi sisa berimbang di antara ahli
+      waris bagian tetap.
+  - Pakai mode KHI (ahli waris pengganti dan wasiat wajibah)?: mode_khi
+    datatype: yesno
+    default: True
+    help: |
+      Mode KHI mengaktifkan ahli waris pengganti (Pasal 185: cucu
+      menggantikan anak yang meninggal lebih dahulu) dan wasiat wajibah
+      (Pasal 209: anak angkat atau orang tua angkat menerima
+      sebanyak-banyaknya sepertiga harta).
+  - Jumlah cucu laki-laki dari anak laki-laki yang meninggal lebih dahulu: jumlah_cucu_laki_dari_anak_laki
+    datatype: integer
+    default: 0
+    show if:
+      variable: mode_khi
+      is: True
+  - Jumlah cucu perempuan dari anak laki-laki yang meninggal lebih dahulu: jumlah_cucu_perempuan_dari_anak_laki
+    datatype: integer
+    default: 0
+    show if:
+      variable: mode_khi
+      is: True
+  - Jumlah cucu laki-laki dari anak perempuan yang meninggal lebih dahulu: jumlah_cucu_laki_dari_anak_perempuan
+    datatype: integer
+    default: 0
+    show if:
+      variable: mode_khi
+      is: True
+  - Jumlah cucu perempuan dari anak perempuan yang meninggal lebih dahulu: jumlah_cucu_perempuan_dari_anak_perempuan
+    datatype: integer
+    default: 0
+    show if:
+      variable: mode_khi
+      is: True
+    help: |
+      Cakupan kalkulator: satu anak laki-laki dan/atau satu anak
+      perempuan yang meninggal lebih dahulu dan digantikan anak-anaknya.
+  - Ada anak angkat atau orang tua angkat yang menerima wasiat wajibah?: ada_wasiat_wajibah
+    datatype: yesno
+    show if:
+      variable: mode_khi
+      is: True
+  - Porsi wasiat wajibah dari harta bersih: porsi_wasiat_wajibah
+    datatype: radio
+    show if:
+      variable: ada_wasiat_wajibah
+      is: True
+    choices:
+      - Sepertiga (maksimal menurut Pasal 209 KHI): "1/3"
+      - Seperempat: "1/4"
+      - Seperenam: "1/6"
+    default: "1/3"
+    help: |
+      Besarnya wasiat wajibah ditetapkan pengadilan sebanyak-banyaknya
+      sepertiga; kalkulator memakai porsi yang Anda pilih dari harta
+      bersih setelah jenazah, utang, dan wasiat sukarela.
+validation code: |
+  for nilai in [jumlah_cucu_laki_dari_anak_laki, jumlah_cucu_perempuan_dari_anak_laki, jumlah_cucu_laki_dari_anak_perempuan, jumlah_cucu_perempuan_dari_anak_perempuan]:
+      if nilai < 0:
+          validation_error("Jumlah cucu tidak boleh negatif.")
+  total_ahli_waris = jumlah_anak_laki + jumlah_anak_perempuan + jumlah_saudara_laki_kandung + jumlah_saudara_perempuan_kandung + jumlah_saudara_seibu
+  total_ahli_waris += 1 if ada_ayah else 0
+  total_ahli_waris += 1 if ada_ibu else 0
+  if pewaris_laki_laki:
+      total_ahli_waris += jumlah_istri if defined("jumlah_istri") and jumlah_istri else 0
+  else:
+      total_ahli_waris += 1 if (defined("ada_suami") and ada_suami) else 0
+  if mode_khi:
+      total_ahli_waris += jumlah_cucu_laki_dari_anak_laki + jumlah_cucu_perempuan_dari_anak_laki + jumlah_cucu_laki_dari_anak_perempuan + jumlah_cucu_perempuan_dari_anak_perempuan
   if total_ahli_waris == 0:
-      validation_error("Belum ada ahli waris yang dimasukkan. Periksa kembali isian pasangan, orang tua, anak, dan saudara.")
+      validation_error("Belum ada ahli waris yang dimasukkan. Periksa kembali isian pasangan, orang tua, anak, saudara, dan cucu pengganti.")
 ---
 code: |
   from fractions import Fraction
@@ -168,8 +257,21 @@ code: |
 
   def hitung_faraid(suami, istri, ayah, ibu, anak_lk, anak_pr, kakek,
                     nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
-                    mode_kakek="syafii"):
+                    mode_kakek="syafii", mode_radd="jumhur", mode_khi=False,
+                    cucu_lk_dari_lk=0, cucu_pr_dari_lk=0,
+                    cucu_lk_dari_pr=0, cucu_pr_dari_pr=0,
+                    wasiat_wajibah=None):
       F = Fraction
+      wasiat_wajibah = F(wasiat_wajibah) if wasiat_wajibah else F(0)
+      anak_lk_nyata = anak_lk
+      anak_pr_nyata = anak_pr
+      if not mode_khi:
+          cucu_lk_dari_lk = cucu_pr_dari_lk = cucu_lk_dari_pr = cucu_pr_dari_pr = 0
+          wasiat_wajibah = F(0)
+      pengganti_lk = (cucu_lk_dari_lk + cucu_pr_dari_lk) > 0
+      pengganti_pr = (cucu_lk_dari_pr + cucu_pr_dari_pr) > 0
+      anak_lk = anak_lk_nyata + (1 if pengganti_lk else 0)
+      anak_pr = anak_pr_nyata + (1 if pengganti_pr else 0)
       ada_anak = (anak_lk + anak_pr) > 0
       ada_anak_lk = anak_lk > 0
       jumlah_saudara = sdra_lk + sdra_pr + seibu
@@ -340,13 +442,23 @@ code: |
           catatan.append("Terjadi 'aul: jumlah bagian tetap melebihi harta, sehingga asal masalah dinaikkan dan setiap bagian dikurangi sebanding.")
           sisa = F(0)
       elif sisa > 0:
-          kunci_radd = [k for k in shares if k not in ("suami", "istri")]
+          if mode_radd == "khi":
+              kunci_radd = list(shares.keys())
+          else:
+              kunci_radd = [k for k in shares if k not in ("suami", "istri")]
           if kunci_radd:
               dasar = sum(shares[k] for k in kunci_radd)
               for k in kunci_radd:
                   shares[k] += sisa * shares[k] / dasar
                   alasan[k] = alasan.get(k, "") + "; ditambah radd (pengembalian sisa)"
-              catatan.append("Terjadi radd: sisa harta dikembalikan kepada ahli waris bagian tetap sebanding bagian mereka; pasangan tidak menerima radd.")
+              if mode_radd == "khi":
+                  catatan.append("Terjadi radd (mode KHI): sisa harta dibagi berimbang di antara semua ahli waris bagian tetap termasuk pasangan (Pasal 193 KHI).")
+              else:
+                  catatan.append("Terjadi radd: sisa harta dikembalikan kepada ahli waris bagian tetap sebanding bagian mereka; pasangan tidak menerima radd.")
+          elif mode_radd == "klasik":
+              shares["baitul_mal"] = sisa
+              alasan["baitul_mal"] = "sisa harta untuk baitul mal karena hanya pasangan yang tersisa (mode klasik)"
+              catatan.append("Mode radd klasik: sisa yang hanya menyisakan pasangan diberikan kepada baitul mal.")
           else:
               for k in ("suami", "istri"):
                   if k in shares:
@@ -354,16 +466,62 @@ code: |
                       alasan[k] = alasan.get(k, "") + "; sisa kembali kepada pasangan karena tidak ada ahli waris lain"
           sisa = F(0)
 
+      if pengganti_lk and "anak_laki" in shares:
+          per_posisi_lk = shares["anak_laki"] / anak_lk
+          units_lk = 2 * cucu_lk_dari_lk + cucu_pr_dari_lk
+          if anak_lk_nyata:
+              shares["anak_laki"] = per_posisi_lk * anak_lk_nyata
+          else:
+              del shares["anak_laki"]
+          if cucu_lk_dari_lk:
+              shares["cucu_laki_dari_anak_laki"] = per_posisi_lk * F(2 * cucu_lk_dari_lk, units_lk)
+              alasan["cucu_laki_dari_anak_laki"] = "ahli waris pengganti anak laki-laki yang meninggal lebih dahulu (Pasal 185 KHI), dibagi 2:1"
+          if cucu_pr_dari_lk:
+              shares["cucu_perempuan_dari_anak_laki"] = per_posisi_lk * F(cucu_pr_dari_lk, units_lk)
+              alasan["cucu_perempuan_dari_anak_laki"] = "ahli waris pengganti anak laki-laki yang meninggal lebih dahulu (Pasal 185 KHI), dibagi 2:1"
+          catatan.append("Mode KHI: cucu menggantikan kedudukan anak laki-laki yang meninggal lebih dahulu (Pasal 185 KHI); bagian pengganti tidak melebihi bagian anak laki-laki yang digantikan.")
+      if pengganti_pr and "anak_perempuan" in shares:
+          per_posisi_pr = shares["anak_perempuan"] / anak_pr
+          units_pr = 2 * cucu_lk_dari_pr + cucu_pr_dari_pr
+          if anak_pr_nyata:
+              shares["anak_perempuan"] = per_posisi_pr * anak_pr_nyata
+          else:
+              del shares["anak_perempuan"]
+          if cucu_lk_dari_pr:
+              shares["cucu_laki_dari_anak_perempuan"] = per_posisi_pr * F(2 * cucu_lk_dari_pr, units_pr)
+              alasan["cucu_laki_dari_anak_perempuan"] = "ahli waris pengganti anak perempuan yang meninggal lebih dahulu (Pasal 185 KHI), dibagi 2:1"
+          if cucu_pr_dari_pr:
+              shares["cucu_perempuan_dari_anak_perempuan"] = per_posisi_pr * F(cucu_pr_dari_pr, units_pr)
+              alasan["cucu_perempuan_dari_anak_perempuan"] = "ahli waris pengganti anak perempuan yang meninggal lebih dahulu (Pasal 185 KHI), dibagi 2:1"
+          catatan.append("Mode KHI: cucu menggantikan kedudukan anak perempuan yang meninggal lebih dahulu (Pasal 185 KHI); bagian pengganti tidak melebihi bagian anak perempuan yang digantikan.")
+      if wasiat_wajibah > 0:
+          shares = {k: v * (1 - wasiat_wajibah) for k, v in shares.items()}
+          shares["wasiat_wajibah"] = wasiat_wajibah
+          alasan["wasiat_wajibah"] = "wasiat wajibah untuk anak angkat/orang tua angkat, diambil sebelum pembagian faraid (Pasal 209 KHI)"
+          catatan.append("Wasiat wajibah (Pasal 209 KHI) diambil dari harta bersih sebelum pembagian faraid, sebanyak-banyaknya sepertiga.")
+
       per_orang = {}
       for tunggal in ("suami", "ayah", "ibu", "kakek"):
           if tunggal in shares:
               per_orang[tunggal] = shares[tunggal]
       if istri:
           per_orang["istri"] = shares["istri"] / istri
-      if anak_lk and "anak_laki" in shares:
-          per_orang["anak_laki"] = shares["anak_laki"] / anak_lk
-      if anak_pr and "anak_perempuan" in shares:
-          per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr
+      if anak_lk_nyata and "anak_laki" in shares:
+          per_orang["anak_laki"] = shares["anak_laki"] / anak_lk_nyata
+      if anak_pr_nyata and "anak_perempuan" in shares:
+          per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr_nyata
+      for kunci_cucu, jumlah_cucu in (
+          ("cucu_laki_dari_anak_laki", cucu_lk_dari_lk),
+          ("cucu_perempuan_dari_anak_laki", cucu_pr_dari_lk),
+          ("cucu_laki_dari_anak_perempuan", cucu_lk_dari_pr),
+          ("cucu_perempuan_dari_anak_perempuan", cucu_pr_dari_pr),
+      ):
+          if jumlah_cucu and kunci_cucu in shares:
+              per_orang[kunci_cucu] = shares[kunci_cucu] / jumlah_cucu
+      if "baitul_mal" in shares:
+          per_orang["baitul_mal"] = shares["baitul_mal"]
+      if "wasiat_wajibah" in shares:
+          per_orang["wasiat_wajibah"] = shares["wasiat_wajibah"]
       if nenek_total:
           if nenek_ibu_aktif:
               per_orang["nenek_ibu"] = shares["nenek"] / nenek_total
@@ -393,10 +551,19 @@ code: |
       "saudara_laki_kandung": "Saudara laki-laki kandung",
       "saudara_perempuan_kandung": "Saudara perempuan kandung",
       "saudara_seibu": "Saudara seibu",
+      "cucu_laki_dari_anak_laki": "Cucu laki-laki (pengganti anak laki-laki)",
+      "cucu_perempuan_dari_anak_laki": "Cucu perempuan (pengganti anak laki-laki)",
+      "cucu_laki_dari_anak_perempuan": "Cucu laki-laki (pengganti anak perempuan)",
+      "cucu_perempuan_dari_anak_perempuan": "Cucu perempuan (pengganti anak perempuan)",
+      "wasiat_wajibah": "Wasiat wajibah (anak/orang tua angkat)",
+      "baitul_mal": "Baitul mal",
   }
   URUTAN = ["suami", "istri", "ayah", "ibu", "anak_laki", "anak_perempuan",
+            "cucu_laki_dari_anak_laki", "cucu_perempuan_dari_anak_laki",
+            "cucu_laki_dari_anak_perempuan", "cucu_perempuan_dari_anak_perempuan",
             "kakek", "nenek", "saudara_laki_kandung",
-            "saudara_perempuan_kandung", "saudara_seibu"]
+            "saudara_perempuan_kandung", "saudara_seibu",
+            "wasiat_wajibah", "baitul_mal"]
 
   def rp(nilai):
       return "Rp" + format(int(round(nilai)), ",").replace(",", ".")
@@ -419,8 +586,17 @@ code: |
       sdra_pr=int(jumlah_saudara_perempuan_kandung),
       seibu=int(jumlah_saudara_seibu),
       mode_kakek=pendapat_kakek if defined("pendapat_kakek") and pendapat_kakek else "syafii",
+      mode_radd=pendapat_radd if defined("pendapat_radd") and pendapat_radd else "jumhur",
+      mode_khi=bool(mode_khi) if defined("mode_khi") else True,
+      cucu_lk_dari_lk=int(jumlah_cucu_laki_dari_anak_laki) if defined("jumlah_cucu_laki_dari_anak_laki") and jumlah_cucu_laki_dari_anak_laki else 0,
+      cucu_pr_dari_lk=int(jumlah_cucu_perempuan_dari_anak_laki) if defined("jumlah_cucu_perempuan_dari_anak_laki") and jumlah_cucu_perempuan_dari_anak_laki else 0,
+      cucu_lk_dari_pr=int(jumlah_cucu_laki_dari_anak_perempuan) if defined("jumlah_cucu_laki_dari_anak_perempuan") and jumlah_cucu_laki_dari_anak_perempuan else 0,
+      cucu_pr_dari_pr=int(jumlah_cucu_perempuan_dari_anak_perempuan) if defined("jumlah_cucu_perempuan_dari_anak_perempuan") and jumlah_cucu_perempuan_dari_anak_perempuan else 0,
+      wasiat_wajibah=Fraction(porsi_wasiat_wajibah) if (defined("ada_wasiat_wajibah") and ada_wasiat_wajibah and defined("porsi_wasiat_wajibah") and porsi_wasiat_wajibah) else Fraction(0),
   )
   mode_kakek_teks = "Syafi'i — muqasamah" if (defined("pendapat_kakek") and pendapat_kakek == "syafii") or not (defined("pendapat_kakek") and pendapat_kakek) else "Abu Hanifah — kakek menghalangi saudara"
+  mode_radd_teks = {"jumhur": "Jumhur — radd tidak ke pasangan", "khi": "KHI — radd berimbang termasuk pasangan", "klasik": "Klasik — sisa ke baitul mal bila hanya pasangan"}.get(pendapat_radd if defined("pendapat_radd") and pendapat_radd else "jumhur", "Jumhur — radd tidak ke pasangan")
+  mode_khi_teks = "Aktif (ahli waris pengganti Pasal 185 dan wasiat wajibah Pasal 209)" if (defined("mode_khi") and mode_khi) else "Tidak aktif"
   asal_masalah = hasil["asal_masalah"]
   baris_tabel = []
   total_rupiah = 0
@@ -450,6 +626,8 @@ attachment:
     **Tanggal perhitungan:** ${ today() }
     **Asal masalah:** ${ asal_masalah }
     **Pendapat kakek bersama saudara:** ${ mode_kakek_teks }
+    **Pendapat radd:** ${ mode_radd_teks }
+    **Mode KHI:** ${ mode_khi_teks }
 
     ## Harta yang dibagi
 

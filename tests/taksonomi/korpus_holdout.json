@@ -1,0 +1,191 @@
+{
+  "nama": "Korpus hold-out taksonomi masalah hukum",
+  "dibekukan": "2026-12-05",
+  "sha256_taksonomi": "53a815e2f6557178082e5e196a0d83de9a404778df6d08dbc2d934c9b4e15c11",
+  "jumlah_kata_kunci": 544,
+  "aturan": "Kata kunci tidak diubah berdasarkan hasil korpus ini pada putaran yang sama. Kegagalan dicatat sebagai temuan; perbaikan kata kunci memerlukan korpus hold-out baru untuk pembuktian berikutnya.",
+  "kasus": [
+    {
+      "id": "H01",
+      "bidang": "KEL",
+      "subisu": "KEL-02-01",
+      "teks": "Kami menikah secara agama sepuluh tahun lalu tapi tidak pernah dicatat di KUA, jadi tidak punya buku nikah. Sekarang anak kami mau masuk sekolah dan diminta akta kelahiran dengan nama ayah dan ibu.",
+      "sumber": "https://infohukum.com/artikel/panduan-permohonan-itsbat-nikah-ke-pengadilan-agama-langkah"
+    },
+    {
+      "id": "H02",
+      "bidang": "KEL",
+      "subisu": "KEL-03-01",
+      "teks": "Setelah kami bercerai, pengadilan menetapkan anak tinggal dengan saya. Minggu lalu mantan suami menjemput anak dari sekolah dan tidak mengembalikannya sampai sekarang.",
+      "sumber": "https://infohukum.com/artikel/anak-dibawa-pergi-salah-satu-orang-tua"
+    },
+    {
+      "id": "H03",
+      "bidang": "WAR",
+      "subisu": "WAR-04-02",
+      "teks": "Ibu menghibahkan rumahnya kepada kakak saya saja lewat akta notaris. Kami tiga bersaudara merasa tidak adil karena rumah itu hampir seluruh harta ibu.",
+      "sumber": "https://infohukum.com/artikel/hibah-orang-tua-kepada-anak-bisa-dibatalkan-atau-diperhitungkan"
+    },
+    {
+      "id": "H04",
+      "bidang": "WAR",
+      "subisu": "WAR-02-02",
+      "teks": "Ayah membuat wasiat memberikan seluruh hartanya kepada yayasan. Kami anak-anaknya tidak mendapat apa-apa padahal masih ada harta peninggalan yang besar.",
+      "sumber": "https://infohukum.com/artikel/gugatan-pembatalan-akta-hibah-atau-akta-jual-beli-oleh-ahli-waris"
+    },
+    {
+      "id": "H05",
+      "bidang": "TAN",
+      "subisu": "TAN-01-02",
+      "teks": "Tanah warisan dari ayah sudah kami bagi, tapi sertifikatnya masih atas nama ayah yang sudah meninggal. Bank menolak tanah itu jadi agunan karena belum dibalik nama.",
+      "sumber": "https://jakarta365.net/tokoh/3138262/ketahui-risiko-hukum-jika-sertifikat-tanah-warisan-belum-di-balik-nama"
+    },
+    {
+      "id": "H06",
+      "bidang": "TAN",
+      "subisu": "TAN-02-01",
+      "teks": "Saya bekerja di luar daerah bertahun-tahun. Pulang kampung, sebagian tanah saya sudah dipagari tetangga untuk memperluas halamannya. Kata dia itu batas tanah menurut pemahamannya.",
+      "sumber": "https://halojpn.kejaksaan.go.id/detail/2026-E32B"
+    },
+    {
+      "id": "H07",
+      "bidang": "KER",
+      "subisu": "KER-02-01",
+      "teks": "Kami buruh garmen sudah berbulan-bulan kerja lembur sampai malam, tapi uang lemburnya tidak pernah dibayar perusahaan. Bos malah mengusir teman kami yang protes.",
+      "sumber": "https://id.scribd.com/document/719233142/PPT-Hubungan-Industrial-Kelompok-6"
+    },
+    {
+      "id": "H08",
+      "bidang": "KER",
+      "subisu": "KER-02-01",
+      "teks": "Gaji saya sudah tiga bulan tidak dibayar perusahaan, padahal saya tetap masuk kerja. Slip gaji terakhir juga tidak diberikan. Saya bingung mau mengadu ke mana.",
+      "sumber": "https://tureff.com/space/%EC%A7%81%EC%9E%A5%EC%83%9D%ED%99%9C/post/seedguidec28f75f086570369d428"
+    },
+    {
+      "id": "H09",
+      "bidang": "KON",
+      "subisu": "KON-01-01",
+      "teks": "AC saya rusak padahal masih garansi satu tahun. Pusat servis menolak memperbaiki dengan alasan segel rusak, padahal tidak pernah saya bongkar.",
+      "sumber": "https://infohukum.com/artikel/garansi-produk-elektronik-ditolak-hak-konsumen"
+    },
+    {
+      "id": "H10",
+      "bidang": "KON",
+      "subisu": "KON-03-01",
+      "teks": "Kami 52 orang gagal berangkat umrah dan terlantar di Bangkok. Tiket dari biro perjalanan hanya sampai Bangkok, tidak ada tiket lanjutan ke Tanah Suci. Uang kami 25 juta per orang belum kembali.",
+      "sumber": "https://solopos.espos.id/52-warga-boyolali-gagal-umrah-biro-perjalanan-ternyata-tak-berizin-2268499"
+    },
+    {
+      "id": "H11",
+      "bidang": "USA",
+      "subisu": "USA-04-01",
+      "teks": "Perusahaan kami adalah subkontraktor BUMN konstruksi. Tagihan kami tidak dibayar berbulan-bulan. Kami mengajukan permohonan PKPU ke Pengadilan Niaga agar utang mereka direstrukturisasi.",
+      "sumber": "https://invezgo.com/p/cmx8b8ejq0hei0noc24hc4tqg"
+    },
+    {
+      "id": "H12",
+      "bidang": "USA",
+      "subisu": "USA-03-01",
+      "teks": "Saya supplier bahan bangunan. Mitra bisnis saya sudah menerima barang tiga kali pengiriman tapi tidak membayar sesuai perjanjian kerja sama. Invoice sudah jatuh tempo semua.",
+      "sumber": "https://leosiregar.com/debt-recovery-piutang-perusahaan/"
+    },
+    {
+      "id": "H13",
+      "bidang": "KEU",
+      "subisu": "KEU-01-02",
+      "teks": "KPR rumah saya macet karena usaha saya bangkrut. Bank mengancam melelang rumah kami lewat KPKNL. Saya ingin tahu apakah masih bisa restrukturisasi.",
+      "sumber": "https://www.metronewstv.co.id/2026/09/surat-lpkri-tak-kunjung-dijawab-btn.html"
+    },
+    {
+      "id": "H14",
+      "bidang": "KEU",
+      "subisu": "KEU-01-01",
+      "teks": "Usaha saya terdampak bencana banjir dan cicilan kredit modal kerja menunggak. Saya dengar ada kebijakan restrukturisasi kredit bencana dari OJK. Bagaimana cara mengajukannya ke bank?",
+      "sumber": "https://perceraian.mypengacara.com/rumah-mau-dilelang-ini-dia-perlindungan-hukum-terbaru-di-indonesia-2026/"
+    },
+    {
+      "id": "H15",
+      "bidang": "PID",
+      "subisu": "PID-01-01",
+      "teks": "Motor saya hilang saat parkir di tepi jalan dekat taman. Saya tinggal memetik bunga setengah jam, motor sudah tidak ada. Kerugian saya sekitar 13 juta.",
+      "sumber": "https://jurnalpolisi.co.id/gerak-cepat-jatanras-polda-kepri-bersama-polsek-sekupang-dua-terduga-pelaku-pencurian-motor-di-batam-diamankan/"
+    },
+    {
+      "id": "H16",
+      "bidang": "PID",
+      "subisu": "PID-02-03",
+      "teks": "Akun WhatsApp saya diambil alih orang tak dikenal. Pelaku menyamar jadi saya dan meminta teman saya mentransfer uang titipan 16 juta. Saya baru tahu seminggu kemudian.",
+      "sumber": "https://ontv.co.id/28/11/2026/penipuan-bermodus-bajak-whatsapp-pasutri-raup-rp162-juta/amp/"
+    },
+    {
+      "id": "H17",
+      "bidang": "PER",
+      "subisu": "PER-02-02",
+      "teks": "Ayah saya meninggal dalam kecelakaan bus antar kota. Perusahaan bus tidak bertanggung jawab, santunan dan biaya pengobatan ibu saya yang luka kami urus sendiri. Tawaran mereka hanya 8,5 juta.",
+      "sumber": "https://mediabersatu.com/sudah-9-bulan-korban-bus-pmh-bk-7552-ld-tak-ada-tanggung-jawab-mosi-ancam-kepung-kantor-bptd-sumut/"
+    },
+    {
+      "id": "H18",
+      "bidang": "PER",
+      "subisu": "PER-02-01",
+      "teks": "Truk bermuatan kayu menerobos perlintasan dan menabrak kereta kami. Asisten masinis meninggal. Perusahaan kami menuntut ganti rugi kepada pengusaha dan pengemudi truk atas kerusakan dan gangguan operasional.",
+      "sumber": "https://www.cahayapena.co.id/hukum/kai-daop-8-proses-hukum-dan-tuntut-ganti-rugi-pengusaha-dan-pengemudi-truk-penyebab-temperan.html"
+    },
+    {
+      "id": "H19",
+      "bidang": "TUN",
+      "subisu": "TUN-03-02",
+      "teks": "Nama anak saya di akta kelahiran salah satu huruf, berbeda dengan KK dan ijazahnya. Pendaftaran sekolahnya ditolak karena datanya tidak sama. Harus diperbaiki ke mana?",
+      "sumber": "https://infohukum.com/artikel/panduan-koreksi-akta-kelahiran-salah-nama-atau-tanggal-lahir"
+    },
+    {
+      "id": "H20",
+      "bidang": "TUN",
+      "subisu": "TUN-05-01",
+      "teks": "Perusahaan kami menerima SKPKB dengan koreksi pajak yang menurut kami keliru. Kami ingin mengajukan keberatan, tapi tidak tahu tenggat dan syaratnya.",
+      "sumber": "https://jsmart-taxconsultant.com/jalur-penyelesaian-sengketa-pajak/"
+    },
+    {
+      "id": "H21",
+      "bidang": "LING",
+      "subisu": "LING-03-02",
+      "teks": "Lahan gambut di konsesi perusahaan sawit dekat desa kami terbakar 160 hektare. Asapnya membuat warga sesak napas berhari-hari. Perusahaan jadi tersangka korporasi.",
+      "sumber": "https://www.riaunews.com/2026/12/03/pt-mas-terancam-kehilangan-izin-usaha-biaya-pemulihan-karhutla-bengkalis-capai-rp484-miliar/?amp=1"
+    },
+    {
+      "id": "H22",
+      "bidang": "LING",
+      "subisu": "LING-03-02",
+      "teks": "Setiap musim kemarau asap kebakaran lahan menutupi kota kami. Anak saya bolak-balik kena ISPA dan sekolah diliburkan. Titik api kebanyakan di konsesi perusahaan.",
+      "sumber": "https://lite.dailyadvent.com/detail/76b751a4261124id_id?uid=abc35d9f770059e7c4e1270b5b32c7cc&country=id&language=id&category=politics&page=4"
+    },
+    {
+      "id": "H23",
+      "bidang": "DIG",
+      "subisu": "DIG-04-01",
+      "teks": "Lagu ciptaan saya dinyanyikan penyanyi terkenal di tiga konser tanpa izin dan tanpa royalti. Saya menggugat ke Pengadilan Niaga menuntut ganti rugi 1,5 miliar.",
+      "sumber": "https://www.atmajaya.ac.id/id/pages/hak-cipta-musik-ari-bias-agnez-mo/"
+    },
+    {
+      "id": "H24",
+      "bidang": "DIG",
+      "subisu": "DIG-04-01",
+      "teks": "Video ulasan buatan saya dipakai toko daring sebagai iklan tanpa izin. Wajah dan suara saya tampil menjual produk mereka. Saya tidak pernah memberi persetujuan.",
+      "sumber": "https://www.atmajaya.ac.id/id/pages/hak-cipta-musik-ari-bias-agnez-mo/"
+    },
+    {
+      "id": "H25",
+      "bidang": "KES",
+      "subisu": "KES-01-01",
+      "teks": "Bayi kami meninggal setelah operasi sesar dan perawatan intensif. Kami menduga ada kelalaian dokter dan keterlambatan penanganan. Rumah sakit membantah dan meminta pemeriksaan objektif.",
+      "sumber": "https://faktanasional.net/berita/rs-mandaya-sampaikan-klarifikasi-dugaan-malpraktik-bayi-maher"
+    },
+    {
+      "id": "H26",
+      "bidang": "KES",
+      "subisu": "KES-01-01",
+      "teks": "Bayi kami dioperasi karena ususnya masuk ke dalam usus. Hasil tes golongan darahnya berbeda antara dua laboratorium, lalu transfusi dilakukan sangat cepat. Bayi kami meninggal.",
+      "sumber": "https://id.scribd.com/document/323215065/Kasus-Etik-porto-folio"
+    }
+  ]
+}

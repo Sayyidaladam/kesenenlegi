@@ -162,7 +162,7 @@ praktik (lama pengasuhan, kebutuhan, kontribusi)? (b) Apakah batas
 sepertiga dihitung gabungan dengan wasiat biasa? (c) Bila penerima
 lebih dari satu, bagaimana pembagiannya?
 
-**K07 — Anak luar kawin mewarisi dari pewaris perempuan (Pasal 186)** (asal masalah 4): suami 1/4, anak_laki 1/2, anak_perempuan 1/4. Anak luar kawin bernasab kepada ibu, jadi dihitung sebagai anak pewaris perempuan.
+**K05 — Wasiat wajibah sepertiga untuk anak angkat (Pasal 209)** (asal masalah 12): istri 1/12, anak_laki 7/12, wasiat_wajibah 1/3. Wasiat wajibah 1/3 diambil sebelum faraid; faraid dihitung dari 2/3 sisa.
 
 Skor: ___/5 · Catatan: ___________________________________________
 

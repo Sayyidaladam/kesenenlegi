@@ -10,6 +10,17 @@ Pengajuan resmi hanya dapat dilakukan pemohon yang memiliki
 kedudukan hukum; identitas pemohon dalam paket ini adalah
 penanda tempat (*placeholder*).
 
+Pembaruan 6 Desember 2026 (pelengkapan bahan meja): salinan
+resmi POJK 40/2024 dan SEOJK 19/SEOJK.06/2025 terkonfirmasi
+dari dokumen resmi OJK; preseden MA soal surat edaran sebagai
+objek HUM ditelusuri ke Direktori Putusan MA dan sumber resmi
+lain dengan hasil dan koreksi pada butir 0.3; biaya dan
+mekanisme pendaftaran terkonfirmasi (e-HUM, total
+Rp1.200.000); alamat resmi termohon terisi dari halaman kontak
+OJK. Yang masih kurang sesudah pembaruan ini dirinci pada
+bagian 4; status register temuan tidak diubah oleh pembaruan
+ini.
+
 ## 0. Bahan yang dikumpulkan dan hasil verifikasi
 
 Bahan yang oleh dossier ditandai belum lengkap telah dikumpulkan
@@ -38,10 +49,19 @@ pada penyusunan paket ini:
    (27 Desember 2024, LN 2024 Nomor 53/OJK). Pelanggaran
    Pasal 140 ayat (1) termasuk pelanggaran yang dikenai sanksi
    administratif dalam POJK ini, sehingga batas yang ditetapkan
-   di luar POJK ditegakkan lewat sanksi POJK. Teks lengkap
-   dibaca dari salinan naskah POJK dan dicocokkan dengan
-   halaman regulasi resmi OJK; sebelum diajukan, salinan bukti
-   wajib diambil dari Lembaran Negara/JDIH OJK.
+   di luar POJK ditegakkan lewat sanksi POJK. Salinan resmi
+   terkonfirmasi 6 Desember 2026: POJK ditetapkan 24 Desember
+   2024 dan diundangkan 27 Desember 2024 dalam Lembaran Negara
+   Republik Indonesia Tahun 2024 Nomor 53/OJK, Tambahan
+   Lembaran Negara Nomor 121/OJK, sebagaimana tertulis pada
+   abstrak resmi OJK ("POJK NO. 40, LN 2024/NO. 53/OJK, TLN
+   NO. 121/OJK") dan halaman regulasi OJK; angka Lembaran
+   Negara yang sama dikutip konsideran SEOJK
+   19/SEOJK.06/2025. Salinan bukti P-4 diambil dari dokumen
+   resmi OJK tersebut. Catatan jujur: halaman detail JDIH OJK
+   tidak terverifikasi langsung pada penelusuran ini (salinan
+   crawl halaman muka bertanggal 22 Oktober 2024), sehingga
+   verifikasi bertumpu pada dokumen resmi OJK di atas.
 2. **SEOJK 19/SEOJK.06/2025 Bagian XIV — terverifikasi dari
    naskah resmi OJK.** Konsiderans SEOJK menyebut amanat antara
    lain Pasal 140 ayat (3) POJK 40/2024. Bagian XIV angka 3
@@ -57,59 +77,147 @@ pada penyusunan paket ini:
    ditandatangani sebelum SEOJK berlaku tetap berlaku sampai
    berakhir; perubahannya wajib memenuhi SEOJK ini. Bagian
    XXII: SEOJK 19/SEOJK.06/2023 dicabut; SEOJK 2025 berlaku
-   sejak ditetapkan (31 Juli 2025), ditandatangani Kepala
-   Eksekutif Pengawas Lembaga Pembiayaan, Perusahaan Modal
-   Ventura, Lembaga Keuangan Mikro, dan Lembaga Jasa Keuangan
-   Lainnya.
+   sejak ditetapkan (31 Juli 2025), ditandatangani Agusman
+   selaku Kepala Eksekutif Pengawas Lembaga Pembiayaan,
+   Perusahaan Modal Ventura, Lembaga Keuangan Mikro, dan
+   Lembaga Jasa Keuangan Lainnya. Catatan ketelitian:
+   definisi manfaat ekonomi pada Bagian XIV angka 2 huruf c
+   SEOJK mengecualikan denda keterlambatan, biaya tanda tangan
+   elektronik bersertifikat, dan pajak, tanpa menyebut bea
+   meterai — berbeda dari Pasal 140 ayat (2) POJK yang
+   menyebut bea meterai; perbedaan redaksi ini dicatat apa
+   adanya dan tidak dijadikan dalil tersendiri.
 3. **Preseden MA soal objek HUM berbentuk surat edaran/aturan
-   kebijakan — nomor dan pokok perkara terkonfirmasi dari
-   beberapa sumber sekunder yang konsisten; teks lengkap
-   putusan dari Direktori Putusan MA belum ditarik sebagai
-   salinan bukti.** Preseden yang mendukung: Putusan MA Nomor
-   04 P/HUM/2008 (Surat Edaran KPU Nomor 649/15/VII/2007
-   tentang pencalonan didudukkan sebagai objek HUM); Putusan
-   MA Nomor 23 P/HUM/2009 (Surat Edaran Direktur Jenderal
-   Mineral, Batubara dan Panas Bumi Nomor 03.E/31/DJB/2009
-   dinyatakan bertentangan dengan UU 4/2009, tidak sah dan
-   tidak berlaku umum); Putusan MA Nomor 03 P/HUM/2010 tanggal
-   27 September 2010 (Surat Direktur Jenderal Pendidikan Islam
-   Nomor DJ.I/PP.00.9/973/2009 diuji terhadap Keputusan
-   Mendiknas Nomor 36/D/O/2001); Putusan MA Nomor 37 P/HUM/2008
-   (Surat Keputusan Direksi PT Pelabuhan Indonesia I tentang
-   tarif jasa pipa dinyatakan norma umum sehingga menjadi
-   objek HUM, bukan objek PTUN). Preseden yang menolak dan
-   harus dibedakan: Putusan MA Nomor 06 G/HUM/2003 (Instruksi
-   Presiden Nomor 8 Tahun 2002 dinilai *beleidsregel*, bukan
-   objek HUM), Putusan MA Nomor 05 P/HUM/2007 (SEMA Nomor 8
-   Tahun 2005 bukan objek HUM), dan penolakan pengujian SEMA
-   Nomor 7 Tahun 2014 (edaran internal kepada ketua pengadilan,
-   tidak termasuk Pasal 7–8 UU 12/2011). Pembedanya dibahas
-   pada dalil 8 draf permohonan.
-4. **Prosedur resmi — terverifikasi dari halaman Kepaniteraan
-   MA dan Perma 1/2011.** Permohonan tertulis rangkap sesuai
-   keperluan, ditandatangani pemohon atau kuasa yang sah;
-   biaya permohonan dibayar saat pendaftaran (Perma 1/2011
-   Pasal 2 ayat (4) menyatakan besarnya diatur tersendiri —
-   nominal tidak tercantum dalam sumber resmi yang dibaca dan
-   wajib dikonfirmasi ke Kepaniteraan sebelum pendaftaran);
-   pengajuan langsung ke MA atau melalui Pengadilan Negeri
-   yang membawahi wilayah hukum tempat kedudukan pemohon
-   (Perma 1/2011 Pasal 2 ayat (1)); tenggat 180 hari pada
-   Perma 1/2004 telah dihapus oleh Perma 1/2011 sehingga tidak
-   ada tenggat pengajuan; termohon menjawab dalam 14 hari
-   sejak menerima salinan; petikan putusan dimuat dalam Berita
-   Negara dalam 30 hari; bila putusan tidak dilaksanakan dalam
-   90 hari sejak dikirim kepada pembentuk, peraturan demi
-   hukum tidak mempunyai kekuatan hukum lagi; terhadap putusan
-   HUM tidak dapat diajukan peninjauan kembali.
+   kebijakan — ditelusuri 6 Desember 2026; tidak satu pun dari
+   enam putusan ditemukan halamannya di Direktori Putusan MA,
+   sehingga verifikasi bertumpu pada publikasi resmi lain dan
+   redaksi diktum persis belum terverifikasi primer.**
+   Penelusuran Direktori (putusan3.mahkamahagung.go.id) dengan
+   kueri register `"P/HUM/2008"`, `"P/HUM/2009"`,
+   `"P/HUM/2010"`, `"P/HUM/2007"`, dan `"G/HUM/2003"` semuanya
+   tanpa hasil, padahal situs itu dapat diakses dan memuat
+   putusan HUM tahun-tahun belakangan. Sumber terkuat yang
+   tersedia adalah Laporan Penelitian Puslitbang MA 2013
+   (Balitbang Diklat Kumdil MA RI, *Kewenangan Uji Materiil
+   Peraturan Perundang-undangan di Bawah Undang-Undang*),
+   yang menginventarisasi 58 putusan HUM 2005–2011 beserta
+   amar dan para pihaknya; laporan itu diakses melalui
+   cermin Scribd karena PDF aslinya di mahkamahagung.go.id
+   tidak ditemukan pada penelusuran ini. Hasil per putusan:
+   - **04 P/HUM/2008 — koreksi atas rumusan awal paket:**
+     putusan ini **menolak** permohonan (diputus 31 Mei 2010;
+     pemohon Eddy Rianto dkk. melawan Ketua KPU; objek Surat
+     Edaran KPU Nomor 649/15/VII/2007). Majelis memeriksa
+     pokok perkara tanpa mempersoalkan apakah surat edaran
+     dapat menjadi objek HUM, lalu menolak pada substansi.
+     Putusan ini karena itu hanya menopang proposisi bahwa
+     surat edaran bermuatan mengatur pernah diperiksa pokok
+     perkaranya dalam HUM, bukan bahwa permohonannya
+     dikabulkan.
+   - **23 P/HUM/2009 — mengabulkan** (9 Desember 2009; pemohon
+     Bupati Kutai Timur; objek Surat Edaran Direktur Jenderal
+     Mineral, Batubara dan Panas Bumi Nomor 03.E/31/DJB/2009
+     dinyatakan bertentangan dengan UU 4/2009, tidak sah dan
+     tidak berlaku umum). Ratio yang dikutip Puslitbang MA:
+     surat edaran yang tidak termasuk urutan Pasal 7 UU
+     10/2004 tetap dapat digolongkan sebagai bentuk
+     perundang-undangan yang sah berdasarkan Penjelasan Pasal
+     7 UU tersebut sehingga tunduk pada asas peraturan lebih
+     rendah tidak boleh bertentangan dengan yang lebih tinggi
+     dan dapat menjadi objek HUM. Amar dan tanggal
+     dikonfirmasi pula Siaran Pers Kementerian ESDM 8 Januari
+     2010 dan Jurnal Yudisial Komisi Yudisial.
+   - **03 P/HUM/2010 — dikabulkan** (27 September 2010; objek
+     Surat Direktur Jenderal Pendidikan Islam Nomor
+     DJ.I/PP.00.9/973/2009, diuji terhadap Keputusan Mendiknas
+     Nomor 36/D/O/2001). Pertimbangan putusan dikutip dalam
+     *Pedoman Legal Drafting Berdasar Putusan Pilihan tentang
+     Uji Materiil* (Jamdatun Kejaksaan Agung, 2020); nama para
+     pemohon tidak ditemukan pada penelusuran ini.
+   - **37 P/HUM/2008 — mengabulkan** (18 Maret 2009; pemohon
+     Asosiasi Tangki Timbun dan Pemompaan Belawan melawan PT
+     Pelabuhan Indonesia I). Objeknya Surat Keputusan Direksi
+     tentang tarif jasa pipa yang bersifat umum (*regeling*),
+     sesudah gugatan PTUN dinyatakan tidak dapat diterima
+     karena objek bukan keputusan konkret-individual-final;
+     putusan ini menjadi salah satu dasar konsideran Perma
+     1/2011 menghapus tenggat 180 hari. Tanggal dan amar
+     dikonfirmasi berita Kepaniteraan MA dan konsideran Perma
+     1/2011. Preseden ini soal norma umum berformat keputusan,
+     bukan surat edaran murni.
+   - **Preseden penolakan — verifikasi tipis.** 06 G/HUM/2003
+     (Instruksi Presiden Nomor 8 Tahun 2002 dinilai
+     *beleidsregel*) dan 05 P/HUM/2007 (SEMA Nomor 8 Tahun
+     2005 bukan objek HUM) hanya terkonfirmasi arah holdingnya
+     oleh Kamus Hukum Majalah Konstitusi MK; tanggal, bentuk
+     amar, dan para pihak 05 P/HUM/2007 tidak ditemukan, dan
+     tanggal 30 Mei 2007 untuk 06 G/HUM/2003 hanya berasal
+     dari sumber lemah. Keduanya dikutip dalam paket ini
+     sebatas "menurut Kamus Hukum Majalah Konstitusi MK".
+     Penolakan pengujian SEMA Nomor 7 Tahun 2014 (edaran
+     internal kepada ketua pengadilan) tetap dibedakan pada
+     dalil 8.
+   - **Kejujuran argumentatif:** Puslitbang MA sendiri
+     mencatat Mahkamah Agung tidak konsisten dalam dua garis
+     ini. Paket ini karena itu tidak mengklaim yurisprudensi
+     seragam; pembeda terhadap garis penolakan ditegaskan
+     pada dalil 8 huruf c: SEOJK Bagian XIV diterbitkan atas
+     delegasi POJK, memuat norma harga berdaya ikat keluar
+     secara umum, dan ditegakkan dengan sanksi POJK, berbeda
+     dari kebijakan pelaksanaan perjanjian dan petunjuk
+     teknis internal peradilan. Redaksi diktum *MENGADILI*
+     persis keenam putusan belum terverifikasi primer; bila
+     majelis memerlukan teks lengkap, salinan resmi diminta
+     ke Kepaniteraan MA/PPID MA sebelum pendaftaran (lihat
+     bagian 4 butir 2).
+4. **Prosedur, biaya, dan rangkap — terverifikasi 6 Desember
+   2026 dari Kepaniteraan MA, Perma 1/2011, Perma 3/2012, dan
+   PP 5/2019.** Permohonan tertulis rangkap sesuai keperluan
+   (Perma 1/2011 Pasal 2 ayat (3) tidak menetapkan jumlah
+   rangkap numerik), ditandatangani pemohon atau kuasa yang
+   sah; pengajuan langsung ke MA atau melalui Pengadilan
+   Negeri yang membawahi wilayah hukum tempat kedudukan
+   pemohon (Pasal 2 ayat (1)); tenggat 180 hari pada Perma
+   1/2004 telah dihapus oleh Perma 1/2011 sehingga tidak ada
+   tenggat pengajuan; termohon menjawab dalam 14 hari sejak
+   menerima salinan; petikan putusan dimuat dalam Berita
+   Negara dalam 30 hari; bila putusan tidak dilaksanakan
+   dalam 90 hari sejak dikirim kepada pembentuk, peraturan
+   demi hukum tidak mempunyai kekuatan hukum lagi; terhadap
+   putusan HUM tidak dapat diajukan peninjauan kembali.
+   Pengaturan biaya tersendiri yang dirujuk Pasal 2 ayat (4)
+   Perma 1/2011 ditemukan: biaya proses Rp1.000.000 menurut
+   Perma 3/2012 Pasal 2 ayat (1) huruf g, ditambah PNBP
+   pendaftaran Hak Uji Materiil Rp200.000 per perkara menurut
+   PP 5/2019 Lampiran III.D angka 1 — total **Rp1.200.000**
+   dibayar saat pendaftaran, ditegaskan Keputusan Panitera
+   MA Nomor 872/PAN/HK2/SK/VIII/2025 dan halaman e-HUM
+   Kepaniteraan MA. Sejak 19 Agustus 2025 pendaftaran
+   dialihkan ke **e-HUM**: pemohon mengunggah berkas elektronik
+   (surat permohonan PDF dan RTF; identitas, surat kuasa
+   khusus/KTA/berita acara sumpah advokat, bukti berbea
+   meterai, dan daftar bukti dalam PDF), membayar biaya
+   melalui rekening virtual Kepaniteraan, lalu mengirimkan
+   berkas asli ke PO Box 212 Jakarta Pusat 10000 untuk
+   diverifikasi terhadap berkas elektronik; Kepaniteraan yang
+   menyampaikan salinan permohonan kepada termohon. Jalur
+   melalui pengadilan tingkat pertama dapat menambah komponen
+   panjar setempat. PP 5/2019 Pasal 3 ayat (1) mengenakan
+   tarif PNBP Rp0,00 bagi masyarakat tidak mampu — relevan
+   dinilai untuk pemohon konsumen perorangan. Tarif lama
+   Rp50.000 pada sebagian halaman pengadilan tingkat pertama
+   adalah tarif PP 53/2008 yang sudah dicabut dan tidak
+   dipakai.
 
 Yang **belum** terverifikasi dan tidak dijadikan dalil: hasil
 akhir proses KPPU atas dugaan kartel suku bunga (dossier hanya
 memakai siaran pers OJK 20 Mei 2025 sebagai bukti pengakuan
-riwayat penetapan AFPI); jumlah rangkap salinan dan nominal
-biaya pendaftaran yang berlaku saat ini; alamat resmi termohon
-untuk keperluan panggilan (diisi dari kop resmi OJK pada saat
-pengajuan).
+riwayat penetapan AFPI); redaksi diktum persis putusan
+preseden (lihat butir 3); dan alamat panggilan termohon diisi
+dari halaman kontak resmi OJK — Gedung Soemitro
+Djojohadikusumo, Jalan Lapangan Banteng Timur No. 2–4,
+Jakarta Pusat 10710, dicek 6 Desember 2026 — yang tetap wajib
+dikonfirmasi ulang pada saat pengajuan.
 
 ---
 
@@ -164,13 +272,17 @@ melawan:
 **TERMOHON**
 
 **Dewan Komisioner Otoritas Jasa Keuangan**, berkedudukan di
-[ALAMAT KANTOR PUSAT OJK SESUAI KOP RESMI], sebagai pembentuk
-Peraturan Otoritas Jasa Keuangan Nomor 40 Tahun 2024;
-dan, sepanjang menyangkut Surat Edaran Otoritas Jasa Keuangan
-Nomor 19/SEOJK.06/2025, **Kepala Eksekutif Pengawas Lembaga
-Pembiayaan, Perusahaan Modal Ventura, Lembaga Keuangan Mikro,
-dan Lembaga Jasa Keuangan Lainnya Otoritas Jasa Keuangan**
-selaku pejabat penandatangan surat edaran dimaksud.
+Gedung Soemitro Djojohadikusumo, Jalan Lapangan Banteng Timur
+No. 2–4, Jakarta Pusat 10710 [alamat dari halaman kontak
+resmi OJK, dicek 6 Desember 2026; konfirmasi ulang saat
+pengajuan], sebagai pembentuk Peraturan Otoritas Jasa
+Keuangan Nomor 40 Tahun 2024; dan, sepanjang menyangkut Surat
+Edaran Otoritas Jasa Keuangan Nomor 19/SEOJK.06/2025, **Kepala
+Eksekutif Pengawas Lembaga Pembiayaan, Perusahaan Modal
+Ventura, Lembaga Keuangan Mikro, dan Lembaga Jasa Keuangan
+Lainnya Otoritas Jasa Keuangan** (pejabat penandatangan
+SEOJK: Agusman) selaku pejabat penandatangan surat edaran
+dimaksud.
 
 Para Pemohon mengajukan permohonan keberatan hak uji materiil
 terhadap Pasal 140 ayat (3) Peraturan Otoritas Jasa Keuangan
@@ -283,11 +395,14 @@ dari delegasi tersebut, dengan dalil-dalil sebagai berikut.
     POJK 40/2024 dikenai sanksi administratif oleh Termohon.
     Muatan yang bersifat mengatur demikian dapat menjadi objek
     hak uji materiil sekalipun dituangkan dalam format surat
-    edaran, sebagaimana Putusan MA Nomor 04 P/HUM/2008, Nomor
-    23 P/HUM/2009, dan Nomor 03 P/HUM/2010, serta Putusan MA
-    Nomor 37 P/HUM/2008 yang menegaskan norma umum dalam
-    format keputusan adalah objek hak uji materiil, bukan
-    objek peradilan tata usaha negara.
+    edaran, sebagaimana Putusan MA Nomor 23 P/HUM/2009 dan
+    Nomor 03 P/HUM/2010 yang mengabulkan pengujian surat
+    edaran bermuatan mengatur, Putusan MA Nomor 04 P/HUM/2008
+    yang memeriksa pokok perkara pengujian surat edaran tanpa
+    menyatakan surat edaran bukan objek hak uji materiil,
+    serta Putusan MA Nomor 37 P/HUM/2008 yang menegaskan norma
+    umum dalam format keputusan adalah objek hak uji materiil,
+    bukan objek peradilan tata usaha negara.
 
 ### IV. Batu uji
 
@@ -441,17 +556,29 @@ dari delegasi tersebut, dengan dalil-dalil sebagai berikut.
        Bagian XIV dipersoalkan sebagai norma pelaksana yang
        secara materiil mengatur dan mengikat umum serta
        ditegakkan dengan sanksi POJK. Mahkamah Agung pernah
-       menerima dan mengabulkan pengujian surat edaran yang
-       bermuatan mengatur (Putusan Nomor 04 P/HUM/2008,
-       23 P/HUM/2009, 03 P/HUM/2010) dan norma umum berformat
-       keputusan (37 P/HUM/2008). Preseden penolakan berbeda
-       sifatnya: Instruksi Presiden Nomor 8 Tahun 2002 dan
-       SEMA Nomor 8 Tahun 2005 serta SEMA Nomor 7 Tahun 2014
-       adalah edaran internal atau kebijakan tanpa muatan
-       harga yang mengikat masyarakat dan tanpa sanksi
-       peraturan induk; Bagian XIV sebaliknya menentukan
-       kewajiban bayar publik dan ditegakkan melalui sanksi
-       administratif POJK.
+       mengabulkan pengujian surat edaran yang bermuatan
+       mengatur (Putusan Nomor 23 P/HUM/2009, yang mendudukkan
+       surat edaran sebagai bentuk perundang-undangan yang sah
+       berdasarkan Penjelasan Pasal 7 UU 10/2004, dan Putusan
+       Nomor 03 P/HUM/2010), memeriksa pokok perkara pengujian
+       surat edaran tanpa menyatakan surat edaran bukan objek
+       HUM (Putusan Nomor 04 P/HUM/2008, yang menolak
+       permohonan pada substansi dan bukan pada objek), serta
+       menerima norma umum berformat keputusan sebagai objek
+       HUM (Putusan Nomor 37 P/HUM/2008). Para Pemohon
+       menyadari terdapat garis penolakan terhadap aturan
+       kebijakan murni; preseden penolakan itu berbeda
+       sifatnya: Instruksi Presiden Nomor 8 Tahun 2002 adalah
+       kebijakan pelaksanaan perjanjian, sedangkan SEMA Nomor
+       8 Tahun 2005 dan SEMA Nomor 7 Tahun 2014 adalah petunjuk
+       teknis internal peradilan — ketiganya tanpa delegasi
+       peraturan induk, tanpa muatan harga yang mengikat
+       masyarakat, dan tanpa sanksi peraturan induk. Bagian XIV
+       sebaliknya diterbitkan atas delegasi Pasal 140 ayat (3)
+       POJK, menentukan kewajiban bayar publik, dan ditegakkan
+       melalui sanksi administratif POJK, sehingga memenuhi
+       kriteria norma berdaya ikat keluar secara umum yang
+       menjadi pembeda dalam praktik Mahkamah Agung.
 
 ### VI. Petitum
 
@@ -516,9 +643,18 @@ putusan yang seadil-adilnya (*ex aequo et bono*).
   8, dan Lampiran II angka 198–214.
 - **P-10** UU 21/2011 Pasal 8 dan UU 4/2023 (ketentuan
   delegasi LPBBTI).
-- **P-11** Putusan MA Nomor 23 P/HUM/2009.
+- **P-11** Putusan MA Nomor 23 P/HUM/2009 (salinan dari
+  inventaris Laporan Penelitian Puslitbang MA 2013 dan
+  Siaran Pers Kementerian ESDM 8 Januari 2010; halaman
+  putusan tidak ditemukan di Direktori Putusan MA pada
+  penelusuran 6 Desember 2026).
 - **P-12** Putusan MA Nomor 04 P/HUM/2008 dan Nomor
-  03 P/HUM/2010.
+  03 P/HUM/2010 (salinan dari inventaris Puslitbang MA 2013
+  dan *Pedoman Legal Drafting* Jamdatun Kejaksaan Agung
+  2020; status Direktori Putusan sama dengan P-11). Bila
+  majelis memerlukan teks lengkap berredaksi diktum, salinan
+  resmi diminta ke Kepaniteraan MA/PPID MA sebelum
+  pendaftaran.
 - **P-13** Akta pendirian, anggaran dasar, dan SK pengesahan
   Pemohon II *(bila skenario gabungan)*.
 - **P-14** Surat Kuasa Khusus dan kartu tanda advokat kuasa
@@ -619,40 +755,58 @@ objek ini.
       bertentangan dan/atau pembentukan tidak memenuhi
       ketentuan), dan hal-hal yang diminta untuk diputus
       (Pasal 31A ayat (3) UU MA; Perma 1/2011 Pasal 2 ayat (3)).
-- [ ] Salinan permohonan rangkap sesuai keperluan —
-      konfirmasikan jumlah rangkap (asli dan salinan untuk
-      termohon serta majelis) dan kebutuhan berkas elektronik
-      (PDF) ke Kepaniteraan MA atau kepaniteraan Pengadilan
-      Negeri sebelum berangkat.
+- [ ] Berkas elektronik e-HUM dan berkas asli: unggah surat
+      permohonan (PDF dan RTF), identitas, surat kuasa
+      khusus/KTA/berita acara sumpah advokat bila dikuasakan,
+      bukti berbea meterai, dan daftar bukti (PDF) melalui
+      e-HUM Kepaniteraan MA; kirimkan berkas asli ke PO Box
+      212 Jakarta Pusat 10000 untuk diverifikasi terhadap
+      berkas elektronik (Keputusan Panitera MA Nomor
+      872/PAN/HK2/SK/VIII/2025). Perma 1/2011 Pasal 2 ayat (3)
+      hanya mensyaratkan rangkap sesuai keperluan tanpa
+      jumlah numerik; Kepaniteraan menyampaikan salinan
+      permohonan kepada termohon.
 - [ ] Bukti P-1 sampai dengan P-14 sebagaimana daftar bukti;
-      salinan peraturan diambil dari Lembaran Negara/JDIH OJK
-      dan Direktori Putusan MA, bukan dari cermin pihak ketiga.
+      salinan POJK/SEOJK diambil dari dokumen resmi OJK
+      (halaman regulasi dan abstrak resmi ber-Lembaran Negara
+      53/OJK); salinan putusan preseden dari inventaris
+      Puslitbang MA 2013 dan publikasi resmi terkait, karena
+      Direktori Putusan MA tidak memuat keenam putusan
+      preseden pada penelusuran 6 Desember 2026.
 - [ ] Surat Kuasa Khusus bermeterai cukup beserta kartu tanda
       advokat dan berita acara sumpah kuasa hukum, bila
       dikuasakan (UU 18/2003 tentang Advokat).
 - [ ] Dokumen identitas dan kedudukan pemohon: KTP Pemohon I;
       akta, anggaran dasar, SK pengesahan, dan surat tugas
       pengurus Pemohon II bila skenario gabungan.
-- [ ] Biaya permohonan — dibayar saat pendaftaran; nominal
-      mengikuti ketentuan yang berlaku dan wajib dikonfirmasi
-      ke kepaniteraan (Perma 1/2011 Pasal 2 ayat (4) tidak
-      mencantumkan nominal).
+- [ ] Biaya permohonan Rp1.200.000 dibayar saat pendaftaran
+      melalui rekening virtual Kepaniteraan MA: biaya proses
+      Rp1.000.000 (Perma 3/2012 Pasal 2 ayat (1) huruf g) dan
+      PNBP pendaftaran Rp200.000 (PP 5/2019 Lampiran III.D
+      angka 1). Nilai tarif pada PP 5/2019 Pasal 3 ayat (1)
+      bagi masyarakat tidak mampu (Rp0,00) untuk pemohon
+      perorangan; jalur Pengadilan Negeri dapat menambah
+      panjar setempat.
 - [ ] Alamat korespondensi dan alamat elektronik untuk
       pemberitahuan putusan.
 
 ### 3.2 Langkah pendaftaran dan pemeriksaan
 
 1. **Pilih jalur pendaftaran.** (a) Langsung ke Mahkamah
-   Agung: didaftarkan di Kepaniteraan MA dan dibukukan dalam
-   register tersendiri berkode ……P/HUM/Th……. (b) Melalui
-   Pengadilan Negeri yang membawahi wilayah hukum tempat
-   kedudukan pemohon: didaftarkan di kepaniteraan Pengadilan
-   Negeri dengan kode register P/HUM dan tanda terima;
-   panitera Pengadilan Negeri mengirimkan permohonan kepada
-   Mahkamah Agung pada hari berikutnya setelah pendaftaran,
-   dan proses selanjutnya ditangani Mahkamah Agung.
-2. **Bayar biaya permohonan** pada saat pendaftaran dan simpan
-   tanda terima/bukti pembayaran.
+   Agung melalui **e-HUM** Kepaniteraan MA (berlaku sejak
+   19 Agustus 2025): unggah berkas elektronik, bayar biaya,
+   lalu kirimkan berkas asli ke PO Box 212 Jakarta Pusat
+   10000; permohonan dibukukan dalam register tersendiri
+   berkode ……P/HUM/Th……. (b) Melalui Pengadilan Negeri yang
+   membawahi wilayah hukum tempat kedudukan pemohon:
+   didaftarkan di kepaniteraan Pengadilan Negeri dengan kode
+   register P/HUM dan tanda terima; panitera Pengadilan
+   Negeri mengirimkan permohonan kepada Mahkamah Agung pada
+   hari berikutnya setelah pendaftaran, dan proses
+   selanjutnya ditangani Mahkamah Agung.
+2. **Bayar biaya permohonan Rp1.200.000** pada saat
+   pendaftaran (biaya proses Rp1.000.000 dan PNBP Rp200.000)
+   dan simpan tanda terima/bukti pembayaran.
 3. **Pemeriksaan kelengkapan berkas** oleh Panitera MA; bila
    ada kekurangan, panitera dapat meminta kelengkapan kepada
    pemohon atau kuasanya — siapkan salinan elektronik agar
@@ -684,47 +838,99 @@ objek ini.
 
 ## 4. Bahan yang masih kurang sebelum pengajuan nyata
 
+Terpenuhi pada pelengkapan bahan meja 6 Desember 2026:
+
+- Salinan resmi POJK 40/2024 untuk Bukti P-4: Lembaran Negara
+  2024 Nomor 53/OJK (TLN 121/OJK), ditetapkan 24 Desember
+  2024, dari abstrak dan halaman regulasi resmi OJK (butir
+  0.1); salinan resmi SEOJK 19/SEOJK.06/2025 beserta pejabat
+  penandatangannya, Agusman (butir 0.2).
+- Konfirmasi administratif: biaya pendaftaran Rp1.200.000
+  (Perma 3/2012 dan PP 5/2019) dan mekanisme e-HUM
+  menggantikan ketentuan rangkap numerik (butir 0.4 dan
+  bagian 3). Konfirmasi ulang tarif dan tata cara pada saat
+  pendaftaran tetap dilakukan pemohon/kuasanya.
+- Penegasan identitas termohon: alamat resmi OJK terisi pada
+  draf permohonan dari halaman kontak resmi OJK, dan
+  penyebutan pejabat penandatangan SEOJK dilengkapi nama
+  Agusman.
+- Preseden MA ditelusuri sampai sumber resmi yang tersedia:
+  amar, tanggal, dan para pihak 23 P/HUM/2009, 37 P/HUM/2008,
+  04 P/HUM/2008, dan 03 P/HUM/2010 terkonfirmasi publikasi
+  resmi (Puslitbang MA 2013, Kepaniteraan MA, Jamdatun
+  Kejaksaan Agung, Kementerian ESDM), termasuk koreksi bahwa
+  04 P/HUM/2008 menolak permohonan (butir 0.3).
+
+Yang benar-benar masih kurang:
+
 1. Pemohon nyata yang bersedia dan dokumen kerugiannya
    (Skenario A/C): perjanjian pendanaan sesudah 31 Juli 2025,
    bukti pencairan, tagihan, dan pembayaran.
-2. Salinan resmi putusan preseden (04 P/HUM/2008, 23 P/HUM/2009,
-   03 P/HUM/2010, 37 P/HUM/2008) dari Direktori Putusan MA
-   untuk Bukti P-11 dan P-12; paket ini baru mengonfirmasi
-   nomor dan pokoknya dari sumber sekunder yang konsisten.
-3. Salinan POJK 40/2024 dari Lembaran Negara/JDIH OJK untuk
-   Bukti P-4 (teks Pasal 140, 227, 235–237 sudah terverifikasi
-   isinya pada penyusunan paket ini).
-4. Konfirmasi administratif ke Kepaniteraan MA/Pengadilan
-   Negeri: nominal biaya permohonan, jumlah rangkap salinan,
-   dan format berkas elektronik yang diterima.
-5. Penegasan identitas termohon: alamat resmi OJK dan
-   penyebutan pejabat penandatangan SEOJK 19/2025 dalam
-   permohonan (Dewan Komisioner untuk POJK; Kepala Eksekutif
-   Pengawas PVML untuk SEOJK).
-6. Keputusan pemohon atas petitum peralihan (angka 5 petitum):
+2. Teks lengkap berredaksi diktum putusan preseden untuk
+   Bukti P-11 dan P-12. Direktori Putusan MA tidak memuat
+   keenam putusan pada penelusuran 6 Desember 2026 (kueri
+   register dicatat pada butir 0.3), sehingga salinan bukti
+   sementara bertumpu inventaris Puslitbang MA 2013 dan
+   publikasi resmi terkait; salinan resmi teks lengkap
+   diminta ke Kepaniteraan MA/PPID MA sebelum pendaftaran
+   bila majelis memerlukannya. Tanggal dan amar 05 P/HUM/2007
+   serta tanggal 06 G/HUM/2003 belum terverifikasi resmi dan
+   tidak dikutip sebagai fakta.
+3. Keputusan pemohon atas petitum peralihan (angka 5 petitum):
    rumusan "tetap berlaku sebagai pedoman pengawasan" adalah
    usulan agar perlindungan konsumen tidak terputus; majelis
    dapat menilai ketentuan peralihan berada di luar amar
    lazim putusan HUM, sehingga kuasa hukum perlu menyiapkan
    rumusan subsidair.
-7. Keterangan ahli tertulis (opsional tetapi dianjurkan):
+4. Keterangan ahli tertulis (opsional tetapi dianjurkan):
    ahli hukum perundang-undangan mengenai delegasi dan
    kedudukan surat edaran, disiapkan sebelum pendaftaran
    karena pemeriksaan HUM bertumpu pada berkas.
-8. Penilaian risiko pascaputusan: skenario bila batas gugur
+5. Penilaian risiko pascaputusan: skenario bila batas gugur
    tanpa pengganti (mitigasi petitum peralihan), dan rencana
    pemantauan penetapan POJK pengganti dalam tenggat 90 hari.
 
 ## 5. Sumber verifikasi paket ini
 
+Seluruh sumber di bawah dicek 6 Desember 2026.
+
 - POJK 40 Tahun 2024, halaman regulasi OJK:
   https://ojk.go.id/id/regulasi/Pages/POJK-40-Tahun-2024-Layanan-Pendanaan-Bersama-Berbasis-Teknologi-Informasi.aspx
-- SEOJK 19/SEOJK.06/2025, naskah resmi OJK:
+- POJK 40 Tahun 2024, abstrak resmi OJK (LN 2024 Nomor
+  53/OJK, TLN Nomor 121/OJK):
+  https://ojk.go.id/id/regulasi/Documents/Pages/POJK-40-Tahun-2024-Layanan-Pendanaan-Bersama-Berbasis-Teknologi-Informasi/Abstrak%20POJK%2040%20Tahun%202024%20Layanan%20Pendanaan%20Bersama%20Berbasis%20Teknologi%20Informasi.pdf
+- SEOJK 19/SEOJK.06/2025, halaman regulasi dan naskah resmi
+  OJK:
+  https://ojk.go.id/id/regulasi/Pages/SEOJK-19-SEOJK06-2025-Penyelenggaraan-LPBBTI.aspx
   https://www.ojk.go.id/id/regulasi/Documents/Pages/SEOJK-19-SEOJK06-2025-Penyelenggaraan-LPBBTI/SEOJK%2019-SEOJK06-2025%20Penyelenggaraan%20Layanan%20Pendanaan%20Bersama%20Berbasis%20Teknologi%20Informasi.pdf
 - Siaran Pers OJK SP 76/OJK/GKPB/V/2025:
   https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Pengaturan-Bunga-Pinjaman-Daring-untuk-Lindungi-Konsumen.aspx
+- Alamat resmi OJK, halaman kontak OJK:
+  https://Ojk.Go.Id/en/Contact.aspx
 - Prosedur hak uji materiil, Kepaniteraan MA:
   https://kepaniteraan.mahkamahagung.go.id/id/prosedur-berperkara/hak-uji-materiil-ppu?view=article&
+- Biaya: Perma 3/2012 Pasal 2 ayat (1) huruf g (JDIH Komisi
+  Yudisial):
+  https://jdih.komisiyudisial.go.id/storage/produk_hukum/qRBXHHu8GXt9Dw4CKunnLPCr3wb0bU5GjYev483e.pdf
+  PP 5/2019 Lampiran III.D angka 1 (JDIH Kemenkeu):
+  https://jdih.kemenkeu.go.id/dok/pp-5-tahun-2019/overview
+  Keputusan Panitera MA Nomor 872/PAN/HK2/SK/VIII/2025 dan
+  e-HUM:
+  http://kepaniteraan.mahkamahagung.go.id/872_PAN_HK2_SK_2025.pdf
+  https://kepaniteraan.mahkamahagung.go.id/e-hum/
+- Preseden MA: Laporan Penelitian Puslitbang MA 2013
+  (inventaris 58 putusan HUM; diakses melalui cermin Scribd,
+  PDF asli mahkamahagung.go.id tidak ditemukan):
+  https://id.scribd.com/document/402899791/Kewenangan-Uji-Materil-Peraturan-Perundang-Undangan-Dibawah-Undang-Undang-pdf
+  Siaran Pers Kementerian ESDM 8 Januari 2010 (23 P/HUM/2009):
+  https://www.esdm.go.id/id/media-center/news-archives/iup-untuk-mineral-logam-dan-batubara-yang-terbit-tanpa-proses-lelang-melanggar-undang-undang
+  Berita Kepaniteraan MA (37 P/HUM/2008 dan tenggat):
+  https://kepaniteraan.mahkamahagung.go.id/id/registry-news/164-ma-ubah-tenggat-waktu-pengajuan-permohonan-hak-uji-materiil
+  *Pedoman Legal Drafting* Jamdatun Kejaksaan Agung 2020
+  (kutipan pertimbangan 03 P/HUM/2010 dan 37 P/HUM/2008):
+  https://fliphtml5.com/ioqxm/yldy/Pedoman_Legal_Drafting/
+  Jurnal Yudisial Komisi Yudisial (23 P/HUM/2009):
+  https://jurnal.komisiyudisial.go.id/jy/en/article/view/117
 - Dossier dasar: `dossier-pinjol-batas-manfaat-ekonomi.md`;
   program: `riset/program-kajian-celah-uji-materiil.md`.
 

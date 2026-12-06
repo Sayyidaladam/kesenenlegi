@@ -38,4 +38,17 @@ Wawancara Docassemble v0.1 adalah **draf yang belum diuji di server Docassemble*
 
 Lisensi ganda: **kode di bawah MIT**, **konten & data di bawah CC BY 4.0** — lihat berkas `LICENSE`. Materi pihak ketiga (bila kelak ada) tetap pada ketentuan masing-masing.
 
+## Pemeriksaan lokal
+
+Jalankan pemeriksa berkas yang sama dengan CI:
+
+```bash
+pip install pyyaml
+python3 scripts/check_files.py
+```
+
+Pemeriksa memvalidasi berkas wajib, LICENSE, glosarium CSV, tautan relatif,
+dan struktur wawancara Docassemble. Tanpa PyYAML, pemeriksaan YAML mendalam
+dilewati dengan peringatan.
+
 © 2026 Ahmad Sayyid Al Adam

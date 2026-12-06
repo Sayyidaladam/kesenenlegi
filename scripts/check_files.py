@@ -25,7 +25,9 @@ INTERVIEWS = [
 ]
 
 for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
-            "glosarium/glosarium-legal-tech.csv", "docs/index.html",
+            "glosarium/glosarium-legal-tech.csv",
+            "taksonomi/taksonomi-masalah-hukum.csv",
+            "taksonomi/README.md", "docs/index.html",
             ".github/workflows/validate.yml"] + INTERVIEWS:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")
@@ -151,6 +153,73 @@ for rel in INTERVIEWS:
     for v in checkbox_vars:
         if re.search(r"\$\{\s*" + re.escape(v) + r"\s*\}", text):
             errors.append(f"{rel}: variabel checkboxes dicetak mentah: ${{ {v} }}")
+
+# --- Taksonomi masalah hukum ---
+taxonomy_path = ROOT / "taksonomi" / "taksonomi-masalah-hukum.csv"
+taxonomy_l1_labels = []
+if taxonomy_path.is_file():
+    with taxonomy_path.open(encoding="utf-8") as fh:
+        trows = list(csv.reader(fh))
+    expected_header = ["kode", "level", "kode_induk", "label_id", "label_en",
+                       "definisi_id", "kata_kunci", "forum_utama",
+                       "contoh_masalah", "rujukan"]
+    if not trows or trows[0] != expected_header:
+        errors.append("taksonomi: header tidak sesuai skema")
+        trows = [expected_header]
+    by_code = {}
+    children = {}
+    for i, row in enumerate(trows[1:], start=2):
+        if len(row) != len(expected_header):
+            errors.append(f"taksonomi baris {i}: harus {len(expected_header)} kolom")
+            continue
+        kode, level, induk, label_id = row[0].strip(), row[1].strip(), row[2].strip(), row[3].strip()
+        if kode in by_code:
+            errors.append(f"taksonomi baris {i}: kode duplikat: {kode}")
+        by_code[kode] = row
+        children.setdefault(induk, []).append(kode)
+        segments = kode.split("-")
+        if level not in ("1", "2", "3") or len(segments) != int(level) or not re.match(r"^[A-Z]{3,4}$", segments[0]):
+            errors.append(f"taksonomi baris {i}: kode/level tidak konsisten: {kode} level {level}")
+        if level == "1":
+            taxonomy_l1_labels.append(label_id)
+            if induk:
+                errors.append(f"taksonomi baris {i}: level 1 tidak boleh punya kode_induk")
+        else:
+            if induk not in by_code and induk not in [r[0] for r in trows[1:]]:
+                errors.append(f"taksonomi baris {i}: kode_induk tidak ditemukan: {induk}")
+            if not kode.startswith(induk + "-"):
+                errors.append(f"taksonomi baris {i}: kode {kode} tidak diawali induk {induk}")
+        if not label_id or not row[5].strip():
+            errors.append(f"taksonomi baris {i}: label_id/definisi_id kosong")
+        if level == "3":
+            keywords = [k.strip() for k in row[6].split(";") if k.strip()]
+            if len(keywords) < 2:
+                errors.append(f"taksonomi baris {i}: sub-isu harus punya minimal 2 kata kunci")
+            if not row[7].strip() or not row[8].strip() or not row[9].strip():
+                errors.append(f"taksonomi baris {i}: forum_utama/contoh_masalah/rujukan kosong")
+    for kode, row in by_code.items():
+        if row[1].strip() == "1" and len(children.get(kode, [])) < 2:
+            errors.append(f"taksonomi: bidang {kode} harus punya minimal 2 kategori")
+        if row[1].strip() == "2" and not children.get(kode):
+            errors.append(f"taksonomi: kategori {kode} harus punya minimal 1 sub-isu")
+
+# --- Kategori intake harus sama dengan bidang taksonomi ---
+if yaml is not None and taxonomy_l1_labels:
+    intake_path = ROOT / "docassemble" / "intake-bantuan-hukum.yml"
+    if intake_path.is_file():
+        try:
+            intake_docs = list(yaml.safe_load_all(intake_path.read_text(encoding="utf-8")))
+        except yaml.YAMLError:
+            intake_docs = []
+        choices = None
+        for d in intake_docs:
+            if not isinstance(d, dict):
+                continue
+            for f in d.get("fields") or []:
+                if isinstance(f, dict) and f.get("Kategori masalah") == "kategori_masalah":
+                    choices = f.get("choices")
+        if choices != taxonomy_l1_labels + ["Lainnya"]:
+            errors.append("intake: pilihan Kategori masalah tidak sama dengan bidang taksonomi + Lainnya")
 
 for w in warnings:
     print("PERINGATAN:", w)

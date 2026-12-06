@@ -1,48 +1,45 @@
 """Uji hold-out kata kunci taksonomi.
 
 Menjalankan korpus hold-out (kasus nyata yang tidak dipakai menyusun
-kata kunci) terhadap taksonomi/taksonomi-masalah-hukum.csv memakai
-algoritma acuan lab di taksonomi/issue_spotting.py (pencocokan frasa
-berbatas kata, frasa terpanjang menang, multi-label, prioritas
-penyalahgunaan identitas). Bidang sub-isu teratas adalah prediksi;
-sub-isu lain yang ikut cocok dicatat sebagai kandidat multi-label.
+kata kunci) terhadap pengklasifikasi acuan lab
+(``taksonomi/issue_spotting.py`` melalui ``pengklasifikasi.py``).
+Bidang dengan skor tertinggi adalah prediksi.
 
 Aturan hold-out: jangan mengubah kata kunci berdasarkan kegagalan di
 sini lalu mengklaim hasil yang sama sebagai validasi. Perbaikan kata
 kunci memerlukan korpus hold-out baru.
 
-Catatan v0.2 (5 Desember 2026): taksonomi berubah sesudah korpus ini
-dibekukan karena peninjauan AI putaran 1 yang independen dari korpus
-ini (lihat riset/validasi-ai.md). Hasil uji di bawah karenanya
-mengukur generalisasi v0.2; kegagalan yang tersisa adalah temuan
-untuk putaran berikutnya dan memerlukan korpus hold-out baru sebelum
-diklaim sebagai validasi.
+Catatan v0.2 (5 Desember 2026): taksonomi berubah sesudah korpus v1
+dan v2 dibekukan, karena peninjauan AI putaran 1 yang independen dari
+kedua korpus itu (lihat riset/validasi-ai.md). Hasil uji terhadap
+korpus lama karenanya mengukur generalisasi v0.2; kegagalan yang
+tersisa adalah temuan untuk putaran berikutnya dan memerlukan korpus
+hold-out baru (v3) sebelum diklaim sebagai validasi.
+
+Pemakaian: python3 tests/taksonomi/uji_holdout.py [korpus.json]
 """
 import json
 import sys
 from pathlib import Path
 
-AKAR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(AKAR / "taksonomi"))
-from issue_spotting import muat_subisu, peringkat  # noqa: E402
-
-KORPUS = Path(__file__).with_name("korpus_holdout.json")
+sys.path.insert(0, str(Path(__file__).parent))
+from pengklasifikasi import muat_kata_kunci, prediksi
 
 
 def main():
-    subisu = muat_subisu()
-    korpus = json.loads(KORPUS.read_text(encoding="utf-8"))
+    bidang, kata = muat_kata_kunci()
+    berkas = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("korpus_holdout.json")
+    korpus = json.loads(berkas.read_text(encoding="utf-8"))
     lulus = 0
     for kasus in korpus["kasus"]:
-        hasil = peringkat(kasus["teks"], subisu)
-        teratas = hasil[0][0] if hasil else None
-        pred = teratas.split("-")[0] if teratas else None
+        pred, skor, cocok, pemenang = prediksi(kasus["teks"], kata)
         ok = pred == kasus["bidang"]
         lulus += ok
-        kandidat = [(k, f) for k, f in hasil[:3]]
+        seri = " SERI:" + ",".join(pemenang) if len(pemenang) > 1 else ""
         print(
-            f'{kasus["id"]} harap {kasus["bidang"]} prediksi {pred} '
-            f'({"SESUAI" if ok else "TIDAK SESUAI"}) kandidat={kandidat}'
+            f'{kasus["id"]} harap {kasus["bidang"]} ({bidang[kasus["bidang"]]}) '
+            f'prediksi {pred} skor {skor:.1f} {"SESUAI" if ok else "TIDAK SESUAI"}{seri} '
+            f'cocok={[c[0] for c in cocok]}'
         )
     total = len(korpus["kasus"])
     print(f"TOTAL {lulus}/{total}")

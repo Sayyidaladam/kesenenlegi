@@ -67,14 +67,51 @@ mengikuti pola hold-out taksonomi v3.
   hasil adalah alat bantu deteksi untuk diverifikasi manusia
   terhadap teks resmi, bukan penetapan otomatis.
 
-## Perbaikan putaran berikutnya (belum dikerjakan)
+## Perbaikan putaran 2 dan hold-out v2 (6 Desember 2026)
 
-1. Tambahkan ambang skor dan margin klarifikasi pada keluaran
-   pencarian (pola pencocok taksonomi): di bawah ambang, hasil
-   ditandai "mungkin di luar korpus".
-2. Perkaya `frasa_kunci` bahasa warga untuk radd (KHI-193),
-   denda dari nilai pendanaan (SEOJK-19-2025-XIV), dan koreksi
-   SLIK sesudah lunas (POJK-18-2017-22-26) — lalu ukur dengan
-   hold-out v2 yang baru, bukan korpus ini.
-3. Pertimbangkan skor hibrida kata kunci seperti taksonomi untuk
-   kueri faktual pendek.
+Perbaikan yang dikerjakan: skor hibrida 0,85 semantik + 0,15
+tumpang-tindih kata kunci; ambang skor 0,42 menandai kueri yang
+mungkin di luar korpus; margin di bawah 0,05 menandai peringkat
+yang perlu klarifikasi; pengayaan `frasa_kunci` bahasa warga pada
+KHI-193 (radd), SEOJK-19-2025-XIV (denda), dan
+POJK-18-2017-22-26 (SLIK sesudah lunas). Korpus v1 sesudah
+perbaikan berstatus data penyesuaian (tepat-1 11/16, tiga teratas
+15/16) — bukan bukti perbaikan independen.
+
+Hold-out v2 (`tests/otak/korpus_holdout_kueri_v2.json`, 20 kueri
+baru dibekukan sesudah perbaikan dan sebelum dijalankan):
+
+**Tepat-1: 7/16 (44%). Tiga teratas: 11/16 (69%).**
+Penanda luar korpus benar pada 2 dari 4 kueri luar korpus.
+
+Pembacaan jujur:
+
+- Perbaikan yang ditargetkan menggeneralisasi sebagian: radd
+  (V02 tepat-1), SLIK sesudah lunas (V08 tepat-1), dan bunga
+  harian (V09 tepat-1) kini ditemukan; denda (V07) masuk tiga
+  teratas.
+- Tetapi tepat-1 keseluruhan **turun** dari v1. Kegagalan baru
+  berpola: dokumen KHI-186 (anak luar kawin) menarik kueri waris
+  berunsur anak/perempuan/meninggal (V01 cucu perempuan, V03 anak
+  angkat); pasal transisi UU-27-2026-310 mengalahkan pasal PKWT
+  (V12); konsep pekerja platform mengalahkan pasal alih daya
+  (V16); kueri data KTP (V10) berhenti di pasal perbaikan data,
+  bukan dasar pemrosesan.
+- Penanda luar korpus gagal pada tilang elektronik (skor 0,519,
+  didorong tumpang-tindih kata) dan perundungan anak (0,461,
+  ditarik UUD 28B ayat (2) hak anak yang memang berdekatan).
+- Kesimpulan tetap: pencarian otak adalah alat bantu deteksi
+  untuk diverifikasi manusia; tepat-1 44% pada kueri independen
+  menegaskan ia tidak boleh menetapkan pasal atau temuan secara
+  otomatis.
+
+Perbaikan putaran berikutnya (belum dikerjakan):
+
+1. Batasi dorongan kata kunci pada pencocokan frasa
+   `frasa_kunci` utuh, bukan tumpang-tindih token bebas, agar
+   kata generik ("surat", "anak") tidak menggelembungkan skor.
+2. Perkaya dokumen konsep waris dengan pembeda eksplisit
+   (pengganti vs anak luar kawin vs anak angkat) dan pasal alih
+   daya dengan frasa "outsourcing pekerjaan penunjang".
+3. Nilai model embedding yang lebih besar, lalu ukur dengan
+   hold-out v3 baru.

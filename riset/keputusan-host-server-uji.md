@@ -66,15 +66,65 @@ per 7 November 2026; periksa ulang sebelum membayar.
   paling kecil; biaya dan ketersediaan region perlu diperiksa
   langsung ke penyedia.
 
+## Pilihan gratis (ditambahkan 5 Desember 2026 atas permintaan pengguna)
+
+### E. Oracle Cloud Always Free — Ampere A1 (gratis, dianjurkan untuk uji)
+
+- **4 OCPU ARM + RAM 24 GB + penyimpanan ±200 GB, gratis selamanya**
+  (bukan uji coba 12 bulan), cukup jauh di atas kebutuhan
+  Docassemble dan pencocok semantik.
+- Syarat: pendaftaran memerlukan kartu kredit/debit untuk verifikasi
+  identitas (otorisasi sementara ±US$1, bukan tagihan); sumber daya
+  Always Free tidak ditagih selama tetap dalam batas gratis.
+- **Region rumah permanen** dan tidak dapat diubah sesudah
+  pendaftaran: pilih Singapura (terdekat) atau Batam, Indonesia,
+  bila tersedia pada saat pendaftaran.
+- Risiko nyata: kapasitas Ampere gratis sering penuh ("out of
+  capacity") pada akun baru; jalan keluarnya mencoba domain
+  ketersediaan lain, menurunkan ukuran, atau menaikkan akun ke
+  Pay As You Go (sumber daya Always Free tetap gratis).
+- ARM64: dokumentasi Docassemble memuat bagian dukungan ARM, tetapi
+  image standar historisnya dibangun untuk amd64; bila image arm64
+  resmi untuk versi terbaru tidak tersedia, image perlu dibangun
+  sendiri di server (berjam-jam pada prosesor lambat, lebih cepat
+  di Ampere). Verifikasi langkah ini pada hari pemasangan.
+- Instance gratis yang menganggur lama dapat direklamasi Oracle;
+  server uji yang aktif dipakai tidak termasuk menganggur.
+
+### F. Laptop pengguna + Cloudflare Tunnel (gratis, cadangan)
+
+- Docassemble berjalan di Docker pada laptop/PC pengguna; Cloudflare
+  Tunnel memberi alamat HTTPS publik tanpa membuka port.
+- Gratis sepenuhnya, tetapi server hanya hidup selama laptop
+  menyala dan terhubung; cocok sebagai cadangan uji 17 Desember
+  bila kapasitas Oracle penuh, tidak cocok sebagai host demo publik.
+
+### G. Pilihan gratis yang tidak memenuhi syarat
+
+- Google Cloud e2-micro Always Free dan AWS/Azure free tier:
+  RAM ±1 GB, di bawah kebutuhan minimum 4 GB.
+- Hugging Face Spaces (Docker gratis): penyimpanan tidak persisten
+  dan ruang tidur saat tidak aktif; data sesi hilang saat restart,
+  sehingga tidak layak menjadi host yang terikat pada pendaftaran
+  kunci API konektor.
+- GitHub Codespaces: kuota jam terbatas dan bersifat lingkungan
+  pengembangan, bukan server publik persisten.
+
+Domain untuk pilihan gratis: sub-domain gratis DuckDNS cukup untuk
+uji server; domain lab berbayar (misalnya `kesenenlegi.id`) tetap
+dianjurkan sebelum demo publik.
+
 ## Rekomendasi
 
-**Pilihan A, Biznet Gio NEO Lite MM 8.4 (RAM 8 GB,
-Rp269.000/bulan)** dengan domain lab sendiri. Alasannya: memenuhi
-kebutuhan Docassemble dengan ruang lega untuk pencocok semantik,
-data berada di Indonesia, biaya setara dua kali makan siang per
-bulan, dan server yang sama dapat menjadi host demo publik Kesenen
-Legi sesudah uji lulus. Bila anggaran harus ditekan, MS 4.2
-(Rp139.000/bulan) cukup untuk uji server semata.
+**Untuk uji server 17 Desember 2026: Pilihan E, Oracle Cloud Always
+Free Ampere A1** (gratis), dengan Pilihan F sebagai cadangan bila
+kapasitas penuh. **Untuk demo publik dan pemakaian berkelanjutan
+sesudah uji lulus: Pilihan A, Biznet Gio NEO Lite MM 8.4 (RAM 8 GB,
+Rp269.000/bulan)** dengan domain lab sendiri, karena data berada di
+Indonesia dan layanannya tidak bergantung pada kebijakan tingkat
+gratis pihak ketiga. Perpindahan dari Oracle ke VPS berbayar cukup
+dengan memindahkan volume cadangan Docassemble dan mengarahkan DNS;
+kunci API konektor perlu didaftarkan ulang untuk host baru.
 
 Domain: daftarkan satu domain lab (misalnya `kesenenlegi.id` bila
 tersedia) dan pakai sub-domain `uji.kesenenlegi.id` untuk server

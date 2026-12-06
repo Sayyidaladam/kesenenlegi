@@ -8,12 +8,11 @@ metadata:
     Bagian dari Lab Legal Tech — https://github.com/Sayyidaladam/legal-tech-lab
   authors:
     - name: Ahmad Sayyid Al Adam
-  revision_date: 2026-12-04
-  version: 0.1
+  revision_date: 2026-12-05
+  version: "0.1"
 ---
 objects:
   - pemohon: Individual
-  - lawan: Individual
 ---
 mandatory: True
 question: Intake Bantuan Hukum
@@ -37,6 +36,9 @@ fields:
     datatype: text
   - Nomor HP / WhatsApp: pemohon.no_hp
     datatype: text
+    help: |
+      Format: 08xxxxxxxxxx. Nomor ini dipakai pemberi bantuan hukum
+      untuk menghubungi Anda.
   - Pekerjaan: pemohon.pekerjaan
     datatype: text
 ---
@@ -56,7 +58,7 @@ fields:
       - Lainnya
   - Ceritakan masalahnya secara singkat: uraian_masalah
     input type: area
-  - Pihak lawan / pihak terkait (bila ada): lawan.name.full
+  - Pihak lawan / pihak terkait (bila ada): pihak_lawan
     datatype: text
     required: False
   - Seberapa mendesak masalah ini?: urgensi
@@ -80,6 +82,14 @@ fields:
   - Hasil atau keterangan tambahan: keterangan_langkah
     input type: area
     required: False
+validation code: |
+  terpilih = [k for k, v in langkah_diambil.items() if v]
+  if "Belum ada langkah apa pun" in terpilih and len(terpilih) > 1:
+      validation_error("Pilihan 'Belum ada langkah apa pun' tidak dapat digabung dengan langkah lain. Hilangkan pilihan lain, atau hilangkan pilihan tersebut.")
+---
+code: |
+  langkah_terpilih = [str(k) for k, v in langkah_diambil.items() if v]
+  langkah_teks = ", ".join(langkah_terpilih) if langkah_terpilih else "—"
 ---
 question: Harapan pemohon
 fields:
@@ -92,8 +102,9 @@ fields:
       - Belum tahu — minta arahan
 ---
 attachment:
-  name: surat-kuasa
-  filename: surat-kuasa-${ pemohon.name.full }
+  name: surat_kuasa
+  filename: surat-kuasa
+  format: pdf
   content: |
     # SURAT KUASA
 
@@ -113,10 +124,18 @@ attachment:
     termasuk melakukan musyawarah, mediasi, dan langkah hukum lain yang
     diperlukan sesuai kesepakatan tertulis terpisah.
 
+    **Pihak lawan / pihak terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
+
     Surat kuasa ini adalah draf awal hasil wawancara terpandu dan wajib
     ditinjau serta dilengkapi sebelum ditandatangani.
 
-    ${ today() }
+    Ditandatangani di ____________________, pada tanggal ${ today() }.
+
+    Pemberi Kuasa,                Penerima Kuasa,
+
+    (materai Rp10.000)            ____________________
+
+    **${ pemohon.name.full }**    (nama terang dan tanda tangan)
 ---
 mandatory: True
 question: Ringkasan permohonan Anda
@@ -125,13 +144,17 @@ subquestion: |
 
   **Kategori:** ${ kategori_masalah } — urgensi: ${ urgensi }
 
+  **Pihak lawan / terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
+
   **Uraian:** ${ uraian_masalah }
 
-  **Langkah yang sudah ditempuh:** ${ langkah_diambil }
+  **Langkah yang sudah ditempuh:** ${ langkah_teks }
 
   **Harapan:** ${ harapan }
 
   Draf surat kuasa terlampir pada halaman ini (tombol unduh di bawah).
   Bawa ringkasan dan draf ini saat bertemu pemberi bantuan hukum.
+attachment:
+  - surat_kuasa
 buttons:
   - Selesai: exit

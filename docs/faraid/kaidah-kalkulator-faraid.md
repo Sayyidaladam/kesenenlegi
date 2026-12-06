@@ -1,10 +1,10 @@
-# Kaidah Kalkulator Faraid v0.1
+# Kaidah Kalkulator Faraid v0.2
 
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(34 kasus — 22 mode Abu Hanifah dan 12 mode muqasamah Syafi'i — semuanya
-lulus terhadap implementasi referensi dan wawancara).
+(44 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, dan 10 mode
+radd/KHI — semuanya lulus terhadap implementasi referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
 > nasihat hukum dan bukan fatwa. Pembagian nyata tetap memerlukan verifikasi
@@ -22,8 +22,10 @@ Sebelum faraid dihitung, harta pewaris diselesaikan berurutan:
 
 Kalkulator menerima **harta warisan bersih** sebagai masukan; tiga tahap
 pertama ditampilkan sebagai pengingat, bukan dihitung otomatis pada v0.1.
+Pada mode KHI, wasiat wajibah (Pasal 209) diambil dari harta bersih
+setelah wasiat sukarela dan sebelum pembagian faraid.
 
-## Ahli waris dalam cakupan v0.1
+## Ahli waris dalam cakupan v0.2
 
 | Kelompok | Kunci masukan | Catatan |
 | --- | --- | --- |
@@ -39,10 +41,14 @@ pertama ditampilkan sebagai pengingat, bukan dihitung otomatis pada v0.1.
 | Saudara laki-laki kandung | `saudara_laki_kandung` | jumlah |
 | Saudara perempuan kandung | `saudara_perempuan_kandung` | jumlah |
 | Saudara seibu | `saudara_seibu` | jumlah, laki-laki dan perempuan sama |
+| Cucu dari anak laki-laki | `cucu_laki_dari_anak_laki`, `cucu_perempuan_dari_anak_laki` | hanya mode KHI (pengganti Pasal 185) |
+| Cucu dari anak perempuan | `cucu_laki_dari_anak_perempuan`, `cucu_perempuan_dari_anak_perempuan` | hanya mode KHI (pengganti Pasal 185) |
+| Wasiat wajibah | `wasiat_wajibah` | pecahan 0–1/3, hanya mode KHI (Pasal 209) |
 
-Di luar cakupan v0.1 (direncanakan v0.2): cucu laki-laki dan perempuan,
-saudara seayah, anak saudara, paman, dan ahli waris pengganti menurut
-Kompilasi Hukum Islam (KHI).
+Di luar cakupan v0.2: cucu sebagai ahli waris klasik di luar kedudukan
+pengganti, saudara seayah, anak saudara, paman, dan penggantian lebih
+dari satu anak laki-laki atau satu anak perempuan yang meninggal lebih
+dahulu.
 
 ## Bagian tetap (furūḍ)
 
@@ -95,9 +101,15 @@ Sisa setelah bagian tetap diberikan berurutan:
 - **ʿAul**: bila jumlah bagian tetap melebihi harta, asal masalah dinaikkan
   dan setiap bagian dikurangi sebanding. Contoh kasus F04 dan F16.
 - **Radd**: bila ada sisa dan tidak ada ʿaṣabah, sisa dikembalikan kepada
-  ahli waris bagian tetap sebanding bagian mereka, **kecuali suami/istri**.
-  Bila hanya pasangan yang tersisa, sisa kembali kepada pasangan (posisi
-  v0.1; pendapat baitul mal dicatat sebagai alternatif).
+  ahli waris bagian tetap sebanding bagian mereka. Tiga mode pendapat
+  tersedia (parameter `mode_radd`, wawancara menanyakan pilihannya):
+  - `jumhur` (bawaan): pasangan tidak menerima radd; bila hanya pasangan
+    yang tersisa, sisa kembali kepada pasangan.
+  - `khi`: radd dibagi berimbang di antara semua ahli waris bagian tetap
+    termasuk pasangan, mengikuti bunyi Pasal 193 KHI ("sisanya dibagi
+    secara berimbang di antara mereka").
+  - `klasik`: seperti jumhur, tetapi sisa yang hanya menyisakan pasangan
+    diberikan kepada baitul mal.
 
 ## Kasus khusus
 
@@ -138,12 +150,30 @@ asal masalah 27 (kasus S07).
 
 Kasus uji mode Syafi'i: S01–S12.
 
-## Keputusan terbuka (perlu ketetapan lab)
+## Keputusan lab (5 Desember 2026)
 
-1. **Radd kepada pasangan** bila tidak ada ahli waris lain: v0.1
-   mengembalikan ke pasangan; alternatif klasiknya baitul mal.
-2. **Ahli waris pengganti (KHI Pasal 185)** dan **wasiat wajibah
-   (Pasal 209)** belum dihitung pada v0.1.
+Dua keputusan yang sebelumnya terbuka ditetapkan sebagai berikut, dan
+keduanya dapat diubah pengguna pada wawancara:
+
+1. **Radd**: bawaan kalkulator adalah pendapat jumhur — pasangan tidak
+   menerima radd selama ada ahli waris bagian tetap lain, dan sisa
+   kembali kepada pasangan bila hanya pasangan yang tersisa. Alasannya:
+   pendapat ini yang dipegang jumhur fuqaha dan lazim dalam praktik
+   Pengadilan Agama. Mode `khi` (berimbang termasuk pasangan) dan mode
+   `klasik` (baitul mal) tersedia sebagai pilihan, karena bacaan Pasal
+   193 KHI dan pendapat klasik berbeda pada titik ini.
+2. **Mode KHI aktif sebagai pilihan wawancara** (bawaan wawancara: ya):
+   ahli waris pengganti Pasal 185 dan wasiat wajibah Pasal 209 dihitung
+   bila mode ini dipilih. Cakupan pengganti v0.2: satu anak laki-laki
+   dan/atau satu anak perempuan yang meninggal lebih dahulu; posisi anak
+   yang digantikan dihitung seperti anak itu hidup, lalu bagiannya
+   dibagi kepada anak-anaknya 2:1 — dengan cara ini batas Pasal 185
+   ayat (2) (tidak melebihi bagian sederajat dengan yang diganti)
+   terpenuhi dengan sendirinya. Wasiat wajibah diambil dari harta
+   bersih sebelum faraid, porsinya dipilih pengguna (1/3, 1/4, atau
+   1/6; maksimal 1/3 menurut Pasal 209).
+
+Kasus uji mode radd/KHI: K01–K10.
 
 ## Jembatan hukum positif Indonesia (KHI)
 
@@ -158,9 +188,10 @@ Lapisan KHI ditampilkan terpisah dari hitungan fikih, tidak dicampur:
   menyediakan angka dasarnya.
 - **Ahli waris pengganti** (Pasal 185) dan **wasiat wajibah**
   (Pasal 209, maksimal sepertiga untuk anak angkat/orang tua angkat):
-  direncanakan sebagai mode KHI pada v0.2.
+  terhitung pada mode KHI v0.2 (lihat keputusan lab di atas).
+- **Radd** (Pasal 193): tersedia sebagai mode `khi` pada pilihan radd.
 - **Anak luar kawin** (Pasal 186): hanya berhubungan waris dengan ibu dan
-  keluarga ibu; perlu penanda khusus pada masukan v0.2.
+  keluarga ibu; perlu penanda khusus pada masukan berikutnya.
 
 ## Cara menjalankan kasus uji
 

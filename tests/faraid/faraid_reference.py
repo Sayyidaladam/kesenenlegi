@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Reference implementation: kalkulator faraid v0.1 (kesenenlegi).
 
-Scope v0.1 heirs: suami, istri (1-4), ayah, ibu, anak laki-laki,
+Scope heirs: suami, istri (1-4), ayah, ibu, anak laki-laki,
 anak perempuan, kakek (ayahnya ayah), nenek ibu, nenek ayah,
 saudara laki-laki kandung, saudara perempuan kandung,
-saudara seibu (laki-laki/perempuan dihitung sama).
+saudara seibu (laki-laki/perempuan dihitung sama),
+saudara laki-laki seayah, saudara perempuan seayah,
+paman kandung, paman seayah. Anak paman tidak dimodelkan.
 
 Kakek bersama saudara kandung diatur parameter mode_kakek:
 - "hanafi" (bawaan): kakek menggantikan ayah dan menghalangi saudara
@@ -47,10 +49,14 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     sdra_lk = h.get("saudara_laki_kandung", 0)
     sdra_pr = h.get("saudara_perempuan_kandung", 0)
     seibu = h.get("saudara_seibu", 0)
+    say_lk = h.get("saudara_laki_seayah", 0)
+    say_pr = h.get("saudara_perempuan_seayah", 0)
+    paman_kandung = h.get("paman_kandung", 0)
+    paman_seayah = h.get("paman_seayah", 0)
 
     ada_anak = (anak_lk + anak_pr) > 0
     ada_anak_lk = anak_lk > 0
-    jumlah_saudara = sdra_lk + sdra_pr + seibu
+    jumlah_saudara = sdra_lk + sdra_pr + seibu + say_lk + say_pr
     syafii = mode_kakek == "syafii"
 
     shares = {}
@@ -63,7 +69,28 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     sdra_kandung_aktif = (sdra_lk + sdra_pr) > 0 and not ada_anak_lk and ayah == 0 \
         and (syafii or not kakek_aktif)
     seibu_aktif = seibu > 0 and not ada_anak and ayah == 0 and not kakek_aktif
-    muqasamah = syafii and kakek_aktif and sdra_kandung_aktif
+    # Saudara seayah terhalang oleh ayah, anak laki-laki, saudara
+    # laki-laki kandung, dan saudara perempuan kandung yang menjadi
+    # asabah bersama anak perempuan (kedudukannya seperti saudara
+    # laki-laki kandung). Kakek pendapat Abu Hanifah menghalanginya
+    # seperti saudara kandung.
+    kandung_pr_asabah = sdra_kandung_aktif and sdra_pr > 0 and sdra_lk == 0 \
+        and anak_pr > 0
+    seayah_aktif = (say_lk + say_pr) > 0 and not ada_anak_lk and ayah == 0 \
+        and sdra_lk == 0 and (syafii or not kakek_aktif) \
+        and not kandung_pr_asabah
+    # Muqasamah Syafi'i: peserta adalah saudara kandung; bila tidak ada
+    # saudara kandung, saudara seayah diperlakukan seperti kandung
+    # (keputusan desain menunggu validasi praktisi). Akdariyyah hanya
+    # berlaku untuk saudara perempuan kandung (tidak berubah).
+    muqasamah = syafii and kakek_aktif and (sdra_kandung_aktif or seayah_aktif)
+    muq_seayah = muqasamah and not sdra_kandung_aktif
+    if muq_seayah:
+        muq_lk, muq_pr = say_lk, say_pr
+        muq_kunci_lk, muq_kunci_pr = "saudara_laki_seayah", "saudara_perempuan_seayah"
+    else:
+        muq_lk, muq_pr = sdra_lk, sdra_pr
+        muq_kunci_lk, muq_kunci_pr = "saudara_laki_kandung", "saudara_perempuan_kandung"
 
     # --- Fard shares (grandfather/siblings handled below in muqasamah) ---
     if suami:
@@ -98,6 +125,17 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     if sdra_kandung_aktif and sdra_pr and not sdra_lk and not ada_anak and not muqasamah:
         shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
 
+    # Saudara perempuan seayah: 1/2 sendiri, 2/3 berdua atau lebih;
+    # bersama satu saudara perempuan kandung mendapat takmilah 1/6;
+    # bersama dua saudara perempuan kandung atau lebih tidak mendapat
+    # fard (2/3 sudah habis), kecuali bersama saudara laki-laki
+    # seayah sebagai asabah.
+    if seayah_aktif and say_pr and not say_lk and not ada_anak and not muqasamah:
+        if sdra_kandung_aktif and sdra_pr == 1:
+            shares["saudara_perempuan_seayah"] = F(1, 6)
+        elif not sdra_kandung_aktif:
+            shares["saudara_perempuan_seayah"] = F(1, 2) if say_pr == 1 else F(2, 3)
+
     if seibu_aktif:
         shares["saudara_seibu"] = F(1, 6) if seibu == 1 else F(1, 3)
 
@@ -107,23 +145,23 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     # --- Muqasamah: grandfather shares with full siblings (Syafi'i) ---
     akdariyyah_selesai = False
     if muqasamah:
-        units_sib = 2 * sdra_lk + sdra_pr
+        units_sib = 2 * muq_lk + muq_pr
         if total_fard == 0:
             # No fard heirs: best of muqasamah or 1/3 of the estate.
             gf = max(F(1, 3), F(2, 2 + units_sib))
             shares["kakek"] = gf
             sib_pool = 1 - gf
-        elif sdra_lk == 0 and not ada_anak and sisa <= F(1, 6):
+        elif not muq_seayah and muq_lk == 0 and not ada_anak and sisa <= F(1, 6):
             # Akdariyyah: assign sister(s) their fard and grandfather 1/6,
             # apply 'aul, then combine grandfather+sisters and split 2:1.
             shares["kakek"] = F(1, 6)
-            shares["saudara_perempuan_kandung"] = F(1, 2) if sdra_pr == 1 else F(2, 3)
+            shares[muq_kunci_pr] = F(1, 2) if muq_pr == 1 else F(2, 3)
             total = sum(shares.values(), F(0))
             shares = {k: v / total for k, v in shares.items()}
-            pool = shares["kakek"] + shares["saudara_perempuan_kandung"]
-            units = 2 + sdra_pr
+            pool = shares["kakek"] + shares[muq_kunci_pr]
+            units = 2 + muq_pr
             shares["kakek"] = pool * F(2, units)
-            shares["saudara_perempuan_kandung"] = pool * F(sdra_pr, units)
+            shares[muq_kunci_pr] = pool * F(muq_pr, units)
             akdariyyah_selesai = True
             sib_pool = F(0)
         else:
@@ -132,10 +170,10 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
             shares["kakek"] = gf
             sib_pool = sisa - gf
         if not akdariyyah_selesai and sib_pool > 0:
-            if sdra_lk:
-                shares["saudara_laki_kandung"] = sib_pool * F(2 * sdra_lk, units_sib)
-            if sdra_pr:
-                shares["saudara_perempuan_kandung"] = sib_pool * F(sdra_pr, units_sib)
+            if muq_lk:
+                shares[muq_kunci_lk] = sib_pool * F(2 * muq_lk, units_sib)
+            if muq_pr:
+                shares[muq_kunci_pr] = sib_pool * F(muq_pr, units_sib)
         total_fard = sum(shares.values(), F(0))
         sisa = 1 - total_fard
 
@@ -175,11 +213,29 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
             # 'asabah ma'a al-ghayr: sisters with daughters
             shares["saudara_perempuan_kandung"] = sisa
             sisa = F(0)
+        elif seayah_aktif and say_lk:
+            units = 2 * say_lk + say_pr
+            shares["saudara_laki_seayah"] = sisa * F(2 * say_lk, units)
+            if say_pr:
+                shares["saudara_perempuan_seayah"] = sisa * F(say_pr, units)
+            sisa = F(0)
+        elif seayah_aktif and say_pr and anak_pr:
+            # 'asabah ma'a al-ghayr: paternal sisters with daughters
+            shares["saudara_perempuan_seayah"] = sisa
+            sisa = F(0)
         elif h.get("keponakan_laki", 0):
             # SEMA 3/2015 (lapisan KHI memasang ini hanya bila pewaris
             # tanpa anak dan saudara kandung meninggal lebih dulu):
             # anak laki-laki saudara kandung menjadi ahli waris asabah.
             shares["keponakan_laki"] = sisa
+            sisa = F(0)
+        elif paman_kandung:
+            # Paman kandung (saudara laki-laki kandung ayah) adalah
+            # asabah bi nafsih sesudah urutan asabah yang lebih dekat.
+            shares["paman_kandung"] = sisa
+            sisa = F(0)
+        elif paman_seayah:
+            shares["paman_seayah"] = sisa
             sisa = F(0)
 
     # --- 'Aul / Radd ---
@@ -227,8 +283,16 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
         per_orang["saudara_perempuan_kandung"] = shares["saudara_perempuan_kandung"] / sdra_pr
     if seibu and "saudara_seibu" in shares:
         per_orang["saudara_seibu"] = shares["saudara_seibu"] / seibu
+    if say_lk and "saudara_laki_seayah" in shares:
+        per_orang["saudara_laki_seayah"] = shares["saudara_laki_seayah"] / say_lk
+    if say_pr and "saudara_perempuan_seayah" in shares:
+        per_orang["saudara_perempuan_seayah"] = shares["saudara_perempuan_seayah"] / say_pr
     if h.get("keponakan_laki", 0) and "keponakan_laki" in shares:
         per_orang["keponakan_laki"] = shares["keponakan_laki"] / h["keponakan_laki"]
+    if paman_kandung and "paman_kandung" in shares:
+        per_orang["paman_kandung"] = shares["paman_kandung"] / paman_kandung
+    if paman_seayah and "paman_seayah" in shares:
+        per_orang["paman_seayah"] = shares["paman_seayah"] / paman_seayah
 
     return {"kelompok": shares, "per_orang": per_orang}
 
@@ -317,6 +381,15 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
       laki-laki menjadi ahli waris asabah; keponakan perempuan
       menjadi penerima wasiat wajibah setara saudara perempuan.
 
+    Munasakhah (penegas urutan kematian):
+    - "munasakhah_anak_laki" / "munasakhah_anak_perempuan": anak
+      pewaris yang meninggal SESUDAH pewaris. Mereka dihitung
+      sebagai ahli waris yang hidup pada pembagian ini; bagian
+      mereka menjadi warisan tersendiri bagi anak-anaknya dan tidak
+      dimasukkan sebagai ahli waris pengganti Pasal 185 (yang hanya
+      untuk anak meninggal lebih dulu). Hasil memuat daftar
+      "munasakhah" berisi bagian per orang dan totalnya.
+
     Wasiat dan wasiat wajibah (Pasal 195, 201, 209 KHI):
     - Penerima terhitung: "anak_angkat_laki" /
       "anak_angkat_perempuan" (setara anak kandung),
@@ -355,6 +428,7 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         "keponakan_perempuan", "anak_angkat_laki",
         "anak_angkat_perempuan", "orang_tua_angkat", "wasiat_biasa",
         "status_anak_luar_kawin", "mode_batas185",
+        "munasakhah_anak_laki", "munasakhah_anak_perempuan",
     )
     if not mode_khi:
         if stirps_lk or stirps_pr or ww_manual or alk_lk or alk_pr or \
@@ -441,6 +515,32 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
                            "pewaris laki-laki; nasabnya hanya kepada "
                            "ibu (Pasal 186 KHI).")
 
+    # --- Munasakhah: anak meninggal sesudah pewaris dihitung hidup ---
+    munasakhah_lk = h.get("munasakhah_anak_laki", 0)
+    munasakhah_pr = h.get("munasakhah_anak_perempuan", 0)
+    if munasakhah_lk or munasakhah_pr:
+        anak_lk_hidup += munasakhah_lk
+        anak_pr_hidup += munasakhah_pr
+        catatan.append("Anak yang meninggal sesudah pewaris "
+                       "(munasakhah) dihitung sebagai ahli waris "
+                       "yang hidup pada pembagian ini; bagiannya "
+                       "menjadi warisan tersendiri bagi anak-anaknya "
+                       "dan tidak dimasukkan sebagai ahli waris "
+                       "pengganti Pasal 185 KHI.")
+
+    # --- Saudara seayah (Pasal 182) dan paman (Pasal 174) ---
+    if h.get("saudara_laki_seayah") or h.get("saudara_perempuan_seayah"):
+        catatan.append("Saudara seayah dihitung menurut Pasal 182 "
+                       "KHI: saudara perempuan seayah 1/2 sendiri, "
+                       "2/3 berdua atau lebih, takmilah 1/6 bersama "
+                       "satu saudara perempuan kandung, dan asabah "
+                       "2:1 bersama saudara laki-laki seayah.")
+    if h.get("paman_kandung") or h.get("paman_seayah"):
+        catatan.append("Paman tercantum sebagai ahli waris Pasal 174 "
+                       "KHI tanpa besaran; besarannya diisi kaidah "
+                       "fikih sebagai asabah bi nafsih (pinjaman "
+                       "fikih). Anak paman tidak dimodelkan.")
+
     # --- Hitungan efektif dan batas Pasal 185 ayat (2) ---
     eff = dict(h)
     eff["suami"] = suami_eff
@@ -459,7 +559,8 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
     ada_saudara_hidup = (h.get("saudara_laki_kandung", 0)
                          + h.get("saudara_perempuan_kandung", 0)) > 0
     kep_aktif = bool((kep_lk or kep_pr) and not ada_anak_efektif
-                     and not ada_saudara_hidup)
+                     and not ada_saudara_hidup
+                     and not h.get("saudara_laki_seayah", 0))
     if (kep_lk or kep_pr) and not kep_aktif:
         catatan.append("Keponakan tidak dihitung: SEMA 3/2015 berlaku "
                        "bila pewaris tanpa anak dan saudara kandung "
@@ -676,7 +777,11 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         "saudara_laki_kandung": h.get("saudara_laki_kandung", 0),
         "saudara_perempuan_kandung": h.get("saudara_perempuan_kandung", 0),
         "saudara_seibu": h.get("saudara_seibu", 0),
+        "saudara_laki_seayah": h.get("saudara_laki_seayah", 0),
+        "saudara_perempuan_seayah": h.get("saudara_perempuan_seayah", 0),
         "keponakan_laki": kep_lk,
+        "paman_kandung": h.get("paman_kandung", 0),
+        "paman_seayah": h.get("paman_seayah", 0),
     }
     for kunci, n in hitungan.items():
         if n and kunci in kelompok:
@@ -687,6 +792,17 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         for k in ("nenek_ibu", "nenek_ayah"):
             if k in inti["per_orang"]:
                 per_orang[k] = kelompok["nenek"] / n_nenek
+
+    # --- Daftar munasakhah dari bagian per orang anak ---
+    munasakhah = []
+    if munasakhah_lk and "anak_laki" in per_orang:
+        munasakhah.append({"dari": "anak_laki", "jumlah": munasakhah_lk,
+                           "bagian_per_orang": per_orang["anak_laki"],
+                           "bagian_total": per_orang["anak_laki"] * munasakhah_lk})
+    if munasakhah_pr and "anak_perempuan" in per_orang:
+        munasakhah.append({"dari": "anak_perempuan", "jumlah": munasakhah_pr,
+                           "bagian_per_orang": per_orang["anak_perempuan"],
+                           "bagian_total": per_orang["anak_perempuan"] * munasakhah_pr})
 
     # --- Skala wasiat: faraid dihitung dari sisa ---
     diambil = wasiat_eff + ww_total
@@ -700,6 +816,9 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
                 g["cucu_laki"] *= faktor
             if g["cucu_perempuan"] is not None:
                 g["cucu_perempuan"] *= faktor
+        for m in munasakhah:
+            m["bagian_per_orang"] *= faktor
+            m["bagian_total"] *= faktor
         if wasiat_eff:
             kelompok["wasiat"] = wasiat_eff
             per_orang["wasiat"] = wasiat_eff
@@ -708,4 +827,5 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
             per_orang.update(ww_per_orang)
 
     return {"kelompok": kelompok, "per_orang": per_orang,
-            "pengganti": pengganti, "catatan_khi": catatan}
+            "pengganti": pengganti, "munasakhah": munasakhah,
+            "catatan_khi": catatan}

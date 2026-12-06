@@ -201,3 +201,184 @@ bukan pengganti penilaian advokat. Kegagalan prediksi pada teks nyata
 adalah temuan untuk perbaikan kata kunci, bukan kesalahan peserta uji.
 Delapan teks ini masih korpus kecil; uji yang lebih besar dan validasi
 praktisi tetap diperlukan sebelum taksonomi disebut teruji.
+
+## Korpus diperluas ke 13 bidang (5 Desember 2026)
+
+Korpus delapan kasus di atas hanya menjangkau tujuh bidang. Bagian ini
+menambah sepuluh kasus nyata sehingga seluruh 13 bidang taksonomi
+terwakili, dan beberapa bidang bervolume tinggi mendapat kasus kedua.
+Pola dan sumbernya:
+
+### K09 — RUPS tanpa kehadiran pemegang saham (USA-01-02)
+
+Pola nyata: perkara pemegang saham PT Senyiur Sukses Peratama —
+seorang pemegang saham sekaligus direktur menggugat karena sahamnya
+dialihkan dan ia dikeluarkan dari direksi melalui RUPS yang tidak
+pernah ia hadiri; Mahkamah Agung (Putusan 4050 K/Pdt/2024) menyatakan
+enam berita acara RUPS 2008–2010 cacat dan tidak sah karena mencatat
+kehadiran yang tidak terjadi dan tanpa panggilan sesuai Pasal 81–82
+UU 40/2007.
+
+Teks cerita: "Saya pemegang saham dan direktur di perusahaan
+keluarga. Saya dikeluarkan dari direksi lewat RUPS yang tidak pernah
+saya hadiri, dan saham saya dialihkan ke orang lain."
+
+Sumber: https://id.wikipedia.org/wiki/PT_Senyiur_Sukses_Peratama
+
+### K10 — Scam investasi kripto lewat grup WhatsApp (PID-01-03)
+
+Pola nyata: Ditressiber Polda Jatim mengungkap jaringan penipuan
+berkedok investasi trading saham dan kripto (September 2026): korban
+direkrut lewat iklan media sosial dan grup WhatsApp, diarahkan ke
+platform tiruan, saldo terlihat naik tetapi penarikan ditolak dan
+korban diminta membayar "denda"; tujuh laporan polisi, kerugian
+sementara Rp12,9 miliar, 77 rekening diblokir senilai Rp81,5 miliar.
+
+Teks cerita: "Saya diajak ikut investasi kripto lewat grup WhatsApp.
+Saldo saya terlihat naik, tapi saat mau menarik dana tidak bisa dan
+saya diminta membayar denda. Uang saya hilang, saya merasa ditipu."
+
+Sumber: https://tribratanews.jatim.polri.go.id/ditressiber-polda-jatim-bongkar-scam-investasi-kripto-internasional-blokir-77-rekening-senilai-rp-815-miliar
+
+### K11 — Utang teman tidak dibayar setelah jatuh tempo (PER-03-01)
+
+Pola nyata: konsultasi hukum BPHN (Literasi Hukum) atas utang-piutang
+Rp722.000 yang melewati jatuh tempo — dijawab sebagai wanprestasi
+perdata: penagihan berjenjang dari somasi hingga gugatan sederhana,
+dengan bukti transfer dan tangkapan layar pengakuan utang sebagai
+alat bukti elektronik; utang murni tidak dapat dipidanakan (Pasal 19
+ayat (2) UU 39/1999), kecuali ada tipu muslihat sejak awal.
+
+Teks cerita: "Teman saya meminjam uang dan berjanji mengembalikan
+bulan lalu. Sudah jatuh tempo, ditagih berkali-kali hanya janji.
+Saya punya bukti transfer dan chat pengakuan utang."
+
+Sumber: https://literasihukum.bphn.go.id/konsultasi-hukum/31380 ·
+https://www.ilslawfirm.co.id/cara-menuntut-orang-yang-berhutang/
+
+### K12 — SK pemberhentian ASN digugat ke PTUN (TUN-02-01)
+
+Pola nyata: sengketa kepegawaian adalah kewenangan PTUN; SK
+pemberhentian pegawai adalah KTUN yang dapat digugat bila cacat
+kewenangan, prosedur, atau substansi (UU 20/2023 tentang ASN; PP
+11/2017 jo. PP 17/2020). Contoh perkara: Putusan PTUN Semarang
+041/G/2015/PTUN.Smg, mantan PNS Dinas ESDM Kabupaten Rembang melawan
+Plt Bupati Rembang.
+
+Teks cerita: "Saya pegawai negeri diberhentikan tidak dengan hormat
+lewat SK bupati. Menurut saya prosedurnya tidak benar dan saya tidak
+pernah diberi kesempatan membela diri."
+
+Sumber: https://kantorhukum-rfr.com/apakah-sk-pemberhentian-pegawai-bisa-digugat-ke-ptun/
+
+### K13 — Warga melawan bau dan limbah pabrik rayon (LING-01-01)
+
+Pola nyata: gugatan perwakilan kelompok 185 warga Nguter, Sukoharjo
+melawan PT Rayon Utama Makmur (PN Sukoharjo 29/Pdt.G/2023/PN Skh):
+bau menyengat, pencemaran udara, dan pencemaran Sungai Gupit sejak
+2017; majelis mengakui strict liability Pasal 88 UU 32/2009 tetapi
+menolak gugatan karena kausalitas dinilai tidak terbukti — anotasi
+NEXLAW mengkritisi pembuktian ilmiahnya. Pola serupa: gugatan class
+action warga Blitar atas limbah PT Greenfields.
+
+Teks cerita: "Pabrik dekat desa kami mengeluarkan bau menyengat dan
+limbah ke sungai. Air sumur kami bau dan warga sering gatal. Sudah
+mengadu ke dinas tapi tidak berubah."
+
+Sumber: https://nexlaw.id/2026/12/strict-liability-dan-beban-pembuktian-dalam-perkara-pencemaran-lingkungan-kritik-atas-putusan-pn-sukoharjo-nomor-29-pdt-g-2023-pn-skh/?nocache=1796192737
+
+### K14 — Pasien BPJS dipulangkan sebelum pulih (KES-02-01)
+
+Pola nyata: BBC News Indonesia melaporkan pasien BPJS di Deli
+Serdang yang dipulangkan setelah 14 hari rawat inap dengan alasan
+"istirahat" padahal perutnya masih bengkak; seminggu kemudian
+kondisinya memburuk dan ia meninggal di ICU. Dewan Kesehatan Rakyat
+Sumut (Desember 2026) menyoroti keluhan serupa: pasien dipulangkan
+setelah tiga hari belum sembuh, diminta deposit, atau ditolak dengan
+alasan kamar penuh.
+
+Teks cerita: "Ibu saya peserta BPJS dirawat di rumah sakit, tapi
+disuruh pulang padahal perutnya masih bengkak dan belum sembuh.
+Seminggu kemudian kondisinya memburuk."
+
+Sumber: https://bbclatestnews.pages.dev/indonesia/articles/cq6myrr8mvdo ·
+https://mediakompas.id/2026/12/04/dkr-sumut-dukung-rico-waas-minta-rumah-sakit-yang-persulit-pasien-bpjs-ditindak-tegas/
+
+### K15 — Motor ditarik leasing di jalan (KEU-02-01)
+
+Pola nyata: penarikan kendaraan objek jaminan fidusia oleh leasing
+adalah pola sengketa keuangan konsumen yang lazim; Putusan MK
+18/PUU-XVII/2019 menegaskan eksekusi fidusia tanpa kesepakatan
+wanprestasi harus melalui pengadilan. Warga umumnya bercerita motor
+ditarik debt collector di jalan tanpa menunjukkan sertifikat fidusia
+dan tanpa putusan pengadilan.
+
+Teks cerita: "Motor saya ditarik leasing di jalan oleh debt
+collector. Saya memang telat dua bulan, tapi mereka tidak
+menunjukkan sertifikat fidusia dan tidak ada putusan pengadilan."
+
+Sumber: kata kunci dan rujukan sub-isu KEU-02-01 pada taksonomi
+(UU 42/1999 tentang Fidusia; Putusan MK 18/PUU-XVII/2019).
+
+### K16 — Pengembang menggugat SHM warga lama (TAN-01-01)
+
+Pola nyata: sengketa tanah Bulusan, Semarang — pengembang menggugat
+ke PTUN untuk membatalkan puluhan SHM warga terbitan sejak 1997 di
+atas lahan yang telah lama berdiri rumah dan tempat ibadah; warga
+menang di banding PTTUN atas eksepsi daluwarsa 90 hari (Pasal 55 UU
+5/1986), pengembang mengajukan kasasi (769 K/TUN/2026).
+
+Teks cerita: "Kami tinggal di tanah ini puluhan tahun dan memegang
+sertifikat hak milik. Tiba-tiba pengembang menggugat sertifikat
+kami, katanya tanah ini milik perusahaan mereka."
+
+Sumber: https://beritapolisi.co.id/2026/11/sengketa-tanah-bulusan-memanas-pt-bukit-semarang-jaya-ajukan-kasasi-warga-minta-ky-mengawasi/
+
+### K17 — Foto dan data disebar untuk mempermalukan (DIG-01-02)
+
+Pola nyata: laporan warga di media sosial (Desember 2026) mengenai
+penagih pinjol yang melakukan skiptracing: mengancam menyebarkan
+data pribadi, memposting tuduhan "maling" di Instagram, dan
+mempermalukan debitur di tempat kerja — pola doxing yang menjadi
+inti sub-isu DIG-01-02, berbeda dari kewajiban utangnya sendiri.
+
+Teks cerita: "Foto dan data pribadi saya disebar di Instagram dan
+grup WhatsApp kantor. Saya dipermalukan sebagai maling padahal saya
+hanya terlambat membayar."
+
+Sumber: https://www.threads.com/@scorpiopiiopio/post/DghXvJqksSD
+
+### K18 — Kontrak PKWT bertahun-tahun diputus tanpa kompensasi (KER-01-02)
+
+Pola nyata: pola sengketa hubungan industrial Jawa Tengah — pekerja
+PKWT diperpanjang terus-menerus bertahun-tahun pada pekerjaan
+bersifat tetap lalu diputus tanpa uang kompensasi akhir kontrak;
+sebagian ditekan menandatangani surat pengunduran diri agar
+perusahaan lepas dari pesangon. Jalur: bipartit, mediasi Disnaker,
+PHI Semarang.
+
+Teks cerita: "Saya karyawan kontrak yang diperpanjang terus selama
+lima tahun untuk pekerjaan tetap. Kontrak saya diputus begitu saja
+tanpa uang kompensasi, dan saya disuruh tanda tangan surat resign."
+
+Sumber: http://kantorpengacarajakarta.com/sengketa-hubungan-industrial-jawa-tengah-2026-phk-dan-pesangon
+
+## Hasil uji kata kunci korpus 18 kasus
+
+Seluruh 18 teks cerita (S1–S8 dan K09–K18) dijalankan terhadap kata
+kunci taksonomi dengan pencocokan berbatas kata. Putaran pertama
+mencapai **11/18**: tujuh kasus gagal bukan karena bidangnya salah,
+melainkan karena frasa sehari-hari warga belum ada di kata kunci
+(misalnya "meminjam uang", "pegawai negeri", "bau menyengat",
+"peserta BPJS", "sertifikat hak milik", "dipermalukan", "karyawan
+kontrak"). Kata kunci sembilan sub-isu diperkaya dengan frasa-frasa
+tersebut (PER-03-01, TUN-02-01, LING-01-01, KES-02-01, KES-03-01,
+TAN-01-01, DIG-01-01, DIG-01-02, KER-01-02), dan putaran kedua
+mencapai **18/18** (5 Desember 2026).
+
+Catatan kejujuran metode: kata kunci perbaikan diambil dari teks
+korpus ini sendiri, jadi 18/18 adalah hasil penyesuaian, bukan
+validasi independen. Nilai korpus ini adalah menemukan celah frasa
+sehari-hari; pembuktian yang sesungguhnya memerlukan korpus penahan
+(hold-out) yang tidak dipakai untuk menyusun kata kunci, ditambah
+validasi praktisi. Keduanya masih pekerjaan berikutnya.

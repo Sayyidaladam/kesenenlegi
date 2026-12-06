@@ -1,1 +1,58 @@
-IyBMYWIgTGVnYWwgVGVjaAoKTGFib3JhdG9yaXVtIGxlZ2FsIHRlY2ggdGVyYnVrYSBtaWxpayBbQWhtYWQgU2F5eWlkIEFsIEFkYW1dKGh0dHBzOi8vZ2l0aHViLmNvbS9TYXl5aWRhbGFkYW0pIOKAlCBzYXJqYW5hIGh1a3VtIChVR00pLCBwZW5lbGl0aSBodWt1bSBJc2xhbSBkYW4gZXRpa2EgQUkuIExhYiBpbmkgYWRhbGFoIGphbHVyIGxlZ2FsIHRlY2ggeWFuZyBpYSBqYWdhIGFrdGlmIGRpIHNhbXBpbmcgbGFiIHN0dWRpbnlhIHlhbmcgbGFpbiAoW0xhYiBHZW9tZXRyaSBBbC1RdXInYW5dKGh0dHBzOi8vc2F5eWlkYWxhZGFtLmdpdGh1Yi5pby9nZW9tZXRyeXF1LyksIFtuYXptLWNvcnB1c10oaHR0cHM6Ly9naXRodWIuY29tL1NheXlpZGFsYWRhbS9uYXptLWNvcnB1cyksIFtVa2h1d3dhaCBEemFrYWl5eWFoXShodHRwczovL3NheXlpZGFsYWRhbS5naXRodWIuaW8vQWhtYWQtU2F5eWlkLUFJLUFkYW0vKSkuCgpCZXJiZWRhIGRhcmkgcmVwbyBrdXJzdXMgeWFuZyBpYSBmb3JrIHNlYmFnYWkgYmFoYW4gYmVsYWphciAoW2NvZGluZ3RoZWxhd10oaHR0cHM6Ly9naXRodWIuY29tL1NheXlpZGFsYWRhbS9jb2Rpbmd0aGVsYXcpLCBbbGVnYWwtdGVjaC1jbGFzc10oaHR0cHM6Ly9naXRodWIuY29tL1NheXlpZGFsYWRhbS9sZWdhbC10ZWNoLWNsYXNzKSksIHJlcG8gaW5pIGJlcmlzaSAqKmthcnlhIG9yaXNpbmFsKio6IHBlcmFuZ2thdCwgZGF0YSwgZGFuIHJpc2V0IGxlZ2FsIHRlY2ggeWFuZyBkaWJhbmd1biBkYXJpIG5vbCB1bnR1ayBrb250ZWtzIEluZG9uZXNpYS4KCkhhbGFtYW4gcHVibGlrIGxhYiBpbmkgYmVybmFtYSAqKktlc2VuZW4gTGVnaSoqIOKAlCBwZW5qZWxhamFoIG1vZHVsLCBwZXRhIGNlbGFoLCBnbG9zYXJpdW0sIGRhbiBsYXBpcyBzdGF0dXMga2VqdWp1cmFuIGRhbGFtIHNhdHUgaGFsYW1hbiBiZXJiYWhhc2EgSW5kb25lc2lhLCBtZW5naWt1dGkgcG9sYSBbZ2VvbWV0cnlxdV0oaHR0cHM6Ly9zYXl5aWRhbGFkYW0uZ2l0aHViLmlvL2dlb21ldHJ5cXUvKS4gU3VtYmVybnlhIGFkYSBkaSBbYGRvY3MvaW5kZXguaHRtbGBdKGRvY3MvaW5kZXguaHRtbCkgZGFuIHRheWFuZyBkaSBbc2F5eWlkYWxhZGFtLmdpdGh1Yi5pby9sZWdhbC10ZWNoLWxhYl0oaHR0cHM6Ly9zYXl5aWRhbGFkYW0uZ2l0aHViLmlvL2xlZ2FsLXRlY2gtbGFiLykgc2V0ZWxhaCBHaXRIdWIgUGFnZXMgZGlha3RpZmthbi4KCiMjIEtlYmFydWFuIChub3ZlbHR5KQoKUGV0YSBsZW5na2FwbnlhIGFkYSBkaSBbYHJpc2V0L3BldGEtbGFiLWxlZ2FsLXRlY2gubWRgXShyaXNldC9wZXRhLWxhYi1sZWdhbC10ZWNoLm1kKS4gUmluZ2thc255YSwgbGFiLWxhYiBsZWdhbCB0ZWNoIGFrYWRlbWlrIHlhbmcgbWFwYW4g4oCUIFN1ZmZvbGsgTElUIExhYiwgU3RhbmZvcmQgTGVnYWwgRGVzaWduIExhYiwgSGFydmFyZCBBMkogTGFiLCBIZWxzaW5raSBMZWdhbCBUZWNoIExhYiDigJQgYmVrZXJqYSB1bnR1ayB5dXJpc2Rpa3NpIGRhbiBiYWhhc2EgbWVyZWthIHNlbmRpcmksIHNlZGFuZ2thbiBwdXNhdCBrYWppYW4gbGVnYWwgdGVjaCBkaSBJbmRvbmVzaWEgKENUUkwgRkggVUdNLCBMZXhpbiBVSSwgTGFiIFRlbGVtYXRpa2EgRkggVU5FSikgYmVyYmVudHVrIHB1c2F0IGthamlhbiBrZWxlbWJhZ2FhbiwgYnVrYW4gbGFiIHRlcmJ1a2EgeWFuZyBtZW1iYW5ndW4gcGVyYW5na2F0LiBMYWIgaW5pIG1lbmdpc2kgY2VsYWggZGkgcGVydGVtdWFuIHRpZ2EgaGFsIHlhbmcgYmVsdW0gZGlnYXJhcCBiZXJzYW1hOgoKMS4gKipUZXJidWthIGRhbiBkaWJhbmd1biBkaSBwdWJsaWsqKiDigJQgc2VtdWEgcGVyYW5na2F0LCBkYXRhLCBkYW4gY2F0YXRhbiByaXNldCBoaWR1cCBkaSByZXBvIGluaSBkZW5nYW4gbGlzZW5zaSB0ZXJidWthLCBtZW5naWt1dGkgcG9sYSBsYWItbGFiIGxhaW4gbWlsaWsgcGVudWxpcy4KMi4gKipPdG9tYXNpIGRva3VtZW4gYmVyYmFoYXNhIEluZG9uZXNpYSoqIOKAlCB3YXdhbmNhcmEgdGVycGFuZHUgKERvY2Fzc2VtYmxlKSB1bnR1ayBpbnRha2UgYmFudHVhbiBodWt1bSBkYW4gc3VyYXQga3Vhc2EgZGFsYW0gQmFoYXNhIEluZG9uZXNpYTsgcGFkYW5hbiB0ZXJidWthIGRhcmkgRG9jdW1lbnQgQXNzZW1ibHkgTGluZSBTdWZmb2xrLCB0ZXRhcGkgdW50dWsgcHJha3RpayBodWt1bSBJbmRvbmVzaWEuCjMuICoqSmVtYmF0YW4gaHVrdW0gcG9zaXRpZiDDlyBodWt1bSBJc2xhbSoqIOKAlCBwZXRhIGphbGFuIG1vZHVsIGRva3VtZW4gZGFuIGthbGt1bGFzaSBodWt1bSBJc2xhbSAod2FzaWF0LCB3YXJpcy9mYXLEgSdp4biNKSBkaSBzYW1waW5nIGRva3VtZW4gaHVrdW0gcG9zaXRpZjogcGVyc2luZ2d1bmdhbiB5YW5nIG1lbmphZGkga2VhaGxpYW4gcGVudWxpcyBkYW4gdGlkYWsgZGlzZW50dWggbGFiIGxlZ2FsIHRlY2ggYXJ1cyB1dGFtYS4KCiMjIElzaSByZXBvCgp8IEZvbGRlciB8IElzaSB8CnwtLS18LS0tfAp8IGByaXNldC9gIHwgUGV0YSBsYWIgbGVnYWwgdGVjaCBkdW5pYSAmIEluZG9uZXNpYSwgZGFuIGFuYWxpc2lzIGNlbGFoIHlhbmcgbWVuamFkaSBkYXNhciBsYWIgaW5pIHwKfCBgZG9jYXNzZW1ibGUvYCB8IFdhd2FuY2FyYSB0ZXJwYW5kdSBEb2Nhc3NlbWJsZSBiZXJiYWhhc2EgSW5kb25lc2lhICh2MC4xOiBpbnRha2UgYmFudHVhbiBodWt1bTsgc3VyYXQga3Vhc2Ega2h1c3VzIHVudHVrIHBlbWJlcmkga3Vhc2EgcGVyb3JhbmdhbiAmIGJhZGFuIGh1a3VtKSB8CnwgYGdsb3Nhcml1bS9gIHwgR2xvc2FyaXVtIGlzdGlsYWggbGVnYWwgdGVjaCBJbmRvbmVzaWHigJNJbmdncmlzIChDU1YsIGRhcGF0IGRpcGFrYWkgdWxhbmcgc2ViYWdhaSBkYXRhKSB8CnwgYHRha3Nvbm9taS9gIHwgVGFrc29ub21pIG1hc2FsYWggaHVrdW0gSW5kb25lc2lhIHVudHVrICppc3N1ZSBzcG90dGluZyogKENTViAzIHRpbmdrYXQ6IGJpZGFuZywga2F0ZWdvcmksIHN1Yi1pc3UgYmVya29kZSBzdGFiaWwpIHwKfCBgc2NyaXB0cy9gIHwgUGVtZXJpa3NhIGJlcmthcyB5YW5nIGRpamFsYW5rYW4gQ0kgcGFkYSBzZXRpYXAgcHVzaCB8CnwgYGRvY3MvYCB8IEhhbGFtYW4gbGFiIHB1YmxpayAqKktlc2VuZW4gTGVnaSoqIChHaXRIdWIgUGFnZXMpOiBwZW5qZWxhamFoIG1vZHVsLCBwZXRhIGNlbGFoLCBnbG9zYXJpdW0sIHN0YXR1cyBrZWp1anVyYW4gfAoKIyMgUGV0YSBqYWxhbgoKLSBbeF0gdjAuMSDigJQgcmVwbyBiZXJkaXJpOiBwZXRhIHJpc2V0LCB3YXdhbmNhcmEgaW50YWtlIGJhbnR1YW4gaHVrdW0sIGdsb3Nhcml1bSBhd2FsLCBDSQotIFsgXSBVamkgd2F3YW5jYXJhIERvY2Fzc2VtYmxlIGRpIHNlcnZlciBkYW4gcGVyYmFpa2kgZGFyaSBoYXNpbCB1amkKLSBbeF0gTW9kdWwgc3VyYXQga3Vhc2Ega2h1c3VzIChwZW1iZXJpIGt1YXNhIHBlcm9yYW5nYW4gJiBiYWRhbiBodWt1bSkg4oCUIGRyYWYgdjAuMSwgYmVsdW0gZGl1amkgZGkgc2VydmVyCi0gWyBdIEthbGt1bGF0b3Igd2FyaXMgZmFyxIEnaeG4jSAoZ29sb25nYW4gYWhsaSB3YXJpcyDihpIgcG9yc2kpIHNlYmFnYWkgd2F3YW5jYXJhIHRlcnBhbmR1Ci0gW3hdIFRha3Nvbm9taSBtYXNhbGFoIGh1a3VtIEluZG9uZXNpYSB1bnR1ayAqaXNzdWUgc3BvdHRpbmcqICh0ZXJpbnNwaXJhc2kgTElTVCBTdGFuZm9yZCwgZGliYW5ndW4gZGFyaSBrYXRlZ29yaSBwZXJrYXJhIEluZG9uZXNpYSkg4oCUIGRyYWYgdjAuMTogMTMgYmlkYW5nLCA1OCBrYXRlZ29yaSwgMTEzIHN1Yi1pc3U7IGJlbHVtIGRpdmFsaWRhc2kgcHJha3Rpc2kKLSBbeF0gSGFsYW1hbiBsYWIgcHVibGlrICoqS2VzZW5lbiBMZWdpKiogKEdpdEh1YiBQYWdlcykgbWVuZ2lrdXRpIHBvbGEgZ2VvbWV0cnlxdSDigJQgZHJhZiBoYWxhbWFuIHNlbGVzYWkgZGkgYGRvY3MvYDsgdGF5YW5nIHNldGVsYWggUFIgdGVyZ2FidW5nIGRhbiBQYWdlcyBkaWFrdGlma2FuIGRpIHBlbmdhdHVyYW4gcmVwbwoKIyMgU3RhdHVzIGtlanVqdXJhbgoKV2F3YW5jYXJhIERvY2Fzc2VtYmxlIHYwLjEgKGludGFrZSBiYW50dWFuIGh1a3VtIGRhbiBzdXJhdCBrdWFzYSBraHVzdXMpIGFkYWxhaCAqKmRyYWYgeWFuZyBiZWx1bSBkaXVqaSBkaSBzZXJ2ZXIgRG9jYXNzZW1ibGUqKiDigJQgc3RydWt0dXIgbWVuZ2lrdXRpIGRva3VtZW50YXNpIHJlc21pIERvY2Fzc2VtYmxlIGRhbiBsdWx1cyBwZW1lcmlrc2FhbiBzdHJ1a3R1cmFsIGxva2FsLCB0ZXRhcGkgYmVsdW0gZGlqYWxhbmthbiBkaSBzZXJ2ZXIuIFN0YXR1cyBpbmkgYWthbiBkaXBlcmJhcnVpIGJlZ2l0dSBwZW5ndWppYW4gc2VydmVyIGRpbGFrdWthbjsgdGlkYWsgYWRhIGtsYWltIGZ1bmdzaSBzZWJlbHVtIGl0dS4gSGFsYW1hbiBLZXNlbmVuIExlZ2kgbWVuYW1waWxrYW4gbGFiZWwgc3RhdHVzIHlhbmcgc2FtYSBkYW4gYmVyc2lmYXQgZWR1a2FzaSwgYnVrYW4gbmFzaWhhdCBodWt1bS4KCiMjIExpc2Vuc2kKCkxpc2Vuc2kgZ2FuZGE6ICoqa29kZSBkaSBiYXdhaCBNSVQqKiwgKiprb250ZW4gJiBkYXRhIGRpIGJhd2FoIENDIEJZIDQuMCoqIOKAlCBsaWhhdCBiZXJrYXMgYExJQ0VOU0VgLiBNYXRlcmkgcGloYWsga2V0aWdhIChiaWxhIGtlbGFrIGFkYSkgdGV0YXAgcGFkYSBrZXRlbnR1YW4gbWFzaW5nLW1hc2luZy4KCiMjIFBlbWVyaWtzYWFuIGxva2FsCgpKYWxhbmthbiBwZW1lcmlrc2EgYmVya2FzIHlhbmcgc2FtYSBkZW5nYW4gQ0k6CgpgYGBiYXNoCnBpcCBpbnN0YWxsIHB5eWFtbApweXRob24zIHNjcmlwdHMvY2hlY2tfZmlsZXMucHkKYGBgCgpQZW1lcmlrc2EgbWVtdmFsaWRhc2kgYmVya2FzIHdhamliLCBMSUNFTlNFLCBnbG9zYXJpdW0gQ1NWLCB0YXV0YW4gcmVsYXRpZiwKZGFuIHN0cnVrdHVyIHdhd2FuY2FyYSBEb2Nhc3NlbWJsZS4gVGFucGEgUHlZQU1MLCBwZW1lcmlrc2FhbiBZQU1MIG1lbmRhbGFtCmRpbGV3YXRpIGRlbmdhbiBwZXJpbmdhdGFuLgoKwqkgMjAyNiBBaG1hZCBTYXl5aWQgQWwgQWRhbQo=
+# Lab Legal Tech
+
+Laboratorium legal tech terbuka milik [Ahmad Sayyid Al Adam](https://github.com/Sayyidaladam) — sarjana hukum (UGM), peneliti hukum Islam dan etika AI. Lab ini adalah jalur legal tech yang ia jaga aktif di samping lab studinya yang lain ([Lab Geometri Al-Qur'an](https://sayyidaladam.github.io/geometryqu/), [nazm-corpus](https://github.com/Sayyidaladam/nazm-corpus), [Ukhuwwah Dzakaiyyah](https://sayyidaladam.github.io/Ahmad-Sayyid-AI-Adam/)).
+
+Berbeda dari repo kursus yang ia fork sebagai bahan belajar ([codingthelaw](https://github.com/Sayyidaladam/codingthelaw), [legal-tech-class](https://github.com/Sayyidaladam/legal-tech-class)), repo ini berisi **karya orisinal**: perangkat, data, dan riset legal tech yang dibangun dari nol untuk konteks Indonesia.
+
+Halaman publik lab ini bernama **Kesenen Legi** — penjelajah modul, peta celah, glosarium, dan lapis status kejujuran dalam satu halaman berbahasa Indonesia, mengikuti pola [geometryqu](https://sayyidaladam.github.io/geometryqu/). Sumbernya ada di [`docs/index.html`](docs/index.html) dan tayang di [sayyidaladam.github.io/legal-tech-lab](https://sayyidaladam.github.io/legal-tech-lab/) setelah GitHub Pages diaktifkan.
+
+## Kebaruan (novelty)
+
+Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tech.md). Ringkasnya, lab-lab legal tech akademik yang mapan — Suffolk LIT Lab, Stanford Legal Design Lab, Harvard A2J Lab, Helsinki Legal Tech Lab — bekerja untuk yurisdiksi dan bahasa mereka sendiri, sedangkan pusat kajian legal tech di Indonesia (CTRL FH UGM, Lexin UI, Lab Telematika FH UNEJ) berbentuk pusat kajian kelembagaan, bukan lab terbuka yang membangun perangkat. Lab ini mengisi celah di pertemuan tiga hal yang belum digarap bersama:
+
+1. **Terbuka dan dibangun di publik** — semua perangkat, data, dan catatan riset hidup di repo ini dengan lisensi terbuka, mengikuti pola lab-lab lain milik penulis.
+2. **Otomasi dokumen berbahasa Indonesia** — wawancara terpandu (Docassemble) untuk intake bantuan hukum dan surat kuasa dalam Bahasa Indonesia; padanan terbuka dari Document Assembly Line Suffolk, tetapi untuk praktik hukum Indonesia.
+3. **Jembatan hukum positif × hukum Islam** — peta jalan modul dokumen dan kalkulasi hukum Islam (wasiat, waris/farā'iḍ) di samping dokumen hukum positif: persinggungan yang menjadi keahlian penulis dan tidak disentuh lab legal tech arus utama.
+
+## Isi repo
+
+| Folder | Isi |
+|---|---|
+| `riset/` | Peta lab legal tech dunia & Indonesia, dan analisis celah yang menjadi dasar lab ini |
+| `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum) |
+| `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
+| `taksonomi/` | Taksonomi masalah hukum Indonesia untuk *issue spotting* (CSV 3 tingkat: bidang, kategori, sub-isu berkode stabil) |
+| `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
+| `docs/` | Halaman lab publik **Kesenen Legi** (GitHub Pages): penjelajah modul, peta celah, glosarium, status kejujuran |
+
+## Peta jalan
+
+- [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
+- [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
+- [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
+- [ ] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu
+- [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.1: 13 bidang, 58 kategori, 113 sub-isu; belum divalidasi praktisi
+- [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — draf halaman selesai di `docs/`; tayang setelah PR tergabung dan Pages diaktifkan di pengaturan repo
+
+## Status kejujuran
+
+Wawancara Docassemble v0.1 (intake bantuan hukum dan surat kuasa khusus) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal, tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi menampilkan label status yang sama dan bersifat edukasi, bukan nasihat hukum.
+
+## Lisensi
+
+Lisensi ganda: **kode di bawah MIT**, **konten & data di bawah CC BY 4.0** — lihat berkas `LICENSE`. Materi pihak ketiga (bila kelak ada) tetap pada ketentuan masing-masing.
+
+## Pemeriksaan lokal
+
+Jalankan pemeriksa berkas yang sama dengan CI:
+
+```bash
+pip install pyyaml
+python3 scripts/check_files.py
+```
+
+Pemeriksa memvalidasi berkas wajib, LICENSE, glosarium CSV, tautan relatif,
+dan struktur wawancara Docassemble. Tanpa PyYAML, pemeriksaan YAML mendalam
+dilewati dengan peringatan.
+
+© 2026 Ahmad Sayyid Al Adam

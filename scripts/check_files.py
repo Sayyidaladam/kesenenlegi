@@ -21,6 +21,7 @@ warnings = []
 INTERVIEWS = [
     "docassemble/intake-bantuan-hukum.yml",
     "docassemble/surat-kuasa-khusus.yml",
+    "docassemble/kalkulator-faraid.yml",
 ]
 
 for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",

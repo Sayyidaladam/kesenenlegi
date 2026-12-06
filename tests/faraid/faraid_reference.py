@@ -175,6 +175,12 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
             # 'asabah ma'a al-ghayr: sisters with daughters
             shares["saudara_perempuan_kandung"] = sisa
             sisa = F(0)
+        elif h.get("keponakan_laki", 0):
+            # SEMA 3/2015 (lapisan KHI memasang ini hanya bila pewaris
+            # tanpa anak dan saudara kandung meninggal lebih dulu):
+            # anak laki-laki saudara kandung menjadi ahli waris asabah.
+            shares["keponakan_laki"] = sisa
+            sisa = F(0)
 
     # --- 'Aul / Radd ---
     if sisa < 0:
@@ -221,67 +227,252 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
         per_orang["saudara_perempuan_kandung"] = shares["saudara_perempuan_kandung"] / sdra_pr
     if seibu and "saudara_seibu" in shares:
         per_orang["saudara_seibu"] = shares["saudara_seibu"] / seibu
+    if h.get("keponakan_laki", 0) and "keponakan_laki" in shares:
+        per_orang["keponakan_laki"] = shares["keponakan_laki"] / h["keponakan_laki"]
 
     return {"kelompok": shares, "per_orang": per_orang}
 
 
+def pisah_harta_bersama(rumah_tangga, harta_bawaan=0, pisah_harta=False):
+    """Pisahkan harta bersama sebelum faraid (Pasal 96 ayat (1) KHI).
+
+    ``rumah_tangga``: daftar nilai harta bersama tiap rumah tangga
+    (satu entri per perkawinan; poligami memakai Pasal 190 KHI —
+    tiap istri berhak atas separuh gono-gini rumah tangganya).
+    ``pisah_harta``: True bila ada perjanjian perkawinan pisah harta,
+    sehingga tidak ada harta bersama yang dipisah.
+
+    Returns (bagian_pasangan, harta_warisan): bagian pasangan yang
+    hidup adalah separuh tiap harta bersama; harta warisan adalah
+    harta bawaan ditambah separuh pewaris dari tiap harta bersama.
+    """
+    total_bersama = sum((F(x) for x in rumah_tangga), F(0))
+    if pisah_harta:
+        return F(0), F(harta_bawaan) + total_bersama
+    bagian_pasangan = total_bersama / 2
+    return bagian_pasangan, F(harta_bawaan) + total_bersama / 2
+
+
+def _setara_anak(eff, mode_kakek, n_lk, n_pr):
+    """Bagian wasiat wajibah setara anak kandung (bayangan hitung)."""
+    if not (n_lk or n_pr):
+        return F(0), {}
+    bayangan = dict(eff)
+    bayangan["anak_laki"] = bayangan.get("anak_laki", 0) + n_lk
+    bayangan["anak_perempuan"] = bayangan.get("anak_perempuan", 0) + n_pr
+    hasil = _hitung_inti(bayangan, mode_kakek, radd_pasangan=True)
+    per = {}
+    total = F(0)
+    if n_lk:
+        per["laki"] = hasil["per_orang"].get("anak_laki", F(0))
+        total += per["laki"] * n_lk
+    if n_pr:
+        per["perempuan"] = hasil["per_orang"].get("anak_perempuan", F(0))
+        total += per["perempuan"] * n_pr
+    return total, per
+
+
 def hitung(h, mode_kakek="hanafi", mode_khi=False):
-    """Hitung bagian faraid; mode_khi mengaktifkan jembatan KHI v0.2.
+    """Hitung bagian faraid; mode_khi mengaktifkan jembatan KHI v0.3.
 
     Masukan KHI (hanya bila mode_khi=True):
-    - "pengganti_anak_laki" / "pengganti_anak_perempuan": daftar stirps
-      ahli waris pengganti (Pasal 185 KHI), tiap stirps dict
-      {"cucu_laki": n, "cucu_perempuan": m} untuk satu anak yang
-      meninggal lebih dulu dari pewaris.
-    - "wasiat_wajibah": fraksi (str/Fraction) dari harta dasar hitung
-      untuk anak angkat/orang tua angkat (Pasal 209 KHI), maksimal 1/3;
-      "penerima_wasiat_wajibah": jumlah penerima (bawaan 1).
-    - "anak_luar_kawin_laki" / "anak_luar_kawin_perempuan" dan
-      "pewaris_perempuan" (Pasal 186 KHI): anak luar kawin hanya
-      mewarisi dari pihak ibu, jadi hanya dihitung bila pewaris
-      perempuan.
 
-    Kaidah pengganti (keputusan desain v0.2, menunggu validasi
-    praktisi): anak yang meninggal lebih dulu dianggap hidup dalam
-    hitungan inti (termasuk akibat hijabnya); stirps-nya menerima
-    bagian per orang anak itu. Batas Pasal 185 ayat (2): bagian
-    stirps tidak melebihi bagian per orang terkecil di antara anak
-    kandung yang masih hidup; kelebihan di atas batas dibagikan
-    sebanding kepada ahli waris lain. Di dalam stirps, cucu berbagi
-    2:1 (laki-laki:perempuan); bila hanya cucu perempuan, dibagi rata.
+    Pengganti (Pasal 185 KHI):
+    - "pengganti_anak_laki" / "pengganti_anak_perempuan": daftar
+      stirps {"cucu_laki": n, "cucu_perempuan": m}; stirps dengan
+      "terhalang": True dikecualikan (Pasal 185 ayat (1) jo. 173).
+    - "mode_batas185": "terkecil" (bawaan v0.2: stirps dibatasi
+      bagian per orang terkecil anak kandung yang hidup, kelebihan
+      dibagikan sebanding), "hitung_ulang" (stirps dihitung sebagai
+      satu satuan anak perempuan), atau "derajat_diganti" (stirps
+      menerima bagian penuh anak yang diganti). Pilihan final
+      menunggu validasi praktisi; lihat riset/validasi-ai.md.
+
+    Saringan ahli waris (Pasal 171 huruf c dan 173 KHI):
+    - "anak_nonmuslim_laki" / "anak_nonmuslim_perempuan": dikeluarkan
+      dari faraid; menjadi penerima wasiat wajibah beda agama
+      setara anak kandung (yurisprudensi MA), total dibatasi 1/3.
+    - "suami_nonmuslim" (0/1) / "istri_nonmuslim" (jumlah istri
+      non-Muslim dari total "istri"): dikeluarkan dari faraid;
+      penerima wasiat wajibah setara pasangan.
+    - "anak_terhalang_laki" / "anak_terhalang_perempuan": terhalang
+      Pasal 173; dikeluarkan dan tidak dapat digantikan.
+
+    Anak luar kawin (Pasal 186 KHI dan cabang-cabangnya):
+    - "anak_luar_kawin_laki" / "anak_luar_kawin_perempuan" dan
+      "pewaris_perempuan": dari pewaris perempuan selalu dihitung
+      sebagai anak. Dari pewaris laki-laki, "status_anak_luar_kawin"
+      menentukan cabang: "sah" (perkawinan orang tua tercatat/sudah
+      isbat: anak sah), "siri" (anak nikah siri tanpa isbat:
+      penerima wasiat wajibah, SEMA 3/2023), "zina" (bukan ahli
+      waris ayah; jalur wasiat wajibah menurut Fatwa MUI 11/2012),
+      "mk46" (hubungan perdata terbukti: akibat kewarisannya belum
+      seragam, perlu penetapan Pengadilan Agama; tidak dihitung).
+      Tanpa status, perilaku lama v0.2 dipertahankan.
+
+    Keponakan (SEMA 3/2015):
+    - "keponakan_laki" / "keponakan_perempuan": anak saudara kandung
+      yang meninggal lebih dulu. Hanya aktif bila pewaris tanpa anak
+      efektif dan tanpa saudara kandung yang hidup: keponakan
+      laki-laki menjadi ahli waris asabah; keponakan perempuan
+      menjadi penerima wasiat wajibah setara saudara perempuan.
+
+    Wasiat dan wasiat wajibah (Pasal 195, 201, 209 KHI):
+    - Penerima terhitung: "anak_angkat_laki" /
+      "anak_angkat_perempuan" (setara anak kandung),
+      "orang_tua_angkat" (jumlah, setara ayah/ibu), ditambah
+      penerima dari saringan/cabang di atas. Besaran usulan adalah
+      bagian setara ahli waris sederajat, dibatasi total wasiat
+      wajibah 1/3.
+    - "wasiat_biasa": fraksi wasiat biasa. Gabungan wasiat biasa +
+      wasiat wajibah dibatasi 1/3 kecuali
+      "persetujuan_semua_ahli_waris" (Pasal 195 ayat (2)); tanpa
+      persetujuan, wasiat dilaksanakan sampai 1/3 (Pasal 201) dan
+      wasiat wajibah diskalakan ke sisa plafon.
+    - "penerima_sudah_menerima_wasiat": penerima wasiat wajibah
+      sudah menerima wasiat biasa. Bacaan harfiah Pasal 209
+      ("yang tidak menerima wasiat") menggugurkan wasiat wajibah;
+      "ww_topup": True memakai bacaan top-up (belum terverifikasi).
+    - "wasiat_wajibah" + "penerima_wasiat_wajibah": mode manual
+      v0.2 (fraksi tetap dibagi rata); dipakai bila tidak ada
+      masukan penerima terhitung.
+
+    Di dalam stirps, cucu berbagi 2:1; bila hanya cucu perempuan,
+    dibagi rata (analogi Pasal 176 KHI).
 
     Returns {"kelompok", "per_orang"} dan, bila mode KHI aktif,
-    "pengganti" (rincian per stirps) serta "catatan_khi".
+    "pengganti" serta "catatan_khi".
     """
     stirps_lk = h.get("pengganti_anak_laki") or []
     stirps_pr = h.get("pengganti_anak_perempuan") or []
-    ww = F(h.get("wasiat_wajibah", 0))
+    ww_manual = F(h.get("wasiat_wajibah", 0))
     alk_lk = h.get("anak_luar_kawin_laki", 0)
     alk_pr = h.get("anak_luar_kawin_perempuan", 0)
+    kunci_khi = (
+        "anak_nonmuslim_laki", "anak_nonmuslim_perempuan",
+        "anak_terhalang_laki", "anak_terhalang_perempuan",
+        "suami_nonmuslim", "istri_nonmuslim", "keponakan_laki",
+        "keponakan_perempuan", "anak_angkat_laki",
+        "anak_angkat_perempuan", "orang_tua_angkat", "wasiat_biasa",
+        "status_anak_luar_kawin", "mode_batas185",
+    )
     if not mode_khi:
-        if stirps_lk or stirps_pr or ww or alk_lk or alk_pr:
+        if stirps_lk or stirps_pr or ww_manual or alk_lk or alk_pr or \
+                any(h.get(k) for k in kunci_khi):
             raise ValueError("masukan KHI memerlukan mode_khi=True")
         return _hitung_inti(h, mode_kakek)
-    if ww < 0 or ww > F(1, 3):
+    if ww_manual < 0 or ww_manual > F(1, 3):
         raise ValueError("wasiat wajibah harus antara 0 dan 1/3 (Pasal 209 KHI)")
+    mode_batas = h.get("mode_batas185", "terkecil")
+    if mode_batas not in ("terkecil", "hitung_ulang", "derajat_diganti"):
+        raise ValueError("mode_batas185 tidak dikenal")
 
     catatan = []
+
+    # --- Stirps terhalang Pasal 173 tidak dapat digantikan ---
+    stirps_lk = [s for s in stirps_lk if not s.get("terhalang")]
+    stirps_pr = [s for s in stirps_pr if not s.get("terhalang")]
+    if len(stirps_lk) != len(h.get("pengganti_anak_laki") or []) or \
+            len(stirps_pr) != len(h.get("pengganti_anak_perempuan") or []):
+        catatan.append("Anak yang terhalang Pasal 173 KHI tidak dapat "
+                       "digantikan (Pasal 185 ayat (1)).")
+
+    # --- Saringan Pasal 171 huruf c (agama) dan 173 (penghalang) ---
     anak_lk_hidup = h.get("anak_laki", 0)
     anak_pr_hidup = h.get("anak_perempuan", 0)
+    nm_lk = h.get("anak_nonmuslim_laki", 0)
+    nm_pr = h.get("anak_nonmuslim_perempuan", 0)
+    if nm_lk or nm_pr:
+        catatan.append("Anak non-Muslim bukan ahli waris (Pasal 171 "
+                       "huruf c KHI); diarahkan ke wasiat wajibah beda "
+                       "agama setara anak kandung (yurisprudensi MA).")
+    if h.get("anak_terhalang_laki") or h.get("anak_terhalang_perempuan"):
+        catatan.append("Anak terhalang Pasal 173 KHI dikeluarkan dari "
+                       "hitungan dan tidak dapat digantikan.")
+    suami_eff = h.get("suami", 0)
+    istri_eff = h.get("istri", 0)
+    pasangan_nm = 0
+    if h.get("suami_nonmuslim") and suami_eff:
+        suami_eff = 0
+        pasangan_nm += 1
+        catatan.append("Suami non-Muslim bukan ahli waris (Pasal 171 "
+                       "huruf c KHI); diarahkan ke wasiat wajibah "
+                       "setara pasangan.")
+    istri_nm = h.get("istri_nonmuslim", 0)
+    if istri_nm:
+        istri_eff = max(0, istri_eff - istri_nm)
+        pasangan_nm += istri_nm
+        catatan.append("Istri non-Muslim bukan ahli waris (Pasal 171 "
+                       "huruf c KHI); diarahkan ke wasiat wajibah "
+                       "setara pasangan.")
+
+    # --- Anak luar kawin bercabang ---
+    alk_ww_lk = alk_ww_pr = 0
     if alk_lk or alk_pr:
+        status = h.get("status_anak_luar_kawin")
         if h.get("pewaris_perempuan"):
             anak_lk_hidup += alk_lk
             anak_pr_hidup += alk_pr
-            catatan.append("Anak luar kawin dihitung sebagai anak pewaris "
-                           "perempuan (Pasal 186 KHI).")
+            catatan.append("Anak luar kawin dihitung sebagai anak "
+                           "pewaris perempuan (Pasal 186 KHI).")
+        elif status == "sah":
+            anak_lk_hidup += alk_lk
+            anak_pr_hidup += alk_pr
+            catatan.append("Anak dari perkawinan tercatat/sudah isbat "
+                           "adalah anak sah dan ahli waris penuh.")
+        elif status == "siri":
+            alk_ww_lk, alk_ww_pr = alk_lk, alk_pr
+            catatan.append("Anak nikah siri tanpa isbat ditetapkan "
+                           "sebagai penerima wasiat wajibah "
+                           "(SEMA 3/2023).")
+        elif status == "zina":
+            alk_ww_lk, alk_ww_pr = alk_lk, alk_pr
+            catatan.append("Anak hasil zina tidak mewarisi dari ayah "
+                           "(Pasal 186 KHI); jalur wasiat wajibah "
+                           "menurut Fatwa MUI 11/2012.")
+        elif status == "mk46":
+            catatan.append("Hubungan perdata anak luar perkawinan "
+                           "terbukti (Putusan MK 46/PUU-VIII/2010); "
+                           "akibat kewarisannya belum seragam dan "
+                           "perlu penetapan Pengadilan Agama — tidak "
+                           "dihitung dalam kalkulator ini.")
         else:
-            catatan.append("Anak luar kawin tidak mewarisi dari pewaris "
-                           "laki-laki; nasabnya hanya kepada ibu "
-                           "(Pasal 186 KHI).")
+            catatan.append("Anak luar kawin tidak mewarisi dari "
+                           "pewaris laki-laki; nasabnya hanya kepada "
+                           "ibu (Pasal 186 KHI).")
 
+    # --- Hitungan efektif dan batas Pasal 185 ayat (2) ---
     eff = dict(h)
-    eff["anak_laki"] = anak_lk_hidup + len(stirps_lk)
-    eff["anak_perempuan"] = anak_pr_hidup + len(stirps_pr)
+    eff["suami"] = suami_eff
+    eff["istri"] = istri_eff
+    if mode_batas == "hitung_ulang":
+        eff["anak_laki"] = anak_lk_hidup
+        eff["anak_perempuan"] = anak_pr_hidup + len(stirps_lk) + len(stirps_pr)
+    else:
+        eff["anak_laki"] = anak_lk_hidup + len(stirps_lk)
+        eff["anak_perempuan"] = anak_pr_hidup + len(stirps_pr)
+
+    # --- Keponakan SEMA 3/2015 ---
+    kep_lk = h.get("keponakan_laki", 0)
+    kep_pr = h.get("keponakan_perempuan", 0)
+    ada_anak_efektif = eff["anak_laki"] + eff["anak_perempuan"] > 0
+    ada_saudara_hidup = (h.get("saudara_laki_kandung", 0)
+                         + h.get("saudara_perempuan_kandung", 0)) > 0
+    kep_aktif = bool((kep_lk or kep_pr) and not ada_anak_efektif
+                     and not ada_saudara_hidup)
+    if (kep_lk or kep_pr) and not kep_aktif:
+        catatan.append("Keponakan tidak dihitung: SEMA 3/2015 berlaku "
+                       "bila pewaris tanpa anak dan saudara kandung "
+                       "meninggal lebih dulu.")
+    if kep_aktif:
+        eff["keponakan_laki"] = kep_lk
+        catatan.append("Keponakan laki-laki menjadi ahli waris "
+                       "asabah dan keponakan perempuan penerima "
+                       "wasiat wajibah (SEMA 3/2015).")
+    else:
+        eff.pop("keponakan_laki", None)
+        kep_lk = kep_pr = 0
+
     inti = _hitung_inti(eff, mode_kakek, radd_pasangan=True)
     kelompok = dict(inti["kelompok"])
 
@@ -289,33 +480,47 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
     if stirps_lk or stirps_pr:
         per_lk = inti["per_orang"].get("anak_laki")
         per_pr = inti["per_orang"].get("anak_perempuan")
-        # Pisahkan kelompok anak efektif menjadi anak hidup + stirps.
-        if "anak_laki" in kelompok:
-            kelompok["anak_laki"] = per_lk * anak_lk_hidup
-            if anak_lk_hidup == 0:
-                del kelompok["anak_laki"]
-        if "anak_perempuan" in kelompok:
-            kelompok["anak_perempuan"] = per_pr * anak_pr_hidup
-            if anak_pr_hidup == 0:
-                del kelompok["anak_perempuan"]
-        bagian_hidup = []
-        if anak_lk_hidup and per_lk is not None:
-            bagian_hidup.append(per_lk)
-        if anak_pr_hidup and per_pr is not None:
-            bagian_hidup.append(per_pr)
-        batas = min(bagian_hidup) if bagian_hidup else None
+        if mode_batas == "hitung_ulang":
+            if "anak_laki" in kelompok:
+                kelompok["anak_laki"] = per_lk * anak_lk_hidup
+                if anak_lk_hidup == 0:
+                    del kelompok["anak_laki"]
+            if "anak_perempuan" in kelompok:
+                kelompok["anak_perempuan"] = per_pr * anak_pr_hidup
+                if anak_pr_hidup == 0:
+                    del kelompok["anak_perempuan"]
+            mentah = ([("anak_laki", s, per_pr) for s in stirps_lk]
+                      + [("anak_perempuan", s, per_pr) for s in stirps_pr])
+            catatan.append("Batas Pasal 185 ayat (2) memakai mekanika "
+                           "hitung ulang: stirps dihitung sebagai satu "
+                           "satuan anak perempuan (belum final).")
+        else:
+            if "anak_laki" in kelompok:
+                kelompok["anak_laki"] = per_lk * anak_lk_hidup
+                if anak_lk_hidup == 0:
+                    del kelompok["anak_laki"]
+            if "anak_perempuan" in kelompok:
+                kelompok["anak_perempuan"] = per_pr * anak_pr_hidup
+                if anak_pr_hidup == 0:
+                    del kelompok["anak_perempuan"]
+            mentah = ([("anak_laki", s, per_lk) for s in stirps_lk]
+                      + [("anak_perempuan", s, per_pr) for s in stirps_pr])
+        batas = None
         kelebihan = F(0)
-        mentah = []
-        for s in stirps_lk:
-            mentah.append(("anak_laki", s, per_lk))
-        for s in stirps_pr:
-            mentah.append(("anak_perempuan", s, per_pr))
+        if mode_batas == "terkecil":
+            bagian_hidup = []
+            if anak_lk_hidup and per_lk is not None:
+                bagian_hidup.append(per_lk)
+            if anak_pr_hidup and per_pr is not None:
+                bagian_hidup.append(per_pr)
+            batas = min(bagian_hidup) if bagian_hidup else None
         for dari, s, bagian in mentah:
             if batas is not None and bagian > batas:
                 kelebihan += bagian - batas
                 bagian = batas
                 catatan.append("Bagian satu stirps pengganti dibatasi "
-                               "Pasal 185 ayat (2) KHI.")
+                               "Pasal 185 ayat (2) KHI (mekanika "
+                               "pembanding terkecil, belum final).")
             cl, cp = s.get("cucu_laki", 0), s.get("cucu_perempuan", 0)
             if cl and cp:
                 per_cl = bagian * F(2, 2 * cl + cp)
@@ -336,7 +541,128 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
             if total:
                 kelompok[kunci] = total
 
-    # Per-orang dihitung ulang dari kelompok akhir (anak hidup saja).
+    # --- Wasiat wajibah terhitung setara sederajat ---
+    penerima = []  # (kunci_per_orang, jumlah, total_setara, per_orang_setara)
+    aa_lk = h.get("anak_angkat_laki", 0)
+    aa_pr = h.get("anak_angkat_perempuan", 0)
+    if aa_lk or aa_pr:
+        total, per = _setara_anak(eff, mode_kakek, aa_lk, aa_pr)
+        if aa_lk:
+            penerima.append(("ww_anak_angkat_laki", aa_lk, per["laki"] * aa_lk, per["laki"]))
+        if aa_pr:
+            penerima.append(("ww_anak_angkat_perempuan", aa_pr, per["perempuan"] * aa_pr, per["perempuan"]))
+    if nm_lk or nm_pr:
+        total, per = _setara_anak(eff, mode_kakek, nm_lk, nm_pr)
+        if nm_lk:
+            penerima.append(("ww_anak_nonmuslim_laki", nm_lk, per["laki"] * nm_lk, per["laki"]))
+        if nm_pr:
+            penerima.append(("ww_anak_nonmuslim_perempuan", nm_pr, per["perempuan"] * nm_pr, per["perempuan"]))
+    if alk_ww_lk or alk_ww_pr:
+        total, per = _setara_anak(eff, mode_kakek, alk_ww_lk, alk_ww_pr)
+        if alk_ww_lk:
+            penerima.append(("ww_anak_luar_kawin_laki", alk_ww_lk, per["laki"] * alk_ww_lk, per["laki"]))
+        if alk_ww_pr:
+            penerima.append(("ww_anak_luar_kawin_perempuan", alk_ww_pr, per["perempuan"] * alk_ww_pr, per["perempuan"]))
+    ota = h.get("orang_tua_angkat", 0)
+    if ota:
+        bayangan = dict(eff)
+        bayangan["ayah"] = 1
+        bayangan["ibu"] = 1
+        hasil_b = _hitung_inti(bayangan, mode_kakek, radd_pasangan=True)
+        per_ayah = hasil_b["per_orang"].get("ayah", F(0))
+        per_ibu = hasil_b["per_orang"].get("ibu", F(0))
+        total_ota = per_ayah + (per_ibu if ota >= 2 else F(0))
+        penerima.append(("ww_orang_tua_angkat", ota, total_ota,
+                         total_ota / ota))
+    if pasangan_nm:
+        bayangan = dict(eff)
+        if h.get("suami_nonmuslim"):
+            bayangan["suami"] = 1
+        if istri_nm:
+            bayangan["istri"] = istri_eff + istri_nm
+        hasil_b = _hitung_inti(bayangan, mode_kakek, radd_pasangan=True)
+        total_p = F(0)
+        if h.get("suami_nonmuslim"):
+            total_p += hasil_b["per_orang"].get("suami", F(0))
+        if istri_nm:
+            total_p += hasil_b["per_orang"].get("istri", F(0)) * istri_nm
+        penerima.append(("ww_pasangan_nonmuslim", pasangan_nm, total_p,
+                         total_p / pasangan_nm))
+    if kep_pr:
+        bayangan = dict(eff)
+        bayangan.pop("keponakan_laki", None)
+        bayangan["saudara_perempuan_kandung"] = (
+            bayangan.get("saudara_perempuan_kandung", 0) + kep_pr)
+        hasil_b = _hitung_inti(bayangan, mode_kakek, radd_pasangan=True)
+        per_kp = hasil_b["per_orang"].get("saudara_perempuan_kandung", F(0))
+        penerima.append(("ww_keponakan_perempuan", kep_pr, per_kp * kep_pr, per_kp))
+
+    wasiat_biasa = F(h.get("wasiat_biasa", 0))
+    persetujuan = bool(h.get("persetujuan_semua_ahli_waris"))
+    ww_total = F(0)
+    ww_per_orang = {}
+    if penerima:
+        if h.get("penerima_sudah_menerima_wasiat") and not h.get("ww_topup"):
+            catatan.append("Penerima sudah menerima wasiat biasa: "
+                           "wasiat wajibah gugur menurut bacaan "
+                           "harfiah Pasal 209 KHI (bacaan top-up "
+                           "belum terverifikasi).")
+            penerima = []
+        else:
+            mentah_total = sum((t for _, _, t, _ in penerima), F(0))
+            ww_total = min(mentah_total, F(1, 3))
+            if mentah_total > F(1, 3):
+                catatan.append("Wasiat wajibah setara sederajat "
+                               "melebihi sepertiga; dibatasi Pasal "
+                               "209 KHI.")
+            # Plafon gabungan wasiat biasa + wasiat wajibah.
+            wasiat_eff = wasiat_biasa
+            if not persetujuan:
+                if wasiat_eff > F(1, 3):
+                    wasiat_eff = F(1, 3)
+                    catatan.append("Wasiat biasa melebihi sepertiga "
+                                   "tanpa persetujuan semua ahli "
+                                   "waris: dilaksanakan sampai "
+                                   "sepertiga (Pasal 201 KHI).")
+                ruang = F(1, 3) - wasiat_eff
+                if ww_total > ruang:
+                    ww_total = max(ruang, F(0))
+                    catatan.append("Gabungan wasiat biasa dan wasiat "
+                                   "wajibah dibatasi sepertiga "
+                                   "(Pasal 195 ayat (2) KHI).")
+            else:
+                catatan.append("Kelebihan wasiat dilaksanakan dengan "
+                               "persetujuan semua ahli waris (Pasal "
+                               "195 ayat (2) KHI).")
+            if mentah_total > 0:
+                skala = ww_total / mentah_total
+                for kunci, n, total_t, per_t in penerima:
+                    ww_per_orang[kunci] = per_t * skala
+            catatan.append("Wasiat wajibah dihitung setara bagian "
+                           "ahli waris sederajat dan diberikan "
+                           "sebelum faraid (Pasal 209 KHI); besaran "
+                           "akhir adalah diskresi hakim.")
+    else:
+        wasiat_eff = wasiat_biasa
+        if not persetujuan and wasiat_eff > F(1, 3):
+            wasiat_eff = F(1, 3)
+            catatan.append("Wasiat biasa melebihi sepertiga tanpa "
+                           "persetujuan semua ahli waris: "
+                           "dilaksanakan sampai sepertiga (Pasal "
+                           "201 KHI).")
+        if ww_manual:
+            ww_total = ww_manual
+            if not persetujuan and wasiat_eff + ww_total > F(1, 3):
+                ww_total = max(F(1, 3) - wasiat_eff, F(0))
+                catatan.append("Gabungan wasiat biasa dan wasiat "
+                               "wajibah dibatasi sepertiga (Pasal "
+                               "195 ayat (2) KHI).")
+            ww_per_orang["wasiat_wajibah"] = (
+                ww_total / h.get("penerima_wasiat_wajibah", 1))
+            catatan.append("Wasiat wajibah diberikan sebelum faraid "
+                           "(Pasal 209 KHI).")
+
+    # --- Per-orang dari kelompok akhir (sebelum skala wasiat) ---
     per_orang = {}
     if "baitul_mal" in kelompok:
         per_orang["baitul_mal"] = kelompok["baitul_mal"]
@@ -344,12 +670,13 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         if tunggal in kelompok:
             per_orang[tunggal] = kelompok[tunggal]
     hitungan = {
-        "istri": h.get("istri", 0),
+        "istri": istri_eff,
         "anak_laki": anak_lk_hidup,
         "anak_perempuan": anak_pr_hidup,
         "saudara_laki_kandung": h.get("saudara_laki_kandung", 0),
         "saudara_perempuan_kandung": h.get("saudara_perempuan_kandung", 0),
         "saudara_seibu": h.get("saudara_seibu", 0),
+        "keponakan_laki": kep_lk,
     }
     for kunci, n in hitungan.items():
         if n and kunci in kelompok:
@@ -361,8 +688,10 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
             if k in inti["per_orang"]:
                 per_orang[k] = kelompok["nenek"] / n_nenek
 
-    if ww:
-        faktor = 1 - ww
+    # --- Skala wasiat: faraid dihitung dari sisa ---
+    diambil = wasiat_eff + ww_total
+    if diambil:
+        faktor = 1 - diambil
         kelompok = {k: v * faktor for k, v in kelompok.items()}
         per_orang = {k: v * faktor for k, v in per_orang.items()}
         for g in pengganti:
@@ -371,10 +700,12 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
                 g["cucu_laki"] *= faktor
             if g["cucu_perempuan"] is not None:
                 g["cucu_perempuan"] *= faktor
-        kelompok["wasiat_wajibah"] = ww
-        per_orang["wasiat_wajibah"] = ww / h.get("penerima_wasiat_wajibah", 1)
-        catatan.append("Wasiat wajibah diberikan sebelum faraid "
-                       "(Pasal 209 KHI).")
+        if wasiat_eff:
+            kelompok["wasiat"] = wasiat_eff
+            per_orang["wasiat"] = wasiat_eff
+        if ww_total:
+            kelompok["wasiat_wajibah"] = ww_total
+            per_orang.update(ww_per_orang)
 
     return {"kelompok": kelompok, "per_orang": per_orang,
             "pengganti": pengganti, "catatan_khi": catatan}

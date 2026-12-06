@@ -10,9 +10,11 @@ dirujuk register: peraturan, pasal, putusan, dan konsep.
 
 Urutan pilot yang disetujui pengguna (6 Desember 2026):
 **Waris/KHI → Pinjol → Ketenagakerjaan**. Isi folder ini adalah
-korpus Pilot 1 Waris/KHI dan Pilot 2 Pinjol, diekstrak dari peta
-korpus [`kajian-celah/pilot-waris-khi.md`](../kajian-celah/pilot-waris-khi.md)
-dan [`kajian-celah/pilot-keuangan-pinjol.md`](../kajian-celah/pilot-keuangan-pinjol.md)
+korpus Pilot 1 Waris/KHI, Pilot 2 Pinjol, dan Pilot 3
+Ketenagakerjaan, diekstrak dari peta korpus
+[`kajian-celah/pilot-waris-khi.md`](../kajian-celah/pilot-waris-khi.md),
+[`kajian-celah/pilot-keuangan-pinjol.md`](../kajian-celah/pilot-keuangan-pinjol.md),
+dan [`kajian-celah/pilot-ketenagakerjaan.md`](../kajian-celah/pilot-ketenagakerjaan.md)
 yang sudah terverifikasi. Pilot berikutnya menambah baris ke CSV
 yang sama sesudah temuannya ter-merge, bukan membuat folder korpus
 baru.

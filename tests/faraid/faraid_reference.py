@@ -17,8 +17,20 @@ Kakek bersama saudara kandung diatur parameter mode_kakek:
   dipegang Maliki dan Hanbali dengan rincian yang sama pada cakupan v0.1.
 
 Chosen positions (documented in docs/faraid/kaidah-kalkulator-faraid.md):
-- Radd tidak diberikan kepada pasangan; bila hanya pasangan yang tersisa
-  sebagai ahli waris fard, sisa kembali kepada pasangan (bukan baitul mal).
+- Radd diatur parameter mode_radd:
+  - "jumhur" (bawaan): radd tidak diberikan kepada pasangan; bila hanya
+    pasangan yang tersisa sebagai ahli waris fard, sisa kembali kepada
+    pasangan.
+  - "khi": radd dibagi berimbang di antara semua ahli waris fard
+    termasuk pasangan (bacaan Pasal 193 KHI).
+  - "klasik": seperti jumhur, tetapi sisa yang hanya menyisakan
+    pasangan diberikan kepada baitul mal.
+- Mode KHI (parameter mode_khi): ahli waris pengganti Pasal 185 KHI
+  (cucu menggantikan anak yang meninggal lebih dahulu; cakupan v0.2:
+  satu anak laki-laki dan/atau satu anak perempuan yang digantikan,
+  bagian pengganti dibagi 2:1 dan tidak melebihi bagian sederajat
+  dengan yang diganti) dan wasiat wajibah Pasal 209 KHI (maksimal
+  sepertiga harta bersih, diambil sebelum pembagian faraid).
 - Musytarakah: saudara kandung ikut berbagi sepertiga saudara seibu
   secara sama rata (Syafi'i & Maliki).
 - Ibu terhalang turun ke 1/6 oleh dua saudara atau lebih, termasuk
@@ -30,15 +42,27 @@ from fractions import Fraction
 F = Fraction
 
 
-def hitung(h, mode_kakek="hanafi"):
+def hitung(h, mode_kakek="hanafi", mode_radd="jumhur", mode_khi=False):
     """h: dict heir counts. Returns {"kelompok": group totals,
     "per_orang": per-person splits} as Fractions."""
     suami = h.get("suami", 0)
     istri = h.get("istri", 0)
     ayah = h.get("ayah", 0)
     ibu = h.get("ibu", 0)
-    anak_lk = h.get("anak_laki", 0)
-    anak_pr = h.get("anak_perempuan", 0)
+    anak_lk_nyata = h.get("anak_laki", 0)
+    anak_pr_nyata = h.get("anak_perempuan", 0)
+    # --- Mode KHI: ahli waris pengganti (Pasal 185) ---
+    cucu_lk_dari_lk = h.get("cucu_laki_dari_anak_laki", 0) if mode_khi else 0
+    cucu_pr_dari_lk = h.get("cucu_perempuan_dari_anak_laki", 0) if mode_khi else 0
+    cucu_lk_dari_pr = h.get("cucu_laki_dari_anak_perempuan", 0) if mode_khi else 0
+    cucu_pr_dari_pr = h.get("cucu_perempuan_dari_anak_perempuan", 0) if mode_khi else 0
+    pengganti_lk = (cucu_lk_dari_lk + cucu_pr_dari_lk) > 0
+    pengganti_pr = (cucu_lk_dari_pr + cucu_pr_dari_pr) > 0
+    anak_lk = anak_lk_nyata + (1 if pengganti_lk else 0)
+    anak_pr = anak_pr_nyata + (1 if pengganti_pr else 0)
+    wasiat_wajibah = F(h.get("wasiat_wajibah", 0)) if mode_khi else F(0)
+    if wasiat_wajibah < 0 or wasiat_wajibah > F(1, 3):
+        raise ValueError("wasiat wajibah harus antara 0 dan 1/3")
     kakek = h.get("kakek", 0)
     nenek_ibu = h.get("nenek_ibu", 0)
     nenek_ayah = h.get("nenek_ayah", 0)
@@ -180,16 +204,50 @@ def hitung(h, mode_kakek="hanafi"):
         shares = {k: v * factor for k, v in shares.items()}
         sisa = F(0)
     elif sisa > 0:
-        radd_keys = [k for k in shares if k not in ("suami", "istri")]
+        if mode_radd == "khi":
+            radd_keys = list(shares.keys())
+        else:
+            radd_keys = [k for k in shares if k not in ("suami", "istri")]
         if radd_keys:
             base = sum(shares[k] for k in radd_keys)
             for k in radd_keys:
                 shares[k] += sisa * shares[k] / base
+        elif mode_radd == "klasik":
+            shares["baitul_mal"] = sisa
         else:
             for k in ("suami", "istri"):
                 if k in shares:
                     shares[k] += sisa
         sisa = F(0)
+
+    # --- Pengganti: pisahkan bagian posisi anak yang digantikan ---
+    if pengganti_lk and "anak_laki" in shares:
+        per_posisi_lk = shares["anak_laki"] / anak_lk
+        units = 2 * cucu_lk_dari_lk + cucu_pr_dari_lk
+        if anak_lk_nyata:
+            shares["anak_laki"] = per_posisi_lk * anak_lk_nyata
+        else:
+            del shares["anak_laki"]
+        if cucu_lk_dari_lk:
+            shares["cucu_laki_dari_anak_laki"] = per_posisi_lk * F(2 * cucu_lk_dari_lk, units)
+        if cucu_pr_dari_lk:
+            shares["cucu_perempuan_dari_anak_laki"] = per_posisi_lk * F(cucu_pr_dari_lk, units)
+    if pengganti_pr and "anak_perempuan" in shares:
+        per_posisi_pr = shares["anak_perempuan"] / anak_pr
+        units = 2 * cucu_lk_dari_pr + cucu_pr_dari_pr
+        if anak_pr_nyata:
+            shares["anak_perempuan"] = per_posisi_pr * anak_pr_nyata
+        else:
+            del shares["anak_perempuan"]
+        if cucu_lk_dari_pr:
+            shares["cucu_laki_dari_anak_perempuan"] = per_posisi_pr * F(2 * cucu_lk_dari_pr, units)
+        if cucu_pr_dari_pr:
+            shares["cucu_perempuan_dari_anak_perempuan"] = per_posisi_pr * F(cucu_pr_dari_pr, units)
+
+    # --- Wasiat wajibah (Pasal 209): diambil sebelum faraid ---
+    if wasiat_wajibah > 0:
+        shares = {k: v * (1 - wasiat_wajibah) for k, v in shares.items()}
+        shares["wasiat_wajibah"] = wasiat_wajibah
 
     # --- Per-person splits ---
     per_orang = {}
@@ -198,10 +256,22 @@ def hitung(h, mode_kakek="hanafi"):
             per_orang[tunggal] = shares[tunggal]
     if istri:
         per_orang["istri"] = shares["istri"] / istri
-    if anak_lk and "anak_laki" in shares:
-        per_orang["anak_laki"] = shares["anak_laki"] / anak_lk
-    if anak_pr and "anak_perempuan" in shares:
-        per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr
+    if anak_lk_nyata and "anak_laki" in shares:
+        per_orang["anak_laki"] = shares["anak_laki"] / anak_lk_nyata
+    if anak_pr_nyata and "anak_perempuan" in shares:
+        per_orang["anak_perempuan"] = shares["anak_perempuan"] / anak_pr_nyata
+    for kunci_cucu, jumlah_cucu in (
+        ("cucu_laki_dari_anak_laki", cucu_lk_dari_lk),
+        ("cucu_perempuan_dari_anak_laki", cucu_pr_dari_lk),
+        ("cucu_laki_dari_anak_perempuan", cucu_lk_dari_pr),
+        ("cucu_perempuan_dari_anak_perempuan", cucu_pr_dari_pr),
+    ):
+        if jumlah_cucu and kunci_cucu in shares:
+            per_orang[kunci_cucu] = shares[kunci_cucu] / jumlah_cucu
+    if "baitul_mal" in shares:
+        per_orang["baitul_mal"] = shares["baitul_mal"]
+    if "wasiat_wajibah" in shares:
+        per_orang["wasiat_wajibah"] = shares["wasiat_wajibah"]
     if nenek_total_aktif and "nenek" in shares:
         if nenek_ibu_aktif:
             per_orang["nenek_ibu"] = shares["nenek"] / nenek_total_aktif

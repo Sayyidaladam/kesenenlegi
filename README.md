@@ -23,6 +23,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 | `tests/faraid/` | Implementasi referensi faraid, 34 kasus uji, dan uji wawancara kalkulator faraid |
 | `docs/faraid/` | Spesifikasi kaidah kalkulator faraid (furud, hijab, asabah, aul, radd) dan jembatan KHI |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
+| `taksonomi/` | Taksonomi masalah hukum Indonesia untuk *issue spotting* (CSV 3 tingkat: bidang, kategori, sub-isu berkode stabil) |
 | `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
 | `docs/` | Halaman lab publik **Kesenen Legi** (GitHub Pages): penjelajah modul, peta celah, glosarium, status kejujuran |
 
@@ -31,8 +32,8 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 - [x] v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI
 - [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
 - [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
-- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 34 kasus uji lulus lokal, belum diuji di server
-- [ ] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia)
+- [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 34 kasus uji lulus lokal (termasuk mode muqasamah Syafi'i), belum diuji di server
+- [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.1: 13 bidang, 58 kategori, 113 sub-isu; belum divalidasi praktisi
 - [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — draf halaman selesai di `docs/`; tayang setelah PR tergabung dan Pages diaktifkan di pengaturan repo
 
 ## Status kejujuran

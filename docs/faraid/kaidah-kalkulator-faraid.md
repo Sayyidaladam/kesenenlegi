@@ -1,7 +1,6 @@
 # Kaidah Kalkulator Faraid v0.1
 
-Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ
-legal-tech-lab. Implementasi referensinya ada di
+Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
 (22 kasus, semuanya lulus terhadap implementasi referensi).

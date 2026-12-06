@@ -92,3 +92,64 @@ ini — melainkan batas metode kata kunci. Konsekuensi desainnya:
 
 Korpus ini bersifat bahan riset; ringkasan kasus dianonimkan dan
 bukan nasihat hukum.
+
+## Putaran perbaikan dan hold-out v2 (5 Desember 2026)
+
+Sesudah hold-out v1, dilakukan satu putaran perbaikan yang sah
+(hold-out v1 berubah status menjadi data penyesuaian):
+
+1. **Stemming sederhana** pada pengklasifikasi
+   (`tests/taksonomi/pengklasifikasi.py`): awalan dan akhiran umum
+   bahasa Indonesia dilucuti dari kata kunci dan teks cerita,
+   sehingga "menghibahkan" cocok dengan "hibah".
+2. **Pembobotan generik:** frasa lintas bidang (ganti rugi,
+   tersangka, mitra, bocor, ktp, kk, dan sejenisnya) berbobot 0,4.
+3. **Kosakata tutur warga** ditambahkan ke 18 sub-isu (gaji tidak
+   dibayar, motor hilang, kpr macet, gagal berangkat umrah,
+   skpkb, royalti, transfusi, dan lain-lain), total kata kunci
+   menjadi 613.
+
+Hasil pada data penyesuaian: hold-out v1 naik dari 10/26 menjadi
+25/26 dan korpus penyesuaian 18 kasus tetap 18/18. Angka-angka itu
+bukan bukti perbaikan; buktinya adalah hold-out v2 berikut.
+
+### Hold-out v2: 12 dari 26 benar (46%)
+
+Korpus v2 (`tests/taksonomi/korpus_holdout_v2.json`, 26 kasus nyata
+baru, kata kunci dibekukan pada SHA-256 `46c614c7`) menghasilkan
+**12/26**, naik dari 10/26 (38%) pada v1 tetapi masih jauh dari
+cukup. Kegagalannya bergeser polanya:
+
+- **Kosakata sub-isu baru belum terjangkau (10 kasus tanpa cocok):**
+  dispensasi kawin dan wali adhal (KEL), penetapan ahli waris
+  (WAR), girik dan PTSL (TAN), jual beli kuitansi (TAN), tukar
+  barang daring (KON), denda pinjaman resmi (KEU), jamu berbahan
+  kimia obat dan BPOM (KES), IGD dan deposit rumah sakit (KES).
+  Setiap wilayah sub-isu membutuhkan kosakata tuturnya sendiri;
+  menambah kata kunci kasus per kasus tidak akan pernah mengejar
+  keragaman cerita warga.
+- **Tumpang tindih antar-bidang (4 kasus salah bidang):** deposit
+  kontrakan kalah oleh "tagihan listrik" (KON), pencabutan izin
+  usaha terbaca USA bukan TUN, pencemaran nama baik terbaca PID
+  ("ditipu") bukan DIG, merek ditiru terbaca KON ("marketplace")
+  bukan DIG. Ini tumpang tindih sah yang hanya dapat dipisahkan
+  pertanyaan klarifikasi, bukan kata kunci.
+- **Seri yang dimenangkan urutan:** kuasa menjual tanah warisan
+  seri TAN/PER.
+
+### Kesimpulan dua putaran
+
+Perbaikan morfologi dan pembobotan terbukti membantu (38% → 46%
+pada korpus yang sama-sama belum pernah dilihat), tetapi langit-langit
+metode kata kunci terlihat jelas: generalisasi ke kosakata baru
+adalah hambatan utama, dan tumpang tindih antar-bidang tidak dapat
+diselesaikan pencocokan frasa. Rekomendasi desain yang dipertahankan:
+
+1. Kata kunci hanya petunjuk awal; **pertanyaan klarifikasi per
+   bidang adalah penentu** klasifikasi pada intake.
+2. Bila kelak diperlukan klasifikasi otomatis yang lebih kuat,
+   langkah berikutnya adalah pencocokan semantik (embedding)
+   dengan taksonomi sebagai label, diuji dengan protokol hold-out
+   yang sama — bukan menambah kata kunci tanpa henti.
+3. Korpus v2 kini menjadi data penyesuaian berikutnya; pengujian
+   selanjutnya memerlukan hold-out v3.

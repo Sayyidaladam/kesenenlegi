@@ -3,7 +3,7 @@
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(34 kasus — 22 mode Abu Hanifah dan 12 mode muqasamah Syafi'i — semuanya
+(44 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, dan 10 mode KHI — semuanya
 lulus terhadap implementasi referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
@@ -40,9 +40,10 @@ pertama ditampilkan sebagai pengingat, bukan dihitung otomatis pada v0.1.
 | Saudara perempuan kandung | `saudara_perempuan_kandung` | jumlah |
 | Saudara seibu | `saudara_seibu` | jumlah, laki-laki dan perempuan sama |
 
-Di luar cakupan v0.1 (direncanakan v0.2): cucu laki-laki dan perempuan,
-saudara seayah, anak saudara, paman, dan ahli waris pengganti menurut
-Kompilasi Hukum Islam (KHI).
+Di luar cakupan v0.1 (direncanakan v0.2): cucu laki-laki dan perempuan
+sebagai ahli waris langsung, saudara seayah, anak saudara, dan paman.
+Cucu sebagai ahli waris pengganti menurut Kompilasi Hukum Islam (KHI)
+sudah dihitung pada mode KHI v0.2 (lihat di bawah).
 
 ## Bagian tetap (furūḍ)
 
@@ -142,8 +143,9 @@ Kasus uji mode Syafi'i: S01–S12.
 
 1. **Radd kepada pasangan** bila tidak ada ahli waris lain: v0.1
    mengembalikan ke pasangan; alternatif klasiknya baitul mal.
-2. **Ahli waris pengganti (KHI Pasal 185)** dan **wasiat wajibah
-   (Pasal 209)** belum dihitung pada v0.1.
+2. **Rincian mode KHI** (batas Pasal 185 ayat (2) dan pembagian di
+   dalam stirps) mengikuti keputusan desain v0.2 di bawah dan menunggu
+   validasi praktisi Pengadilan Agama.
 
 ## Jembatan hukum positif Indonesia (KHI)
 
@@ -156,11 +158,58 @@ Lapisan KHI ditampilkan terpisah dari hitungan fikih, tidak dicampur:
 - **Perdamaian pembagian** (Pasal 183): ahli waris boleh sepakat membagi
   secara damai setelah mengetahui bagian masing-masing; kalkulator
   menyediakan angka dasarnya.
-- **Ahli waris pengganti** (Pasal 185) dan **wasiat wajibah**
-  (Pasal 209, maksimal sepertiga untuk anak angkat/orang tua angkat):
-  direncanakan sebagai mode KHI pada v0.2.
-- **Anak luar kawin** (Pasal 186): hanya berhubungan waris dengan ibu dan
-  keluarga ibu; perlu penanda khusus pada masukan v0.2.
+- **Ahli waris pengganti** (Pasal 185), **wasiat wajibah** (Pasal 209),
+  dan **anak luar kawin** (Pasal 186): dihitung pada mode KHI v0.2
+  (lihat bagian Mode KHI di bawah).
+
+## Mode KHI (v0.2)
+
+Mode KHI adalah sakelar pada wawancara dan parameter `mode_khi` pada
+implementasi referensi. Bila aktif, tiga ketentuan KHI diterapkan di
+atas kaidah faraid inti; mode kakek (Syafi'i/Abu Hanifah) tetap berlaku
+di dalamnya.
+
+### Ahli waris pengganti (Pasal 185)
+
+Anak pewaris yang meninggal lebih dulu digantikan kedudukannya oleh
+anak-anaknya (cucu pewaris). Kaidah hitung v0.2:
+
+1. Anak yang meninggal lebih dulu **dianggap hidup** dalam hitungan
+   inti, termasuk akibat hijabnya (misalnya menghalangi saudara
+   kandung) dan pengaruhnya pada bagian pasangan serta ibu.
+2. Stirps (kelompok cucu dari satu anak yang meninggal) menerima
+   bagian **per orang** anak yang diganti.
+3. **Batas Pasal 185 ayat (2):** bagian stirps tidak boleh melebihi
+   bagian per orang terkecil di antara anak kandung yang masih hidup.
+   Kelebihan di atas batas dibagikan sebanding kepada ahli waris lain.
+   Bila tidak ada anak kandung yang hidup, batas tidak berlaku dan
+   stirps berdiri seperti anak yang diganti.
+4. Di dalam stirps, cucu laki-laki dan perempuan berbagi **2:1**;
+   bila hanya cucu perempuan, dibagi rata.
+
+Butir 3 dan 4 adalah keputusan desain v0.2: Pasal 185 tidak merinci
+pembanding batas maupun pembagian internal stirps, sehingga keduanya
+menunggu validasi praktisi. Wawancara v0.2 menampung maksimal tiga
+anak yang meninggal lebih dulu untuk tiap jenis kelamin.
+
+### Wasiat wajibah (Pasal 209)
+
+Anak angkat dan orang tua angkat yang tidak menerima wasiat berhak atas
+wasiat wajibah maksimal sepertiga harta. Wawancara menanyakan ada
+tidaknya penerima, jumlah penerima, dan pilihan bagian (1/3, 1/4, 1/6,
+atau 1/8 dari harta bersih setelah biaya jenazah dan utang). Wasiat
+wajibah bersama wasiat biasa tidak boleh melebihi sepertiga; wawancara
+menolak kombinasi yang melampaui batas itu. Jumlahnya diambil sebelum
+faraid dan tampil sebagai baris tersendiri pada hasil.
+
+### Anak luar kawin (Pasal 186)
+
+Anak luar kawin hanya bernasab dan berhubungan waris dengan ibu dan
+keluarga ibu. Mode KHI menghitung anak luar kawin sebagai anak hanya
+bila pewaris perempuan; bila pewaris laki-laki, anak luar kawin tidak
+dihitung dan dicatat pada daftar terhalang beserta alasannya.
+
+Kasus uji mode KHI: K01–K10.
 
 ## Cara menjalankan kasus uji
 

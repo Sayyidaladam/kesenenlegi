@@ -681,8 +681,294 @@
    },
    "asal_masalah": 15,
    "catatan": "Muqasamah 2/7 lebih kecil dari sepertiga, jadi kakek mengambil sepertiga harta."
+  },
+  {
+   "id": "K01",
+   "nama": "Pengganti anak laki-laki tanpa batas (Pasal 185)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "anak_laki": 1,
+    "pengganti_anak_laki": [
+     {
+      "cucu_laki": 1,
+      "cucu_perempuan": 1
+     }
+    ]
+   },
+   "hasil_kelompok": {
+    "istri": "1/8",
+    "anak_laki": "7/16",
+    "pengganti_anak_laki": "7/16"
+   },
+   "hasil_per_orang": {
+    "istri": "1/8",
+    "anak_laki": "7/16"
+   },
+   "hasil_pengganti": [
+    {
+     "dari": "anak_laki",
+     "bagian": "7/16",
+     "cucu_laki": "7/24",
+     "cucu_perempuan": "7/48"
+    }
+   ],
+   "asal_masalah": 48,
+   "catatan": "Anak laki-laki yang meninggal lebih dulu dianggap hidup: sisa 7/8 dibagi dua anak laki-laki. Stirps berbagi 2:1 di dalam."
+  },
+  {
+   "id": "K02",
+   "nama": "Batas Pasal 185 ayat (2) mengikat stirps anak laki-laki",
+   "mode_khi": true,
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "pengganti_anak_laki": [
+     {
+      "cucu_laki": 2
+     }
+    ]
+   },
+   "hasil_kelompok": {
+    "anak_perempuan": "2/3",
+    "pengganti_anak_laki": "1/3"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "2/3"
+   },
+   "hasil_pengganti": [
+    {
+     "dari": "anak_laki",
+     "bagian": "1/3",
+     "cucu_laki": "1/6"
+    }
+   ],
+   "asal_masalah": 6,
+   "catatan": "Hipotetis anak laki-laki 2/3 melebihi bagian anak perempuan yang hidup (1/3); stirps dibatasi 1/3 dan kelebihannya kembali ke anak perempuan."
+  },
+  {
+   "id": "K03",
+   "nama": "Semua anak meninggal lebih dulu (tanpa batas)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "pengganti_anak_laki": [
+     {
+      "cucu_perempuan": 2
+     }
+    ],
+    "pengganti_anak_perempuan": [
+     {
+      "cucu_laki": 1
+     }
+    ]
+   },
+   "hasil_kelompok": {
+    "pengganti_anak_laki": "2/3",
+    "pengganti_anak_perempuan": "1/3"
+   },
+   "hasil_per_orang": {},
+   "hasil_pengganti": [
+    {
+     "dari": "anak_laki",
+     "bagian": "2/3",
+     "cucu_perempuan": "1/3"
+    },
+    {
+     "dari": "anak_perempuan",
+     "bagian": "1/3",
+     "cucu_laki": "1/3"
+    }
+   ],
+   "asal_masalah": 3,
+   "catatan": "Tidak ada anak kandung yang hidup, jadi batas Pasal 185 ayat (2) tidak berlaku; stirps berdiri seperti anak yang diganti (2:1)."
+  },
+  {
+   "id": "K04",
+   "nama": "Pengganti anak perempuan bersama istri dan ibu (radd)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "ibu": 1,
+    "anak_perempuan": 1,
+    "pengganti_anak_perempuan": [
+     {
+      "cucu_laki": 1,
+      "cucu_perempuan": 1
+     }
+    ]
+   },
+   "hasil_kelompok": {
+    "istri": "1/8",
+    "ibu": "7/40",
+    "anak_perempuan": "7/20",
+    "pengganti_anak_perempuan": "7/20"
+   },
+   "hasil_per_orang": {
+    "istri": "1/8",
+    "ibu": "7/40",
+    "anak_perempuan": "7/20"
+   },
+   "hasil_pengganti": [
+    {
+     "dari": "anak_perempuan",
+     "bagian": "7/20",
+     "cucu_laki": "7/30",
+     "cucu_perempuan": "7/60"
+    }
+   ],
+   "asal_masalah": 120,
+   "catatan": "Dua anak perempuan efektif: 2/3, lalu radd 1/24 ke ibu dan anak perempuan; per anak perempuan 7/20."
+  },
+  {
+   "id": "K05",
+   "nama": "Wasiat wajibah sepertiga untuk anak angkat (Pasal 209)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "anak_laki": 1,
+    "wasiat_wajibah": "1/3"
+   },
+   "hasil_kelompok": {
+    "istri": "1/12",
+    "anak_laki": "7/12",
+    "wasiat_wajibah": "1/3"
+   },
+   "hasil_per_orang": {
+    "istri": "1/12",
+    "anak_laki": "7/12",
+    "wasiat_wajibah": "1/3"
+   },
+   "asal_masalah": 12,
+   "catatan": "Wasiat wajibah 1/3 diambil sebelum faraid; faraid dihitung dari 2/3 sisa."
+  },
+  {
+   "id": "K06",
+   "nama": "Wasiat wajibah 1/6 untuk dua penerima",
+   "mode_khi": true,
+   "ahli_waris": {
+    "suami": 1,
+    "anak_perempuan": 1,
+    "wasiat_wajibah": "1/6",
+    "penerima_wasiat_wajibah": 2
+   },
+   "hasil_kelompok": {
+    "suami": "5/24",
+    "anak_perempuan": "5/8",
+    "wasiat_wajibah": "1/6"
+   },
+   "hasil_per_orang": {
+    "suami": "5/24",
+    "anak_perempuan": "5/8",
+    "wasiat_wajibah": "1/12"
+   },
+   "asal_masalah": 24,
+   "catatan": "Faraid dari 5/6: suami 1/4 dan anak perempuan 3/4 (fard + radd), lalu diskalakan."
+  },
+  {
+   "id": "K07",
+   "nama": "Anak luar kawin mewarisi dari pewaris perempuan (Pasal 186)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "pewaris_perempuan": 1,
+    "suami": 1,
+    "anak_luar_kawin_laki": 1,
+    "anak_luar_kawin_perempuan": 1
+   },
+   "hasil_kelompok": {
+    "suami": "1/4",
+    "anak_laki": "1/2",
+    "anak_perempuan": "1/4"
+   },
+   "hasil_per_orang": {
+    "suami": "1/4",
+    "anak_laki": "1/2",
+    "anak_perempuan": "1/4"
+   },
+   "asal_masalah": 4,
+   "catatan": "Anak luar kawin bernasab kepada ibu, jadi dihitung sebagai anak pewaris perempuan."
+  },
+  {
+   "id": "K08",
+   "nama": "Anak luar kawin tidak mewarisi dari pewaris laki-laki (Pasal 186)",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "ayah": 1,
+    "anak_luar_kawin_laki": 1
+   },
+   "hasil_kelompok": {
+    "istri": "1/4",
+    "ayah": "3/4"
+   },
+   "hasil_per_orang": {
+    "istri": "1/4",
+    "ayah": "3/4"
+   },
+   "asal_masalah": 4,
+   "catatan": "Pewaris laki-laki: anak luar kawin tidak dihitung; istri 1/4 (tanpa anak), ayah mengambil sisa."
+  },
+  {
+   "id": "K09",
+   "nama": "Pengganti anak laki-laki menghalangi saudara kandung",
+   "mode_khi": true,
+   "ahli_waris": {
+    "istri": 1,
+    "saudara_laki_kandung": 1,
+    "pengganti_anak_laki": [
+     {
+      "cucu_laki": 1
+     }
+    ]
+   },
+   "hasil_kelompok": {
+    "istri": "1/8",
+    "pengganti_anak_laki": "7/8"
+   },
+   "hasil_per_orang": {
+    "istri": "1/8"
+   },
+   "hasil_pengganti": [
+    {
+     "dari": "anak_laki",
+     "bagian": "7/8",
+     "cucu_laki": "7/8"
+    }
+   ],
+   "asal_masalah": 8,
+   "catatan": "Anak laki-laki efektif menghalangi saudara kandung; stirps mengambil seluruh sisa."
+  },
+  {
+   "id": "K10",
+   "nama": "Batas pengganti dan wasiat wajibah sekaligus",
+   "mode_khi": true,
+   "ahli_waris": {
+    "anak_perempuan": 1,
+    "pengganti_anak_laki": [
+     {
+      "cucu_perempuan": 1
+     }
+    ],
+    "wasiat_wajibah": "1/4"
+   },
+   "hasil_kelompok": {
+    "anak_perempuan": "1/2",
+    "pengganti_anak_laki": "1/4",
+    "wasiat_wajibah": "1/4"
+   },
+   "hasil_per_orang": {
+    "anak_perempuan": "1/2",
+    "wasiat_wajibah": "1/4"
+   },
+   "hasil_pengganti": [
+    {
+     "dari": "anak_laki",
+     "bagian": "1/4",
+     "cucu_perempuan": "1/4"
+    }
+   ],
+   "asal_masalah": 4,
+   "catatan": "Faraid 3/4 setelah wasiat wajibah 1/4; di dalamnya stirps dibatasi seperti K02."
   }
  ],
  "keterangan": "Kasus uji kalkulator faraid legal-tech-lab. Semua pecahan adalah bagian dari harta warisan bersih (setelah biaya jenazah, utang, dan wasiat maksimal sepertiga). Nilai hasil_kelompok adalah total untuk kelompok ahli waris; hasil_per_orang adalah bagian tiap orang dalam kelompok itu. Kasus F01-F22 memakai mode kakek hanafi (bawaan), S01-S12 memakai mode syafii (muqasamah).",
- "versi": "0.1"
+ "versi": "0.2"
 }

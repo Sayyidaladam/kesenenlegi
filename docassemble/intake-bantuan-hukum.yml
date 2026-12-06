@@ -48,13 +48,18 @@ fields:
     datatype: radio
     choices:
       - Keluarga & perkawinan
-      - Waris
+      - Waris & wasiat
       - Tanah & properti
       - Ketenagakerjaan
       - Konsumen
+      - Usaha & korporasi
+      - Keuangan & perbankan
       - Pidana
       - Perdata umum
-      - Tata usaha negara
+      - Tata usaha negara & administrasi
+      - Lingkungan hidup & sumber daya alam
+      - Digital, data & kekayaan intelektual
+      - Kesehatan
       - Lainnya
   - Ceritakan masalahnya secara singkat: uraian_masalah
     input type: area

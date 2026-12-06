@@ -24,6 +24,8 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 | `docs/faraid/` | Spesifikasi kaidah kalkulator faraid (furud, hijab, asabah, aul, radd) dan jembatan KHI |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
 | `taksonomi/` | Taksonomi masalah hukum Indonesia untuk *issue spotting* (CSV 3 tingkat: bidang, kategori, sub-isu berkode stabil) |
+| `otak/` | Korpus pengetahuan (*second brain*) kajian celah: peraturan, pasal, putusan, dan konsep terstruktur yang dirujuk register temuan di `kajian-celah/` |
+| `kajian-celah/` | Program kajian celah peraturan & uji materiil: register temuan terverifikasi pasal demi pasal dan dossier usulan gugatan MK/MA |
 | `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
 | `docs/` | Halaman lab publik **Kesenen Legi** (GitHub Pages): penjelajah modul, peta celah, glosarium, status kejujuran |
 

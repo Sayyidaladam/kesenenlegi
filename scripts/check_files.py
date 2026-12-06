@@ -35,6 +35,8 @@ for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
             "glosarium/glosarium-legal-tech.csv",
             "taksonomi/taksonomi-masalah-hukum.csv",
             "taksonomi/README.md", "docs/index.html",
+            "otak/README.md", "otak/peraturan.csv", "otak/pasal.csv",
+            "otak/putusan.csv", "kajian-celah/temuan-celah.csv",
             ".github/workflows/validate.yml"] + INTERVIEWS + PACKAGE_FILES:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")
@@ -70,7 +72,7 @@ if csv_path.is_file():
         seen.add(key)
 
 # --- Tautan relatif Markdown harus menunjuk berkas yang ada ---
-for rel in ["README.md", "riset/peta-lab-legal-tech.md"]:
+for rel in ["README.md", "riset/peta-lab-legal-tech.md", "otak/README.md"]:
     md_path = ROOT / rel
     if not md_path.is_file():
         continue
@@ -248,6 +250,132 @@ if yaml is not None and taxonomy_l1_labels:
                     choices = f.get("choices")
         if choices != taxonomy_l1_labels + ["Lainnya"]:
             errors.append("intake: pilihan Kategori masalah tidak sama dengan bidang taksonomi + Lainnya")
+
+# --- Korpus otak (second brain) dan register temuan celah ---
+def _read_csv(rel, expected_header):
+    path = ROOT / rel
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    if not rows or rows[0] != expected_header:
+        errors.append(f"{rel}: header tidak sesuai skema")
+        return []
+    out = []
+    for i, row in enumerate(rows[1:], start=2):
+        if len(row) != len(expected_header):
+            errors.append(f"{rel} baris {i}: harus {len(expected_header)} kolom")
+            continue
+        out.append((i, [c.strip() for c in row]))
+    return out
+
+
+def _tokens(cell):
+    return [t.strip() for t in cell.split(";") if t.strip()]
+
+
+_tax_codes = set()
+_tax_l1 = set()
+if taxonomy_path.is_file():
+    with taxonomy_path.open(encoding="utf-8") as fh:
+        for row in list(csv.reader(fh))[1:]:
+            if len(row) >= 2:
+                _tax_codes.add(row[0].strip())
+                if row[1].strip() == "1":
+                    _tax_l1.add(row[0].strip())
+
+_temuan_rows = _read_csv(
+    "kajian-celah/temuan-celah.csv",
+    ["kode_temuan", "peraturan", "pasal_objek", "jenis_celah", "batu_uji",
+     "pasal_pembanding", "uraian_pertentangan", "dampak_warga", "jalur",
+     "kekuatan_bukti", "calon_pemohon", "status", "sumber"])
+_temuan_codes = set()
+_STATUS_TANGGA = {"kandidat", "temuan terverifikasi", "dossier selesai",
+                  "siap tinjau", "keputusan pengguna", "gugur",
+                  "berperkara", "diputus"}
+for i, r in _temuan_rows:
+    kode = r[0]
+    if kode in _temuan_codes:
+        errors.append(f"temuan-celah baris {i}: kode duplikat: {kode}")
+    _temuan_codes.add(kode)
+    for tok in _tokens(r[3]):
+        if tok not in {f"C{n}" for n in range(1, 9)}:
+            errors.append(f"temuan-celah baris {i}: jenis_celah tidak dikenal: {tok}")
+    if r[8] not in ("MK", "MA", "harmonisasi"):
+        errors.append(f"temuan-celah baris {i}: jalur harus MK/MA/harmonisasi")
+    if r[9] not in ("1", "2", "3", "4", "5"):
+        errors.append(f"temuan-celah baris {i}: kekuatan_bukti harus 1-5")
+    if r[11] not in _STATUS_TANGGA:
+        errors.append(f"temuan-celah baris {i}: status di luar tangga: {r[11]}")
+    if not r[5] or not r[12]:
+        errors.append(f"temuan-celah baris {i}: pasal_pembanding/sumber kosong")
+
+_peraturan_rows = _read_csv(
+    "otak/peraturan.csv",
+    ["id_peraturan", "jenis", "nomor", "tahun", "judul", "hierarki",
+     "tanggal_pengundangan", "status", "id_induk_delegasi",
+     "kode_bidang_taksonomi", "sumber_url", "tanggal_cek", "catatan"])
+_peraturan_ids = {r[0] for _, r in _peraturan_rows}
+for i, r in _peraturan_rows:
+    if [x[0] for _, x in _peraturan_rows].count(r[0]) > 1:
+        errors.append(f"otak/peraturan baris {i}: id duplikat: {r[0]}")
+    if r[7] not in ("berlaku", "diubah", "dicabut", "pedoman"):
+        errors.append(f"otak/peraturan baris {i}: status tidak dikenal: {r[7]}")
+    if r[8] and r[8] not in _peraturan_ids:
+        errors.append(f"otak/peraturan baris {i}: induk delegasi tidak ditemukan: {r[8]}")
+    for tok in _tokens(r[9]):
+        if _tax_l1 and tok not in _tax_l1:
+            errors.append(f"otak/peraturan baris {i}: kode bidang bukan bidang taksonomi: {tok}")
+    if not r[10].startswith(("http://", "https://")):
+        errors.append(f"otak/peraturan baris {i}: sumber_url harus URL resmi")
+    if not re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", r[11]):
+        errors.append(f"otak/peraturan baris {i}: tanggal_cek harus YYYY[-MM[-DD]]")
+
+_pasal_rows = _read_csv(
+    "otak/pasal.csv",
+    ["id_pasal", "id_peraturan", "pasal", "ayat", "ringkasan_norma",
+     "jenis_norma", "frasa_kunci", "sumber_url", "kode_temuan_terkait"])
+_pasal_ids = set()
+for i, r in _pasal_rows:
+    if r[0] in _pasal_ids:
+        errors.append(f"otak/pasal baris {i}: id duplikat: {r[0]}")
+    _pasal_ids.add(r[0])
+    if r[1] not in _peraturan_ids:
+        errors.append(f"otak/pasal baris {i}: id_peraturan tidak ditemukan: {r[1]}")
+    if r[5] not in ("kewenangan", "hak", "larangan", "kewajiban",
+                    "prosedur", "sanksi", "definisi"):
+        errors.append(f"otak/pasal baris {i}: jenis_norma tidak dikenal: {r[5]}")
+    if not r[7].startswith(("http://", "https://")):
+        errors.append(f"otak/pasal baris {i}: sumber_url harus URL resmi")
+    for tok in _tokens(r[8]):
+        if tok not in _temuan_codes:
+            errors.append(f"otak/pasal baris {i}: kode temuan tidak ditemukan: {tok}")
+
+_putusan_rows = _read_csv(
+    "otak/putusan.csv",
+    ["id_putusan", "forum", "nomor", "tanggal", "amar_ringkas",
+     "id_pasal_ditafsir", "nilai_preseden", "kode_subisu", "sumber_url",
+     "catatan"])
+_putusan_ids = set()
+for i, r in _putusan_rows:
+    if r[0] in _putusan_ids:
+        errors.append(f"otak/putusan baris {i}: id duplikat: {r[0]}")
+    _putusan_ids.add(r[0])
+    for tok in _tokens(r[5]):
+        if tok not in _pasal_ids:
+            errors.append(f"otak/putusan baris {i}: pasal ditafsir tidak ditemukan: {tok}")
+    for tok in _tokens(r[7]):
+        if _tax_codes and tok not in _tax_codes:
+            errors.append(f"otak/putusan baris {i}: kode sub-isu tidak ditemukan: {tok}")
+    if not r[8].startswith(("http://", "https://")):
+        errors.append(f"otak/putusan baris {i}: sumber_url harus URL resmi")
+
+_known_nodes = _tax_codes | _pasal_ids | _peraturan_ids | _putusan_ids | _temuan_codes
+for md_path in sorted((ROOT / "otak" / "konsep").glob("*.md")):
+    for target in re.findall(r"\[\[([^\]]+)\]\]", md_path.read_text(encoding="utf-8")):
+        if target.strip() not in _known_nodes:
+            errors.append(
+                f"{md_path.relative_to(ROOT)}: wikilink tidak dikenal: {target.strip()}")
 
 for w in warnings:
     print("PERINGATAN:", w)

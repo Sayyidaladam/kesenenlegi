@@ -194,7 +194,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <a class="btn ghost" href="https://github.com/Sayyidaladam/kesenenlegi">Lihat repo di GitHub</a>
     </div>
     <div class="honesty"><strong>Status kejujuran.</strong> Ketiga modul wawancara di lab ini berstatus
-    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 66 kasus uji), tetapi
+    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 83 kasus uji), tetapi
     <strong>belum diuji di server Docassemble</strong>. Seperti lab saudara kami
     <a href="https://sayyidaladam.github.io/geometryqu/">geometryqu</a>, setiap klaim di halaman ini berlabel statusnya:
     uji, jangan langsung percaya.</div>
@@ -384,7 +384,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Kalkulator Waris Faraid</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
-        <td>Lulus: 66/66 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), dan radd (jumhur vs Pasal 193 KHI)</td>
+        <td>Lulus: 83/83 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), radd (jumhur vs Pasal 193 KHI), serta cakupan saudara seayah (Pasal 182), paman (Pasal 174), dan penegas munasakhah</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Taksonomi masalah hukum</strong></td>
@@ -405,7 +405,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <ul class="roadmap">
       <li class="done">✔ v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI</li>
       <li class="done">✔ Modul surat kuasa khusus (perorangan &amp; badan hukum) — draf v0.1</li>
-      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), dan radd (66/66 kasus uji lulus lokal)</li>
+      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), radd, saudara seayah, paman, dan penegas munasakhah (83/83 kasus uji lulus lokal)</li>
       <li class="done">✔ Taksonomi masalah hukum Indonesia v0.2 — 13 bidang, 59 kategori, 129 sub-isu (hasil audit adversarial AI)</li>
       <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> tayang di GitHub Pages, mengikuti pola geometryqu</li>
       <li class="next">→ Uji wawancara Docassemble di server dan perbaiki dari hasil uji (terjadwal Desember 2026)</li>
@@ -477,7 +477,7 @@ const MODUL = {
     ]
   },
   faraid: {
-    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI v0.3 (ahli waris pengganti, anak luar kawin bercabang, wasiat wajibah terhitung, radd Pasal 193). Lulus 66/66 kasus uji lokal.",
+    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI v0.3 (ahli waris pengganti, anak luar kawin bercabang, wasiat wajibah terhitung, radd Pasal 193). Lulus 83/83 kasus uji lokal.",
     src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
     steps: [
       {t:"Pewaris & pasangan", d:"Nama pewaris (boleh dikosongkan), pewaris laki-laki atau perempuan, lalu pasangannya: istri 0–4 yang berbagi rata bagian istri, atau suami yang masih hidup."},

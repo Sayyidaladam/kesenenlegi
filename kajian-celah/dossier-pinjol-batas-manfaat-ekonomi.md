@@ -2,7 +2,11 @@
 
 Status: DRAF KAJIAN — bukan nasihat hukum, bukan permohonan yang
 sudah diajukan. Disusun 6 Desember 2026 mengikuti templat dossier
-program kajian celah. Kode temuan: KEU-CELAH-01.
+program kajian celah. Kode temuan: KEU-CELAH-01. Paket pengajuan
+hak uji materiil ke MA sudah disiapkan sebagai Langkah 2 Fase 3:
+`pengajuan-hum-pinjol.md` (draf permohonan format resmi, analisis
+pemohon ber-standing, checklist pendaftaran). Paket itu persiapan
+berkas; pengajuan nyata tetap keputusan pemohon ber-standing.
 
 ## 1. Identitas peraturan objek
 
@@ -24,8 +28,11 @@ program kajian celah. Kode temuan: KEU-CELAH-01.
   manfaat ekonomi adalah tingkat imbal hasil termasuk
   bunga/margin/bagi hasil, biaya administrasi/komisi/fee
   platform/ujrah yang setara, dan biaya lainnya selain denda
-  keterlambatan, biaya tanda tangan elektronik bersertifikat, dan
-  pajak; ayat (3) "Batas maksimum manfaat ekonomi Pendanaan
+  keterlambatan, bea meterai, biaya tanda tangan elektronik yang
+  telah diamankan dengan sertifikat elektronik, dan pajak (bunyi
+  ayat (2) huruf c dikoreksi 6 Desember 2026 dari naskah lengkap
+  POJK; koreksi tidak mengubah dalil); ayat (3) "Batas maksimum
+  manfaat ekonomi Pendanaan
   sebagaimana dimaksud pada ayat (1) ditetapkan oleh Otoritas Jasa
   Keuangan."
 - Bunyi norma pelaksana (SEOJK 19/2025 Bagian XIV angka 3): batas
@@ -188,10 +195,18 @@ program kajian celah. Kode temuan: KEU-CELAH-01.
 - Siaran pers OJK peluncuran Roadmap LPBBTI 2023–2028 — SEOJK
   19/2023 sebagai tindak lanjut POJK 10/2022 yang mengatur batas
   maksimum manfaat ekonomi.
-- Bahan yang masih harus dikumpulkan sebelum pengajuan: naskah
-  lengkap POJK 40/2024 dari JDIH OJK, putusan-putusan MA mengenai
-  objek hak uji materiil berbentuk surat edaran, dan contoh
-  perjanjian pendanaan calon pemohon (teranonimkan).
+- Bahan yang semula masih harus dikumpulkan sudah dikumpulkan
+  pada penyusunan paket pengajuan (`pengajuan-hum-pinjol.md`
+  bagian 0): naskah lengkap POJK 40/2024 terverifikasi (Pasal
+  140, peralihan Pasal 227, penutup Pasal 235–237), SEOJK
+  19/2025 Bagian XIV terverifikasi dari naskah resmi OJK, dan
+  preseden MA soal surat edaran sebagai objek HUM terkonfirmasi
+  nomor dan pokoknya (04 P/HUM/2008, 23 P/HUM/2009, 03 P/HUM/2010,
+  37 P/HUM/2008, beserta preseden penolakan yang harus
+  dibedakan). Yang masih kurang sebelum pengajuan nyata: salinan
+  resmi putusan preseden dari Direktori Putusan MA, pemohon
+  nyata beserta dokumen kerugiannya, dan konfirmasi
+  administratif kepaniteraan (biaya dan rangkap salinan).
 
 ## 7. Petitum usulan
 
@@ -224,6 +239,7 @@ Memohon kepada Mahkamah Agung untuk:
 - Keputusan pengguna (6 Desember 2026): kajian diterbitkan
   sebagai kajian publik (kajian-publik-pinjol.md dan halaman
   Kesenen Legi), dan persiapan pengajuan hak uji materiil ke MA
-  dikerjakan berurutan sesudahnya. Pengajuan resmi tetap keputusan
-  pemohon yang memiliki kedudukan hukum; tidak ada kontak ke
-  pihak mana pun tanpa keputusan pengguna.
+  dikerjakan berurutan sesudahnya. Persiapan itu selesai sebagai
+  paket `pengajuan-hum-pinjol.md` (Langkah 2 Fase 3). Pengajuan
+  resmi tetap keputusan pemohon yang memiliki kedudukan hukum;
+  tidak ada kontak ke pihak mana pun tanpa keputusan pengguna.

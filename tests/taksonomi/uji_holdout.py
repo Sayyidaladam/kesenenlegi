@@ -1,67 +1,48 @@
 """Uji hold-out kata kunci taksonomi.
 
 Menjalankan korpus hold-out (kasus nyata yang tidak dipakai menyusun
-kata kunci) terhadap taksonomi/taksonomi-masalah-hukum.csv dengan
-pencocokan frasa berbatas kata. Bidang dengan skor tertinggi adalah
-prediksi; seri dimenangkan bidang yang cocok lebih dulu menurut urutan
-CSV dan dicatat sebagai seri.
+kata kunci) terhadap taksonomi/taksonomi-masalah-hukum.csv memakai
+algoritma acuan lab di taksonomi/issue_spotting.py (pencocokan frasa
+berbatas kata, frasa terpanjang menang, multi-label, prioritas
+penyalahgunaan identitas). Bidang sub-isu teratas adalah prediksi;
+sub-isu lain yang ikut cocok dicatat sebagai kandidat multi-label.
 
 Aturan hold-out: jangan mengubah kata kunci berdasarkan kegagalan di
 sini lalu mengklaim hasil yang sama sebagai validasi. Perbaikan kata
 kunci memerlukan korpus hold-out baru.
+
+Catatan v0.2 (5 Desember 2026): taksonomi berubah sesudah korpus ini
+dibekukan karena peninjauan AI putaran 1 yang independen dari korpus
+ini (lihat riset/validasi-ai.md). Hasil uji di bawah karenanya
+mengukur generalisasi v0.2; kegagalan yang tersisa adalah temuan
+untuk putaran berikutnya dan memerlukan korpus hold-out baru sebelum
+diklaim sebagai validasi.
 """
-import csv
 import json
-import re
 import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[2]
-TAKSONOMI = AKAR / "taksonomi" / "taksonomi-masalah-hukum.csv"
+sys.path.insert(0, str(AKAR / "taksonomi"))
+from issue_spotting import muat_subisu, peringkat  # noqa: E402
+
 KORPUS = Path(__file__).with_name("korpus_holdout.json")
 
 
-def muat_kata_kunci():
-    rows = list(csv.DictReader(TAKSONOMI.open(encoding="utf-8")))
-    bidang = {r["kode"]: r["label_id"] for r in rows if r["level"] == "1"}
-    kata = []
-    for r in rows:
-        if r["kata_kunci"]:
-            for frasa in r["kata_kunci"].split(";"):
-                frasa = frasa.strip().lower()
-                if frasa:
-                    kata.append((frasa, r["kode"], r["kode"].split("-")[0]))
-    return bidang, kata
-
-
-def prediksi(teks, kata):
-    t = teks.lower()
-    skor = {}
-    cocok = []
-    for frasa, kode, b in kata:
-        if re.search(r"(?<![a-z])" + re.escape(frasa) + r"(?![a-z])", t):
-            skor[b] = skor.get(b, 0) + 1
-            cocok.append((frasa, kode))
-    if not skor:
-        return None, 0, cocok, []
-    tertinggi = max(skor.values())
-    pemenang = [b for b, s in skor.items() if s == tertinggi]
-    return pemenang[0], tertinggi, cocok, pemenang
-
-
 def main():
-    bidang, kata = muat_kata_kunci()
+    subisu = muat_subisu()
     korpus = json.loads(KORPUS.read_text(encoding="utf-8"))
     lulus = 0
     for kasus in korpus["kasus"]:
-        pred, skor, cocok, pemenang = prediksi(kasus["teks"], kata)
+        hasil = peringkat(kasus["teks"], subisu)
+        teratas = hasil[0][0] if hasil else None
+        pred = teratas.split("-")[0] if teratas else None
         ok = pred == kasus["bidang"]
         lulus += ok
-        seri = " SERI:" + ",".join(pemenang) if len(pemenang) > 1 else ""
+        kandidat = [(k, f) for k, f in hasil[:3]]
         print(
-            f'{kasus["id"]} harap {kasus["bidang"]} ({bidang[kasus["bidang"]]}) '
-            f'prediksi {pred} skor {skor} {"SESUAI" if ok else "TIDAK SESUAI"}{seri} '
-            f'cocok={cocok}'
+            f'{kasus["id"]} harap {kasus["bidang"]} prediksi {pred} '
+            f'({"SESUAI" if ok else "TIDAK SESUAI"}) kandidat={kandidat}'
         )
     total = len(korpus["kasus"])
     print(f"TOTAL {lulus}/{total}")

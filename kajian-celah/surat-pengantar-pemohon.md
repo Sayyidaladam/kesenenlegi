@@ -1,8 +1,13 @@
 # Surat Pengantar Paket Pengajuan untuk Calon Pemohon
 
-Status: DRAF SIAP TINJAU pengguna — belum terkirim ke pihak mana
-pun. Disusun 6 Desember 2026. Pengiriman hanya dilakukan sesudah
-persetujuan pengguna, lewat kanal resmi organisasi penerima.
+Status: TERKIRIM 6 Desember 2026 atas persetujuan pengguna,
+lewat kanal resmi organisasi penerima. Surat 001/KL-HUM/XII/2026
+terkirim ke konsumen@ylki.or.id (kanal resmi YLKI dari
+pelayanan.ylki.or.id) dan surat 002/KL-MK/XII/2026 terkirim ke
+serikatpai@gmail.com (kanal resmi SPAI), masing-masing dengan
+lampiran PDF paketnya. Pengingat sopan dijadwalkan 20 Desember
+2026 bila belum ada tanggapan; tanggapan dicatat apa adanya di
+berkas ini.
 
 Paket ini berisi dua surat pengantar: (A) paket hak uji materiil
 pinjol ke Mahkamah Agung untuk organisasi perlindungan konsumen,

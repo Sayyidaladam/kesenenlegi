@@ -33,7 +33,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 - [ ] Uji wawancara Docassemble di server dan perbaiki dari hasil uji
 - [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
 - [x] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu — draf v0.1 dengan 49 kasus uji lulus lokal (termasuk mode muqasamah Syafi'i, mode KHI Pasal 185/186/209, dan radd Pasal 193), belum diuji di server
-- [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.1: 13 bidang, 58 kategori, 113 sub-isu; belum divalidasi praktisi
+- [x] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia) — draf v0.2: 13 bidang, 59 kategori, 129 sub-isu; ditinjau AI putaran 1 (49/49 uji spotting), belum divalidasi praktisi
 - [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — tayang di [sayyidaladam.github.io/kesenenlegi](https://sayyidaladam.github.io/kesenenlegi/) dengan latar karung goni khas almamater UGM
 
 ## Status kejujuran

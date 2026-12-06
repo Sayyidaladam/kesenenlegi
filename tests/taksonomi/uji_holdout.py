@@ -1,12 +1,20 @@
 """Uji hold-out kata kunci taksonomi.
 
 Menjalankan korpus hold-out (kasus nyata yang tidak dipakai menyusun
-kata kunci) terhadap pengklasifikasi pada pengklasifikasi.py.
+kata kunci) terhadap pengklasifikasi acuan lab
+(``taksonomi/issue_spotting.py`` melalui ``pengklasifikasi.py``).
 Bidang dengan skor tertinggi adalah prediksi.
 
 Aturan hold-out: jangan mengubah kata kunci berdasarkan kegagalan di
 sini lalu mengklaim hasil yang sama sebagai validasi. Perbaikan kata
 kunci memerlukan korpus hold-out baru.
+
+Catatan v0.2 (5 Desember 2026): taksonomi berubah sesudah korpus v1
+dan v2 dibekukan, karena peninjauan AI putaran 1 yang independen dari
+kedua korpus itu (lihat riset/validasi-ai.md). Hasil uji terhadap
+korpus lama karenanya mengukur generalisasi v0.2; kegagalan yang
+tersisa adalah temuan untuk putaran berikutnya dan memerlukan korpus
+hold-out baru (v3) sebelum diklaim sebagai validasi.
 
 Pemakaian: python3 tests/taksonomi/uji_holdout.py [korpus.json]
 """

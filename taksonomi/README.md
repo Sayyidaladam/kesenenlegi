@@ -29,7 +29,10 @@ Kolom CSV: `kode`, `level`, `kode_induk`, `label_id`, `label_en`,
 - `forum_utama` adalah forum yang lazim menangani sub-isu tersebut.
 - `rujukan` adalah dasar hukum utama, bukan nasihat hukum.
 
-Versi 0.1 memuat 13 bidang, 58 kategori, dan 113 sub-isu.
+Versi 0.2 memuat 13 bidang, 59 kategori, dan 129 sub-isu (201 baris).
+Versi 0.1 (184 baris) ditinjau AI secara adversarial pada 5 Desember
+2026; temuan dan perbaikannya dicatat di
+[`../riset/validasi-ai.md`](../riset/validasi-ai.md).
 
 ## Dasar penyusunan
 
@@ -68,11 +71,30 @@ masalah yang ditulis pemohon.
 
 ## Pemakaian untuk issue spotting
 
+Implementasi acuannya adalah [`issue_spotting.py`](issue_spotting.py),
+diuji oleh `tests/taksonomi/test_spotting.py` (49 cerita: contoh dasar
+lab, cerita adversarial berbahasa sehari-hari, dan kasus false
+positive dari peninjauan AI) dan korpus hold-out kasus nyata di
+`tests/taksonomi/uji_holdout.py`:
+
 1. Normalisasi cerita pengguna menjadi huruf kecil.
-2. Cocokkan frasa `kata_kunci` setiap sub-isu sebagai substring.
-3. Urutkan sub-isu dari jumlah frasa cocok terbanyak; bidangnya adalah
+2. Cocokkan frasa `kata_kunci` setiap sub-isu sebagai frasa **berbatas
+   kata**, bukan substring bebas (agar "rups" tidak cocok di dalam
+   "korupsi").
+3. Untuk satu sub-isu, frasa cocok terpanjang menang dan frasa yang
+   tumpang tindih tidak dihitung lagi, mencegah penghitungan ganda
+   frasa bersarang.
+4. Skor sub-isu adalah (jumlah frasa, total karakter frasa); seri
+   diputus oleh kode terkecil agar deterministik. Bidang adalah
    awalan kode sub-isu teratas.
-4. Tampilkan sub-isu teratas beserta `forum_utama` sebagai saran awal,
+5. Keluaran bersifat **multi-label**: semua sub-isu yang cocok
+   ditampilkan terurut. Pasangan tumpang tindih yang dikenal
+   (misalnya KDRT pada KEL-05-01 dan PID-01-02) keduanya tampil,
+   karena keduanya jalur yang sah.
+6. Bila frasa penyalahgunaan identitas cocok pada DIG-01-02, sub-isu
+   itu didahulukan atas KON-04-01 dan KEU-03-01: akar masalahnya
+   adalah penyalahgunaan data, bukan penagihannya.
+7. Tampilkan sub-isu teratas beserta `forum_utama` sebagai saran awal,
    bukan kesimpulan hukum.
 
 Pencocokan kata kunci adalah garis dasar yang transparan. Ia tidak

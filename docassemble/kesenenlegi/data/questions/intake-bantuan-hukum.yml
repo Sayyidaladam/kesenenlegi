@@ -8,8 +8,8 @@ metadata:
     Bagian dari Lab Legal Tech — https://github.com/Sayyidaladam/kesenenlegi
   authors:
     - name: Ahmad Sayyid Al Adam
-  revision_date: 2026-12-05
-  version: "0.1"
+  revision_date: 2026-12-06
+  version: "0.2"
 ---
 objects:
   - pemohon: Individual
@@ -72,6 +72,248 @@ fields:
       - Ada tenggat / panggilan resmi dalam 14 hari
       - Sedang berjalan, tanpa tenggat dekat
       - Baru rencana / konsultasi awal
+
+---
+mandatory: True
+code: |
+  # Minta pertanyaan klarifikasi yang relevan dengan kategori terpilih.
+  # Variabel klar_* hanya ditanyakan bila dirujuk di sini.
+  if kategori_masalah in ("Keuangan & perbankan", "Digital, data & kekayaan intelektual", "Konsumen"):
+      klar_identitas
+  if kategori_masalah in ("Keuangan & perbankan", "Konsumen"):
+      klar_jenis_utang
+      klar_penagihan
+  if kategori_masalah == "Digital, data & kekayaan intelektual":
+      klar_data_bocor
+  if kategori_masalah in ("Konsumen", "Pidana", "Digital, data & kekayaan intelektual"):
+      klar_penipuan
+  if kategori_masalah == "Keluarga & perkawinan":
+      klar_kdrt_ada
+      if klar_kdrt_ada == "Ya":
+          klar_kdrt_jalur
+      klar_tujuan_keluarga
+  if kategori_masalah == "Tanah & properti":
+      klar_sertifikat
+  if kategori_masalah in ("Usaha & korporasi", "Tata usaha negara & administrasi"):
+      klar_perizinan
+  if kategori_masalah in ("Kesehatan", "Ketenagakerjaan"):
+      klar_bpjs
+---
+question: Klarifikasi — pinjol, paylater, dan identitas
+fields:
+  - Apakah identitas Anda (KTP, nomor HP, atau data pribadi lain) dipakai orang lain tanpa izin, misalnya untuk mengajukan pinjaman?: klar_identitas
+    datatype: radio
+    choices:
+      - Ya, identitas saya dipakai orang lain
+      - Tidak
+      - Tidak tahu
+---
+question: Klarifikasi — jenis utang
+fields:
+  - Utang yang menjadi masalah ini termasuk yang mana?: klar_jenis_utang
+    datatype: radio
+    choices:
+      - Pinjaman online (pinjol)
+      - Paylater / pinjaman aplikasi
+      - Utang konsumen lain
+      - Bukan masalah utang
+---
+question: Klarifikasi — penagihan
+fields:
+  - Bagaimana cara penagihan yang Anda alami?: klar_penagihan
+    datatype: radio
+    choices:
+      - Mengintimidasi / mengancam / menyebarkan data
+      - Wajar, tanpa intimidasi
+      - Tidak ada penagihan
+---
+question: Klarifikasi — data pribadi
+fields:
+  - Apakah masalah ini menyangkut data pribadi Anda yang bocor atau disebarluaskan?: klar_data_bocor
+    datatype: radio
+    choices:
+      - Ya
+      - Tidak
+      - Tidak tahu
+---
+question: Klarifikasi — penipuan
+fields:
+  - Bila masalah ini menyangkut penipuan, bagaimana kejadiannya?: klar_penipuan
+    datatype: radio
+    choices:
+      - Transaksi di platform / marketplace
+      - Toko daring langsung (transfer ke penjual)
+      - Penipuan langsung / tatap muka
+      - Akun diambil alih atau phishing
+      - Bukan penipuan
+---
+question: Klarifikasi — kekerasan dalam rumah tangga
+fields:
+  - Apakah masalah ini menyangkut kekerasan dalam rumah tangga (KDRT)?: klar_kdrt_ada
+    datatype: radio
+    choices:
+      - Ya
+      - Tidak
+---
+question: Klarifikasi — jalur KDRT
+subquestion: |
+  Masalah KDRT dapat ditempuh melalui lebih dari satu jalur sekaligus.
+  Pilih semua jalur yang ingin Anda ketahui atau tempuh.
+fields:
+  - Jalur yang ingin ditempuh: klar_kdrt_jalur
+    datatype: checkboxes
+    choices:
+      - Laporan pidana ke kepolisian
+      - Perlindungan dan penetapan pengadilan
+      - Perceraian
+      - Belum tahu — minta arahan
+---
+question: Klarifikasi — tujuan keluarga
+fields:
+  - Apa tujuan utama yang Anda cari?: klar_tujuan_keluarga
+    datatype: radio
+    choices:
+      - Perceraian
+      - Nafkah istri
+      - Nafkah anak
+      - Perceraian dan nafkah
+      - Lainnya
+---
+question: Klarifikasi — sertifikat tanah
+fields:
+  - Masalah sertifikat tanah Anda termasuk yang mana?: klar_sertifikat
+    datatype: radio
+    choices:
+      - Membatalkan sertifikat yang diterbitkan BPN
+      - Sengketa siapa pemilik yang sah
+      - Koreksi data administratif di BPN
+      - Masalah tanah lain
+---
+question: Klarifikasi — perizinan
+fields:
+  - Masalah perizinan Anda termasuk yang mana?: klar_perizinan
+    datatype: radio
+    choices:
+      - Mengurus izin lewat OSS
+      - Menggugat keputusan pejabat
+      - Izin ditolak atau sanksi administratif
+      - Lainnya
+---
+question: Klarifikasi — BPJS
+fields:
+  - BPJS yang menjadi masalah ini yang mana?: klar_bpjs
+    datatype: radio
+    choices:
+      - BPJS Kesehatan
+      - BPJS Ketenagakerjaan
+      - Bukan BPJS
+---
+code: |
+  def pemilah_klarifikasi(kategori, jawaban):
+      """Petakan jawaban klarifikasi ke sub-isu taksonomi v0.2.
+
+      Mengembalikan daftar dict {kode, label, forum, catatan}. Ini alat
+      bantu pencatatan untuk pemberi bantuan hukum, bukan penetapan
+      kategori final; kategori tidak ditetapkan diam-diam.
+      """
+      hasil = []
+      def tambah(kode, label, forum, catatan):
+          hasil.append({"kode": kode, "label": label, "forum": forum, "catatan": catatan})
+      if jawaban.get("identitas") == "Ya, identitas saya dipakai orang lain":
+          tambah("DIG-01-02", "Penyalahgunaan data & doxing", "Kepolisian / Pengadilan Negeri",
+                 "Identitas dipakai orang lain: jalur penyalahgunaan identitas didahulukan; siapkan bukti pemakaian tanpa izin dan sanggahan utang yang bukan milik pemohon.")
+      if jawaban.get("data_bocor") == "Ya":
+          tambah("DIG-01-01", "Kebocoran data pribadi", "Kementerian Komunikasi dan Digital (pengawasan transisi) / Kepolisian / Pengadilan Negeri",
+                 "Lembaga PDP belum terbentuk; pengaduan lewat Kementerian Komunikasi dan Digital sebagai pengawasan transisi.")
+      if jawaban.get("jenis_utang") == "Pinjaman online (pinjol)":
+          tambah("KEU-03-01", "Pinjol legal & ilegal", "OJK / Satgas PASTI / Kepolisian",
+                 "Periksa legalitas penyelenggara; pinjol ilegal dilaporkan ke Satgas PASTI/Kepolisian.")
+      elif jawaban.get("jenis_utang") == "Paylater / pinjaman aplikasi":
+          tambah("KEU-03-02", "Paylater & pinjaman aplikasi", "OJK / LAPS SJK / Kepolisian",
+                 "Sengketa dengan penyelenggara berizin dapat dibawa ke LAPS SJK.")
+      if jawaban.get("penagihan") == "Mengintimidasi / mengancam / menyebarkan data":
+          tambah("KON-04-01", "Penagihan utang konsumen", "LAPS SJK / Kepolisian / Pengadilan Negeri (OJK: kanal pengaduan)",
+                 "Penagihan mengintimidasi: simpan bukti ancaman; pengaduan ke OJK dan laporan ke kepolisian bila ada ancaman.")
+      penipuan = jawaban.get("penipuan")
+      if penipuan == "Transaksi di platform / marketplace":
+          tambah("KON-02-01", "Belanja daring bermasalah", "BPSK / platform / Pengadilan Negeri",
+                 "Tempuh dulu penyelesaian sengketa platform, lalu BPSK bila buntu.")
+      elif penipuan == "Toko daring langsung (transfer ke penjual)":
+          tambah("KON-02-02", "Penipuan toko daring", "Kepolisian / BPSK",
+                 "Transfer langsung ke penjual: laporan kepolisian dengan bukti transfer dan percakapan.")
+      elif penipuan == "Penipuan langsung / tatap muka":
+          tambah("PID-01-03", "Penipuan & penggelapan", "Kepolisian / Pengadilan Negeri",
+                 "Penipuan langsung: jalur pidana penipuan/penggelapan.")
+      elif penipuan == "Akun diambil alih atau phishing":
+          tambah("DIG-02-01", "Penipuan daring", "Kepolisian / Pengadilan Negeri",
+                 "Pengambilalihan akun/phishing: amankan akun, laporkan ke kepolisian dan penyelenggara sistem elektronik.")
+      if jawaban.get("kdrt_ada") == "Ya":
+          jalur = jawaban.get("kdrt_jalur") or []
+          dipilih = ", ".join(jalur) if jalur else "belum dipilih"
+          tambah("KEL-05-01", "Kekerasan dalam rumah tangga", "Kepolisian / Pengadilan Negeri / Pengadilan Agama (penetapan perlindungan) / UPTD PPA",
+                 "KDRT ditempuh dua jalur sekaligus: pidana dan perlindungan/perceraian. Jalur yang dipilih pemohon: " + dipilih + ". Keselamatan pemohon didahulukan; pendampingan UPTD PPA dapat diminta.")
+      tujuan = jawaban.get("tujuan_keluarga")
+      if tujuan in ("Perceraian", "Perceraian dan nafkah"):
+          tambah("KEL-01-01 / KEL-01-02", "Cerai talak / cerai gugat", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+                 "Talak atau gugat ditentukan siapa yang mengajukan; pemberi bantuan hukum menilai sesudah melihat posisi pemohon.")
+      if tujuan in ("Nafkah istri", "Perceraian dan nafkah"):
+          tambah("KEL-04-02", "Nafkah istri & kelalaian kewajiban", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+                 "Nafkah istri dapat digabung dengan gugatan cerai atau berdiri sendiri.")
+      if tujuan in ("Nafkah anak", "Perceraian dan nafkah"):
+          tambah("KEL-03-02", "Nafkah anak", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+                 "Nafkah anak tetap kewajiban ayah sesudah perceraian; siapkan bukti kebutuhan anak.")
+      sertifikat = jawaban.get("sertifikat")
+      if sertifikat == "Membatalkan sertifikat yang diterbitkan BPN":
+          tambah("TAN-01-01", "Sertifikat tumpang tindih", "Pengadilan Tata Usaha Negara",
+                 "Pembatalan sertifikat sebagai keputusan tata usaha negara digugat ke PTUN; perhatikan tenggat 90 hari.")
+      elif sertifikat == "Sengketa siapa pemilik yang sah":
+          tambah("TAN-01-01", "Sertifikat tumpang tindih", "Pengadilan Negeri",
+                 "Sengketa hak/kepemilikan atas tanah adalah gugatan perdata ke Pengadilan Negeri.")
+      elif sertifikat == "Koreksi data administratif di BPN":
+          tambah("TAN-01-01", "Sertifikat tumpang tindih", "BPN",
+                 "Koreksi administratif ditempuh di kantor pertanahan setempat sebelum jalur pengadilan.")
+      perizinan = jawaban.get("perizinan")
+      if perizinan == "Mengurus izin lewat OSS":
+          tambah("USA-02-01", "Perizinan berusaha OSS", "OSS / DPMPTSP / PTUN",
+                 "Kendala proses OSS diselesaikan lewat DPMPTSP/OSS; PTUN bila berujung keputusan yang merugikan.")
+      elif perizinan == "Menggugat keputusan pejabat":
+          tambah("TUN-01-01", "Pembatalan KTUN", "Pengadilan Tata Usaha Negara",
+                 "Gugatan pembatalan KTUN ke PTUN; perhatikan tenggat 90 hari sejak keputusan diterima/diumumkan.")
+      elif perizinan == "Izin ditolak atau sanksi administratif":
+          tambah("TUN-01-02", "Perizinan & sanksi administratif", "PTUN / instansi pemberi izin",
+                 "Tempuh keberatan administratif ke instansi pemberi izin, lalu PTUN bila ditolak.")
+      bpjs = jawaban.get("bpjs")
+      if bpjs == "BPJS Kesehatan":
+          tambah("KES-02-01", "BPJS Kesehatan", "BPJS Kesehatan / Ombudsman / Pengadilan Negeri",
+                 "Pengaduan layanan BPJS Kesehatan; Ombudsman bila ada maladministrasi.")
+      elif bpjs == "BPJS Ketenagakerjaan":
+          tambah("KER-04-01", "BPJS Ketenagakerjaan", "BPJS Ketenagakerjaan (pengaduan/mediasi) / Pengadilan Negeri",
+                 "Klaim dan kepesertaan BPJS Ketenagakerjaan lewat pengaduan/mediasi lebih dulu.")
+      return hasil
+
+  jawaban_klarifikasi = {
+      "identitas": klar_identitas if defined("klar_identitas") else None,
+      "jenis_utang": klar_jenis_utang if defined("klar_jenis_utang") else None,
+      "penagihan": klar_penagihan if defined("klar_penagihan") else None,
+      "data_bocor": klar_data_bocor if defined("klar_data_bocor") else None,
+      "penipuan": klar_penipuan if defined("klar_penipuan") else None,
+      "kdrt_ada": klar_kdrt_ada if defined("klar_kdrt_ada") else None,
+      "kdrt_jalur": [str(k) for k, v in klar_kdrt_jalur.items() if v] if defined("klar_kdrt_jalur") else [],
+      "tujuan_keluarga": klar_tujuan_keluarga if defined("klar_tujuan_keluarga") else None,
+      "sertifikat": klar_sertifikat if defined("klar_sertifikat") else None,
+      "perizinan": klar_perizinan if defined("klar_perizinan") else None,
+      "bpjs": klar_bpjs if defined("klar_bpjs") else None,
+  }
+  klarifikasi_hasil = pemilah_klarifikasi(kategori_masalah, jawaban_klarifikasi)
+  if klarifikasi_hasil:
+      klarifikasi_teks = "\n\n".join(
+          "**" + h["kode"] + " — " + h["label"] + "** · Forum awal: " + h["forum"] + "\n" + h["catatan"]
+          for h in klarifikasi_hasil)
+      klarifikasi_ringkas = "; ".join(h["kode"] + " (" + h["forum"] + ")" for h in klarifikasi_hasil)
+  else:
+      klarifikasi_teks = "Tidak ada pemilah khusus untuk kategori ini; pemberi bantuan hukum menilai sub-isu dari uraian masalah."
+      klarifikasi_ringkas = "—"
+
 ---
 question: Langkah yang sudah ditempuh
 fields:
@@ -131,6 +373,8 @@ attachment:
 
     **Pihak lawan / pihak terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
 
+    **Sub-isu hasil klarifikasi awal:** ${ klarifikasi_ringkas }
+
     Surat kuasa ini adalah draf awal hasil wawancara terpandu dan wajib
     ditinjau serta dilengkapi sebelum ditandatangani.
 
@@ -152,6 +396,10 @@ subquestion: |
   **Pihak lawan / terkait:** ${ pihak_lawan if defined("pihak_lawan") and pihak_lawan else "—" }
 
   **Uraian:** ${ uraian_masalah }
+
+  **Hasil klarifikasi awal (alat bantu pencatatan, bukan penetapan final):**
+
+  ${ klarifikasi_teks }
 
   **Langkah yang sudah ditempuh:** ${ langkah_teks }
 

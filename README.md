@@ -4,6 +4,8 @@ Laboratorium legal tech terbuka milik [Ahmad Sayyid Al Adam](https://github.com/
 
 Berbeda dari repo kursus yang ia fork sebagai bahan belajar ([codingthelaw](https://github.com/Sayyidaladam/codingthelaw), [legal-tech-class](https://github.com/Sayyidaladam/legal-tech-class)), repo ini berisi **karya orisinal**: perangkat, data, dan riset legal tech yang dibangun dari nol untuk konteks Indonesia.
 
+Halaman publik lab ini bernama **Kesenen Legi** — penjelajah modul, peta celah, glosarium, dan lapis status kejujuran dalam satu halaman berbahasa Indonesia, mengikuti pola [geometryqu](https://sayyidaladam.github.io/geometryqu/). Sumbernya ada di [`docs/index.html`](docs/index.html) dan tayang di [sayyidaladam.github.io/legal-tech-lab](https://sayyidaladam.github.io/legal-tech-lab/) setelah GitHub Pages diaktifkan.
+
 ## Kebaruan (novelty)
 
 Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tech.md). Ringkasnya, lab-lab legal tech akademik yang mapan — Suffolk LIT Lab, Stanford Legal Design Lab, Harvard A2J Lab, Helsinki Legal Tech Lab — bekerja untuk yurisdiksi dan bahasa mereka sendiri, sedangkan pusat kajian legal tech di Indonesia (CTRL FH UGM, Lexin UI, Lab Telematika FH UNEJ) berbentuk pusat kajian kelembagaan, bukan lab terbuka yang membangun perangkat. Lab ini mengisi celah di pertemuan tiga hal yang belum digarap bersama:
@@ -20,6 +22,7 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 | `docassemble/` | Wawancara terpandu Docassemble berbahasa Indonesia (v0.1: intake bantuan hukum; surat kuasa khusus untuk pemberi kuasa perorangan & badan hukum) |
 | `glosarium/` | Glosarium istilah legal tech Indonesia–Inggris (CSV, dapat dipakai ulang sebagai data) |
 | `scripts/` | Pemeriksa berkas yang dijalankan CI pada setiap push |
+| `docs/` | Halaman lab publik **Kesenen Legi** (GitHub Pages): penjelajah modul, peta celah, glosarium, status kejujuran |
 
 ## Peta jalan
 
@@ -28,11 +31,11 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 - [x] Modul surat kuasa khusus (pemberi kuasa perorangan & badan hukum) — draf v0.1, belum diuji di server
 - [ ] Kalkulator waris farā'iḍ (golongan ahli waris → porsi) sebagai wawancara terpandu
 - [ ] Taksonomi masalah hukum Indonesia untuk *issue spotting* (terinspirasi LIST Stanford, dibangun dari kategori perkara Indonesia)
-- [ ] Halaman lab publik (GitHub Pages) mengikuti pola geometryqu
+- [x] Halaman lab publik **Kesenen Legi** (GitHub Pages) mengikuti pola geometryqu — draf halaman selesai di `docs/`; tayang setelah PR tergabung dan Pages diaktifkan di pengaturan repo
 
 ## Status kejujuran
 
-Wawancara Docassemble v0.1 (intake bantuan hukum dan surat kuasa khusus) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal, tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu.
+Wawancara Docassemble v0.1 (intake bantuan hukum dan surat kuasa khusus) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal, tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi menampilkan label status yang sama dan bersifat edukasi, bukan nasihat hukum.
 
 ## Lisensi
 

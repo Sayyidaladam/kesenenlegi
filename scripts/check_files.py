@@ -24,7 +24,7 @@ INTERVIEWS = [
 ]
 
 for rel in ["README.md", "LICENSE", "riset/peta-lab-legal-tech.md",
-            "glosarium/glosarium-legal-tech.csv",
+            "glosarium/glosarium-legal-tech.csv", "docs/index.html",
             ".github/workflows/validate.yml"] + INTERVIEWS:
     if not (ROOT / rel).is_file():
         errors.append(f"berkas wajib hilang: {rel}")
@@ -80,6 +80,17 @@ if workflow_path.is_file():
         warnings.append("workflow: permissions contents: read belum ada; tambahkan manual di .github/workflows/validate.yml")
     if "pyyaml" not in workflow_text.lower():
         warnings.append("workflow: langkah install PyYAML belum ada; pemeriksaan YAML mendalam belum berjalan di CI")
+
+# --- Halaman publik Kesenen Legi harus membawa label kejujurannya ---
+page_path = ROOT / "docs" / "index.html"
+if page_path.is_file():
+    page_text = page_path.read_text(encoding="utf-8")
+    if "Kesenen Legi" not in page_text:
+        errors.append("docs/index.html: nama Kesenen Legi tidak ditemukan")
+    if "belum diuji di server" not in page_text:
+        errors.append("docs/index.html: label status 'belum diuji di server' hilang")
+    if "bukan nasihat hukum" not in page_text:
+        errors.append("docs/index.html: penafian 'bukan nasihat hukum' hilang")
 
 # --- Wawancara Docassemble ---
 try:

@@ -144,7 +144,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <div class="stats">
       <div class="stat"><b>3</b><small>modul wawancara terpandu</small></div>
       <div class="stat"><b>25</b><small>istilah glosarium terbuka</small></div>
-      <div class="stat"><b>184</b><small>baris taksonomi masalah hukum</small></div>
+      <div class="stat"><b>201</b><small>baris taksonomi masalah hukum</small></div>
       <div class="stat"><b>MIT + CC BY</b><small>lisensi terbuka</small></div>
     </div>
     <div class="cta">
@@ -152,7 +152,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
       <a class="btn ghost" href="https://github.com/Sayyidaladam/kesenenlegi">Lihat repo di GitHub</a>
     </div>
     <div class="honesty"><strong>Status kejujuran.</strong> Ketiga modul wawancara di lab ini berstatus
-    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 49 kasus uji), tetapi
+    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 66 kasus uji), tetapi
     <strong>belum diuji di server Docassemble</strong>. Seperti lab saudara kami
     <a href="https://sayyidaladam.github.io/geometryqu/">geometryqu</a>, setiap klaim di halaman ini berlabel statusnya:
     uji, jangan langsung percaya.</div>
@@ -216,7 +216,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
 
     <h3 style="margin-top:34px">Coba: dari masalah ke jalur awal</h3>
     <p class="lead">Demo edukasi singkat berbasis <strong>taksonomi masalah hukum Indonesia</strong> lab ini
-    (184 baris: 13 bidang, 58 kategori, 113 sub-isu) — pilih satu bidang untuk melihat forum utama dan kategori terkaitnya
+    (201 baris: 13 bidang, 59 kategori, 129 sub-isu) — pilih satu bidang untuk melihat forum utama dan kategori terkaitnya
     sebelum datang ke pemberi bantuan hukum. Ini <strong>bukan nasihat hukum</strong>
     dan tidak ada data yang disimpan atau dikirim ke mana pun; semuanya berjalan di peramban Anda.</p>
     <div class="demo-grid" id="demo-grid"></div>
@@ -274,7 +274,7 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
         <ul>
           <li><strong>Intake bantuan hukum</strong> <span class="pill draf">DRAF v0.1</span></li>
           <li><strong>Surat kuasa khusus</strong> <span class="pill draf">DRAF v0.1</span></li>
-          <li>Taksonomi masalah hukum Indonesia (13 bidang · 58 kategori · 113 sub-isu) <span class="pill terbit">TERBIT</span></li>
+          <li>Taksonomi masalah hukum Indonesia v0.2 (13 bidang · 59 kategori · 129 sub-isu) <span class="pill terbit">TERBIT</span></li>
         </ul></div>
       <div class="mid"><b>Mesin yang sama</b><br>wawancara terpandu Docassemble<br>berbahasa Indonesia</div>
       <div class="side"><h3>Hukum Islam</h3>
@@ -319,12 +319,12 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Kalkulator Waris Faraid</strong></td>
-        <td>Lulus: 49/49 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI (Pasal 185/186/209), dan radd (jumhur vs Pasal 193 KHI)</td>
+        <td>Lulus: 66/66 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), dan radd (jumhur vs Pasal 193 KHI)</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Taksonomi masalah hukum</strong></td>
-        <td>184 baris tervalidasi CI; uji hold-out independen atas kasus nyata: 10/26 pada putaran pertama, lalu kata kunci diperbaiki (stemming, pembobotan, kosakata tutur) dan prototipe pencocokan semantik lokal dibangun</td>
-        <td>Terbit di repo; validasi praktisi masih menunggu</td>
+        <td>201 baris (v0.2 hasil audit adversarial AI: forum diperbaiki, 16 sub-isu baru termasuk kekerasan seksual UU TPKS dan judi online) tervalidasi CI; uji hold-out independen atas kasus nyata menunjukkan kata kunci saja tidak cukup (hold-out v3: hibrida semantik tepat-1 13/26, bidang benar dalam tiga teratas 21/26) — pertanyaan klarifikasi adalah penentu</td>
+        <td>Terbit di repo; paket validasi praktisi disiapkan untuk 9 validator (pengiriman 9 Desember 2026, batas tanggapan 22 Desember 2026)</td>
         <td><span class="pill terbit">TERBIT</span></td></tr>
       <tr><td><strong>Halaman Kesenen Legi</strong></td>
         <td>Dibangun dan diperiksa lokal</td>
@@ -340,12 +340,13 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <ul class="roadmap">
       <li class="done">✔ v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI</li>
       <li class="done">✔ Modul surat kuasa khusus (perorangan &amp; badan hukum) — draf v0.1</li>
-      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — draf v0.1: mode muqasamah Syafi'i, mode KHI (Pasal 185/186/209), dan radd (49/49 kasus uji lulus lokal)</li>
-      <li class="done">✔ Taksonomi masalah hukum Indonesia — 13 bidang, 58 kategori, 113 sub-isu</li>
+      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), dan radd (66/66 kasus uji lulus lokal)</li>
+      <li class="done">✔ Taksonomi masalah hukum Indonesia v0.2 — 13 bidang, 59 kategori, 129 sub-isu (hasil audit adversarial AI)</li>
       <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> tayang di GitHub Pages, mengikuti pola geometryqu</li>
       <li class="next">→ Uji wawancara Docassemble di server dan perbaiki dari hasil uji (terjadwal Desember 2026)</li>
       <li class="done">✔ Korpus kasus nyata 13 bidang, uji hold-out independen, dan prototipe pencocokan semantik lokal untuk <em>issue spotting</em></li>
-      <li class="next">→ Uji hold-out v3 untuk membuktikan pencocokan semantik, lalu validasi taksonomi oleh praktisi</li>
+      <li class="done">✔ Uji hold-out v3 membuktikan pencocokan semantik hibrida (tepat-1 13/26; tiga teratas 21/26) — desain klarifikasi adalah penopang utama</li>
+      <li class="next">→ Validasi taksonomi &amp; mode KHI oleh 9 praktisi (Desember 2026), lalu revisi v0.3/v0.4 dari masukan validator</li>
       <li class="next">→ Modul wasiat dan dokumen muamalah</li>
     </ul>
 
@@ -360,7 +361,10 @@ footer h3{color:var(--navy);margin:.2em 0 .4em}
     <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/11">PR #11 — mode muqasamah Syafi'i</a> ·
     <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/16">PR #16 — mode KHI</a> ·
     <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/18">PR #18 — radd</a> ·
-    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/26">PR #26 — pencocokan semantik</a>.</p>
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/26">PR #26 — pencocokan semantik</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/27">PR #27 — taksonomi v0.2 hasil audit AI</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/36">PR #36 — mode KHI v0.3 hasil audit AI</a> ·
+    <a href="https://github.com/Sayyidaladam/kesenenlegi/pull/38">PR #38 — surat undangan validator praktisi</a>.</p>
   </div>
 </section>
 
@@ -408,14 +412,14 @@ const MODUL = {
     ]
   },
   faraid: {
-    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI (ahli waris pengganti, wasiat wajibah, radd Pasal 193). Lulus 49/49 kasus uji lokal.",
+    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI v0.3 (ahli waris pengganti, anak luar kawin bercabang, wasiat wajibah terhitung, radd Pasal 193). Lulus 66/66 kasus uji lokal.",
     src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
     steps: [
       {t:"Pewaris & pasangan", d:"Nama pewaris (boleh dikosongkan), pewaris laki-laki atau perempuan, lalu pasangannya: istri 0–4 yang berbagi rata bagian istri, atau suami yang masih hidup."},
-      {t:"Harta pewaris", d:"Faraid dihitung dari harta bersih: total harta dikurangi biaya pengurusan jenazah, utang, dan wasiat (maksimal sepertiga). Harta bersama menurut KHI dikeluarkan sebelum pembagian."},
+      {t:"Harta pewaris", d:"Faraid dihitung dari harta bersih. Pada mode KHI, harta bersama dihitung dan dikeluarkan lebih dulu per rumah tangga (Pasal 96 ayat (1) dan 190 KHI), lalu keperluan pewaris selama sakit, biaya pengurusan jenazah, utang, dan pemberian untuk kerabat (Pasal 171 huruf e), sebelum wasiat dan pembagian faraid."},
       {t:"Ahli waris", d:"Siapa saja yang masih hidup: ayah, ibu, anak laki-laki dan perempuan, kakek, nenek, saudara kandung, dan saudara seibu — cakupan v0.1."},
       {t:"Pendapat kakek", d:"Bila ada kakek bersama saudara, wawancara menanyakan pendapat yang diikuti: muqasamah Syafi'i (kakek berbagi dengan saudara, bawaan) atau kakek menghalangi saudara menurut Abu Hanifah."},
-      {t:"Mode KHI", d:"Pilihan mode Kompilasi Hukum Islam: ahli waris pengganti bagi anak yang meninggal lebih dulu (Pasal 185), wasiat wajibah untuk anak/ayah angkat (Pasal 209), anak luar kawin hanya mewarisi dari ibu (Pasal 186), dan radd yang mengikutsertakan pasangan (Pasal 193) — berbeda dari mode fikih jumhur yang tidak memberi radd kepada pasangan."},
+      {t:"Mode KHI", d:"Pilihan mode Kompilasi Hukum Islam v0.3: ahli waris pengganti bagi anak yang meninggal lebih dulu dengan tiga mekanika batas Pasal 185 ayat (2); anak luar kawin bercabang — isbat menjadi anak sah, nikah siri penerima wasiat wajibah (SEMA 3/2023), zina bukan ahli waris ayah (Pasal 186); saringan Pasal 171 huruf c dan 173; keponakan SEMA 3/2015; wasiat wajibah terhitung setara sederajat (Pasal 209); dan radd yang mengikutsertakan pasangan (Pasal 193) — berbeda dari mode fikih jumhur yang tidak memberi radd kepada pasangan. Cabang yang masih diperdebatkan praktik ditandai apa adanya, tidak diputuskan diam-diam."},
       {t:"Kaidah yang bekerja", d:"Bagian pasti (furud), penghalang (hijab), sisa untuk asabah, lalu aul bila jumlah bagian melebihi harta atau radd bila kurang — termasuk kasus khusus umariyyah, musytarakah, dan akdariyyah."},
       {t:"Hasil: tabel & dokumen", d:"Tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Pembagian nyata tetap memerlukan verifikasi ahli waris, harta, utang, dan wasiat — dan bila perlu penetapan Pengadilan Agama."}
     ]
@@ -470,7 +474,7 @@ const DEMO = [
   {
     "k": "Ketenagakerjaan",
     "first": "Hubungan kerja, upah, PHK, dan jaminan sosial pekerja. Forum utama: Disnaker / Pengadilan Hubungan Industrial; Disnaker / Pengadilan Negeri.",
-    "docs": "Kategori terkait: PHK & pesangon, Upah & hak normatif, Perjanjian & status kerja, Jaminan sosial & K3, Perselisihan industrial. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
+    "docs": "Kategori terkait: PHK & pesangon, Upah & hak normatif, Perjanjian & status kerja, Jaminan sosial & K3, Perselisihan industrial, Pekerja migran. Siapkan dokumen identitas dan bukti yang berkaitan dengan masalah Anda.",
     "mod": "Mulai dengan modul Intake Bantuan Hukum."
   },
   {

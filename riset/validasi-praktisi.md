@@ -3,8 +3,9 @@
 Dokumen ini adalah instrumen validasi eksternal Kesenen Legi (Lab Legal
 Tech terbuka) untuk dua karya yang statusnya masih draf:
 
-1. **Taksonomi masalah hukum Indonesia v0.1** — 13 bidang, 58 kategori,
-   113 sub-isu berkode stabil ([`taksonomi/taksonomi-masalah-hukum.csv`](../taksonomi/taksonomi-masalah-hukum.csv)),
+1. **Taksonomi masalah hukum Indonesia v0.2** — 13 bidang, 59 kategori,
+   129 sub-isu berkode stabil ([`taksonomi/taksonomi-masalah-hukum.csv`](../taksonomi/taksonomi-masalah-hukum.csv)),
+   sesudah peninjauan AI putaran 1 ([`validasi-ai.md`](validasi-ai.md));
    dipakai untuk *issue spotting* pada wawancara intake bantuan hukum.
 2. **Mode KHI kalkulator faraid v0.2** — ahli waris pengganti Pasal 185,
    wasiat wajibah Pasal 209, anak luar kawin Pasal 186, dan radd Pasal
@@ -217,5 +218,6 @@ Skor: ___/5 · Catatan: ___________________________________________
 
 ## Kunci klasifikasi A3 (untuk fasilitator)
 
-1. KEL-01-02 · 2. WAR-01-02 · 3. TAN-01-01 · 4. KER-01-02 ·
+1. KEL-01-02 dan KEL-04-02 (dua jalur sah: perceraian dan nafkah;
+   tampilkan keduanya) · 2. WAR-01-02 · 3. TAN-01-01 · 4. KER-01-02 ·
 5. KON-02-01 · 6. KEU-02-01 · 7. DIG-01-02 · 8. TUN-01-01

@@ -91,21 +91,33 @@ imigrasi, dan wasiat wajibah sebagai sub-isu tersendiri.
 
 ### Uji hold-out independen: batas pendekatan kata kunci
 
-Korpus hold-out kasus nyata yang dibekukan sebelum v0.2
-(`tests/taksonomi/korpus_holdout.json`, 26 kasus) dijalankan terhadap
-v0.2 dengan algoritma acuan yang sama: **11/26 sesuai tingkat
-bidang** (v0.1: 10/26). Perbaikan v0.2 tidak disusun dari korpus ini,
-sehingga angka ini adalah ukuran generalisasi yang jujur — dan ia
-menunjukkan langit-langit pendekatan kata kunci: sebagian besar
-kegagalan adalah "tidak ada frasa yang cocok" pada narasi kasus nyata
-yang lebih panjang dan formal. Sesuai aturan hold-out lab, kata kunci
-tidak disetel berdasarkan kegagalan ini; kegagalan tersebut menjadi
-masukan putaran berikutnya, yang memerlukan korpus hold-out baru
-sebelum hasilnya diklaim sebagai validasi. Arah perbaikan yang
-disarankan untuk putaran berikutnya: evaluasi klasifikasi semantik
-(embedding/model bahasa) di samping kata kunci, dan validasi
-praktisi atas struktur taksonominya — bukan sekadar daftar kata
-kuncinya.
+Dua korpus hold-out kasus nyata (masing-masing 26 kasus) mengukur
+generalisasi metode ini; rincian dan riwayatnya ada di
+[`korpus-holdout.md`](korpus-holdout.md):
+
+- Hold-out v1: v0.1 meraih 10/26. Putaran perbaikan kata kunci
+  (stemming sederhana + pembobotan kata generik + kosakata tutur
+  warga, PR #24) memakai v1 sebagai data penyesuaian dan meraih
+  23/26 pada korpus yang sama — angka penyesuaian, bukan validasi.
+- Hold-out v2 (kasus baru, dibekukan sesudah putaran perbaikan):
+  12/26 dengan pengklasifikasi putaran perbaikan; **14/26** dengan
+  taksonomi v0.2 hasil peninjauan ini. Perbaikan v0.2 tidak disusun
+  dari korpus v2, tetapi sebagian tema kata kunci barunya (girik,
+  PTSL, BPJS) beririsan dengan wilayah kegagalan v2, jadi 14/26
+  dibaca sebagai ukuran generalisasi yang hati-hati, bukan validasi
+  bersih.
+
+Kesimpulan kedua putaran sama: langit-langit metode kata kunci
+terlihat jelas. Kegagalan dominan adalah kosakata sub-isu baru yang
+belum terjangkau dan tumpang tindih antar-bidang yang sah — keduanya
+tidak dapat diselesaikan pencocokan frasa. Sesuai aturan hold-out
+lab, kata kunci tidak disetel berdasarkan kegagalan v2; pengujian
+berikutnya memerlukan korpus hold-out v3. Rekomendasi desain yang
+dipertahankan: kata kunci hanya petunjuk awal, **pertanyaan
+klarifikasi per bidang adalah penentu** klasifikasi pada intake, dan
+langkah otomatis berikutnya adalah pencocokan semantik (embedding)
+dengan taksonomi sebagai label, diuji dengan protokol hold-out yang
+sama.
 
 ## Temuan mode KHI
 

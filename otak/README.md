@@ -53,12 +53,12 @@ Korpus ini dicerminkan ke Notion (keputusan D3, dibuat 6 Desember
 2026 sesudah korpus tiga pilot stabil) di bawah halaman induk
 Legal-Tech-Lab:
 
-- [Peraturan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81dab376fb175ae8217d) — 18 peraturan, berelasi ke bidang Taksonomi.
-- [Putusan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81d59101ff5523b108b6) — 3 putusan/SEMA.
-- [Register Temuan Celah Kesenen Legi](https://app.notion.com/p/42e8d499986d811d9db2f3e07081530b) — 19 temuan dengan tangga status.
+- [Peraturan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81dab376fb175ae8217d) — 22 peraturan, berelasi ke bidang Taksonomi.
+- [Putusan Korpus Kesenen Legi](https://app.notion.com/p/42e8d499986d81d59101ff5523b108b6) — 5 putusan/SEMA.
+- [Register Temuan Celah Kesenen Legi](https://app.notion.com/p/42e8d499986d811d9db2f3e07081530b) — 27 temuan dengan tangga status.
 
 Repo ini adalah sumber kebenaran; cermin Notion untuk penelusuran
-visual dan disinkronkan manual setiap ingest korpus baru.
+visual dan disinkronkan manual setiap ingest korpus baru; sinkronisasi terakhir 9 Desember 2026 (Peraturan 22, Putusan 5, Register 27; ingest balik 3 peraturan dan 2 putusan dari cermin ke repo lewat branch fitur/ingest-cermin-pasal8).
 
 ## Aturan penautan (dijaga pemeriksa CI)
 

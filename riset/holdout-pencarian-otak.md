@@ -115,3 +115,68 @@ Perbaikan putaran berikutnya (belum dikerjakan):
    daya dengan frasa "outsourcing pekerjaan penunjang".
 3. Nilai model embedding yang lebih besar, lalu ukur dengan
    hold-out v3 baru.
+
+## Putaran 3 (8 Desember 2026)
+
+Hold-out v3 (`tests/otak/korpus_holdout_kueri_v3.json`, 25 kueri:
+19 dalam korpus, 6 luar korpus) dibekukan 8 Desember 2026 sebelum
+pengukuran putaran 3, SHA-256
+`d0f77670331d86c765dbe3fcffc944ce27b1eb374c8c1aa98da8be0df975c263`.
+Korpus saat pengukuran: 19 peraturan, 62 pasal, 3 putusan/SEMA,
+10 konsep (sesudah ingest Permenaker 7/2026).
+
+Baseline v3 dengan kode putaran 2 apa adanya: **tepat-1 12/19,
+tiga teratas 16/19, penanda luar korpus benar 5/6.**
+
+Perbaikan putaran 3 (disetel hanya pada korpus penyesuaian
+v1+v2 dan 7 kueri kurasi; v3 tidak dipakai menyetel):
+
+1. Komponen kata kunci menjadi campuran skor frasa utuh (0,7)
+   dan tumpang-tindih token (0,3). Frasa utuh saja menurunkan
+   tepat-1 penyesuaian (18/32) dan tiga teratas (25/32); campuran
+   menghasilkan tepat-1 20/32, tiga teratas 26/32, penanda luar
+   korpus 8/8 — melawan baseline token 19/32, 26/32, 7/8.
+   Frasa satu token hanya dihitung bila khas (df <= 3 antar
+   dokumen atau mengandung digit/%).
+2. Pembeda klaster waris: KHI-186, KHI-185-2, dan KHI-209-1
+   (beserta konsep pasangannya) menerima penalti 0,08 bila kueri
+   tidak memuat penanda khas klaster itu (mis. "luar kawin",
+   "menggantikan", "anak angkat").
+3. Model embedding dinilai pada penyesuaian: mpnet-base-v2
+   tepat-1 19/32, tiga teratas 29/32, luar korpus 8/8 melawan
+   MiniLM 18/32, 25/32, 8/8 (kode frasa-penalti saat penilaian).
+   Kriteria yang ditetapkan sebelum pengukuran — tepat-1 membaik
+   >= 2 tanpa memperburuk penanda luar korpus — tidak terpenuhi
+   (selisih tepat-1 hanya 1), jadi model lama dipertahankan;
+   mpnet dicatat kandidat putaran berikut dengan kriteria tiga
+   teratas yang dibekukan di muka. multilingual-e5-large tidak
+   dinilai pada putaran ini (ukuran unduhan terhadap waktu VM).
+
+Hasil akhir v3 sesudah perbaikan: **tepat-1 11/19, tiga teratas
+15/19, penanda luar korpus benar 5/6.** Pengukuran antara dengan
+frasa utuh saja (sebelum campuran dipilih dari bukti v1/v2)
+mencatat 9/19, 14/19, 6/6; keduanya dilaporkan apa adanya.
+
+Pembacaan jujur:
+
+- Pembeda waris bekerja pada pola yang ditargetkan: W02 (ibu +
+  anak perempuan, sisa radd) kini tepat-1 KHI-193 dan W07
+  (saudara berpindah agama) tepat-1 KHI-171-C; keduanya gagal
+  tepat-1 pada baseline karena ditarik KHI-209/KHI-185.
+- Tetapi W03 (anak perempuan angkat, ayah angkat wafat tanpa
+  wasiat) keluar dari tiga teratas: penanda "anak angkat" tidak
+  cocok sebagai substring pada "anak perempuan angkat", sehingga
+  KHI-209-1 ikut terpenalti. Ini kegagalan penanda yang baru
+  terlihat pada v3; memperbaikinya dari v3 dilarang disiplin
+  hold-out, jadi dicatat sebagai bahan putaran 4 (penanda
+  berjarak kata), dan v3 berstatus data penyesuaian sesudah
+  putaran ini.
+- Kegagalan lain yang bertahan dari baseline: K03 (pengaduan
+  tak dijawab -> POJK-22-2023-72-78), K04 (klausula baku ->
+  UU-8-1999-18), E04 (PKWT tak tertulis -> Pasal 85); E01/E03
+  membaik ke tiga teratas. X01 (akta kelahiran hilang) tetap
+  lolos ambang pada skor 0,420 persis di batas.
+- Kesimpulan tidak berubah: tepat-1 sekitar 58% pada kueri
+  independen menegaskan pencarian otak adalah alat bantu
+  deteksi yang wajib diverifikasi manusia terhadap teks resmi,
+  bukan penetapan otomatis.

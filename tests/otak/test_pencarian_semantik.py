@@ -13,7 +13,8 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "otak"))
-from pencarian_semantik import muat_dokumen_otak  # noqa: E402
+from pencarian_semantik import (  # noqa: E402
+    _frasa_cocok, _penalti_pembeda, _token_frasa, muat_dokumen_otak)
 
 
 def uji_cakupan():
@@ -78,8 +79,49 @@ def uji_kueri():
     return gagal
 
 
+def uji_putaran3():
+    """Frasa utuh dan pembeda waris (murni Python, tanpa embedding)."""
+    gagal = []
+    # Token bebas tanpa frasa utuh tidak menghasilkan kecocokan.
+    if _frasa_cocok(_token_frasa("anak luar kawin"),
+                    _token_frasa("anak saya kawin di luar negeri")):
+        gagal.append("frasa 'anak luar kawin' cocok pada token bebas")
+    # Frasa utuh berurutan cocok.
+    if not _frasa_cocok(_token_frasa("anak luar kawin"),
+                        _token_frasa("status anak luar kawin saya")):
+        gagal.append("frasa utuh 'anak luar kawin' tidak cocok")
+    # Frasa satu token generik (df tinggi) tidak dihitung; khas ya.
+    if _frasa_cocok(_token_frasa("anak"),
+                    _token_frasa("anak saya meninggal"),
+                    {"anak": 20}):
+        gagal.append("token generik 'anak' ikut dihitung")
+    if not _frasa_cocok(_token_frasa("radd"),
+                        _token_frasa("sisa dibagi radd ke ibu"),
+                        {"radd": 2}):
+        gagal.append("token khas 'radd' tidak cocok")
+    # Pembeda: klaster 186 kena penalti tanpa penanda luar kawin.
+    if _penalti_pembeda("ibu dan anak perempuan membagi sisa waris",
+                        "KHI-186") <= 0:
+        gagal.append("KHI-186 tanpa penalti pada kueri waris biasa")
+    if _penalti_pembeda("anak luar kawin menuntut waris ayahnya",
+                        "KHI-186") != 0.0:
+        gagal.append("KHI-186 kena penalti padahal penanda ada")
+    if _penalti_pembeda("cucu menggantikan ayahnya yang meninggal "
+                        "lebih dulu", "KHI-185-2") != 0.0:
+        gagal.append("KHI-185-2 kena penalti padahal penanda ada")
+    if _penalti_pembeda("anak angkat meminta bagian waris",
+                        "KHI-209-1") != 0.0:
+        gagal.append("KHI-209-1 kena penalti padahal penanda ada")
+    if _penalti_pembeda("anak perempuan menerima separuh harta",
+                        "KHI-209-1") <= 0:
+        gagal.append("KHI-209-1 tanpa penalti pada kueri tanpa penanda")
+    if _penalti_pembeda("bunga pinjaman daring", "SEOJK-19-2025-XIV") != 0.0:
+        gagal.append("dokumen di luar klaster waris kena penalti")
+    return gagal
+
+
 def main():
-    gagal = uji_cakupan() + uji_kueri()
+    gagal = uji_cakupan() + uji_putaran3() + uji_kueri()
     if gagal:
         print("\n".join(f"GAGAL: {g}" for g in gagal))
         return 1

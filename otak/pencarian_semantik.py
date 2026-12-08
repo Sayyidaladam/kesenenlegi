@@ -23,6 +23,16 @@ putusan/konsep, mengikuti pola tests/taksonomi/pencocok_semantik.py:
   hibrida 0,85 semantik + 0,15 tumpang-tindih kata kunci, ambang
   skor 0,42 menandai kueri yang mungkin di luar korpus, dan margin
   di bawah 0,05 menandai peringkat yang perlu klarifikasi.
+- Putaran 3: komponen kata kunci menjadi campuran skor frasa utuh
+  (0,7) dan tumpang-tindih token (0,3) — frasa utuh saja terbukti
+  terlalu agresif pada korpus penyesuaian — dan klaster waris yang
+  rawan tertukar (KHI-186 anak luar kawin, KHI-185 ahli waris
+  pengganti, KHI-209 wasiat wajibah) menerima penalti pembeda
+  bila kueri tidak memuat penanda khas klaster itu. Penanda,
+  campuran, dan besaran penalti disetel hanya pada korpus
+  penyesuaian v1/v2 dan kueri kurasi; hold-out v3 hanya diukur,
+  tidak dipakai menyetel. Hasil pengukuran putaran 3 ada di
+  riset/holdout-pencarian-otak.md.
 
 Model bawaan: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 (ONNX melalui fastembed). Model diunduh sekali lalu berjalan lokal.
@@ -55,6 +65,7 @@ def muat_dokumen_otak():
             r["judul"], r["catatan"]) if x)
         dokumen.append({
             "id": r["id_peraturan"], "jenis": "peraturan", "teks": teks,
+            "frasa": [r["judul"]] if r["judul"] else [],
             "temuan": "", "sumber": r["sumber_url"],
         })
     peraturan = {r["id_peraturan"]: r for r in _baca_csv("peraturan.csv")}
@@ -79,6 +90,8 @@ def muat_dokumen_otak():
             konteks_temuan) if x)
         dokumen.append({
             "id": r["id_pasal"], "jenis": "pasal", "teks": teks,
+            "frasa": [f.strip() for f in r["frasa_kunci"].split(";")
+                      if f.strip()],
             "temuan": r["kode_temuan_terkait"], "sumber": r["sumber_url"],
         })
     for r in _baca_csv("putusan.csv"):
@@ -87,16 +100,24 @@ def muat_dokumen_otak():
             r["catatan"]) if x)
         dokumen.append({
             "id": r["id_putusan"], "jenis": "putusan", "teks": teks,
+            "frasa": [f"{r['forum']} {r['nomor']}"],
             "temuan": "", "sumber": r["sumber_url"],
         })
     for berkas in sorted((OTAK / "konsep").glob("*.md")):
-        isi = berkas.read_text(encoding="utf-8")
-        isi = re.sub(r"\[\[([^\]]+)\]\]", r"\1", isi)
+        isi_mentah = berkas.read_text(encoding="utf-8")
+        frasa = []
+        judul = re.search(r"^#\s+(.+)$", isi_mentah, re.M)
+        if judul:
+            frasa.append(judul.group(1).strip())
+        frasa += [f.strip() for f in re.findall(r"\*\*([^*]+)\*\*",
+                                                isi_mentah)]
+        isi = re.sub(r"\[\[([^\]]+)\]\]", r"\1", isi_mentah)
         isi = re.sub(r"[#>*`_]", " ", isi)
         temuan = ";".join(sorted(set(re.findall(
             r"\b(?:WAR|KEU|KER)-CELAH-\d+\b", isi))))
         dokumen.append({
             "id": berkas.stem, "jenis": "konsep", "teks": isi,
+            "frasa": frasa,
             "temuan": temuan, "sumber": f"otak/konsep/{berkas.name}",
         })
     return dokumen
@@ -121,6 +142,69 @@ def _token(teks):
             if t not in KATA_HENTI and len(t) > 2]
 
 
+def _token_frasa(teks):
+    """Token urutan utuh untuk pencocokan frasa (kata henti ikut)."""
+    return re.findall(r"[a-z0-9%]+", teks.lower())
+
+
+def _frasa_cocok(token_frasa, token_kueri, df_token=None):
+    """Frasa cocok bila muncul sebagai urutan token berurutan utuh.
+
+    Frasa satu token hanya dihitung bila tokennya khas: muncul
+    sebagai frasa satu token pada sedikit dokumen (df_token <= 3)
+    atau mengandung digit/%. Tanpa peta df, token satu kata
+    dihitung khas hanya bila panjangnya >= 5. Ini mencegah token
+    generik ("anak", "surat") menggelembungkan skor seperti
+    tumpang-tindih token putaran 2.
+    """
+    if not token_frasa or not token_kueri:
+        return False
+    if len(token_frasa) == 1:
+        tok = token_frasa[0]
+        khas = any(c.isdigit() or c == "%" for c in tok)
+        if not khas:
+            if df_token is not None:
+                khas = df_token.get(tok, 0) <= 3 and len(tok) >= 4
+            else:
+                khas = len(tok) >= 5
+        if not khas:
+            return False
+        return tok in token_kueri
+    n = len(token_frasa)
+    return any(token_kueri[i:i + n] == token_frasa
+               for i in range(len(token_kueri) - n + 1))
+
+
+# Pembeda klaster waris (putaran 3). Tiga klaster KHI yang rawan
+# tertukar menerima penalti bila kueri tidak memuat penanda khas
+# klaster itu, supaya kueri waris berunsur anak/perempuan yang
+# bukan soal anak luar kawin tidak ditarik KHI-186. Penanda
+# disetel hanya pada korpus penyesuaian v1/v2 dan kueri kurasi.
+PENALTI_PEMBEDA = 0.08
+KLASTER_PEMBEDA = (
+    ({"KHI-186", "anak-luar-kawin-186", "UU-1-1974-43-1"},
+     ("luar kawin", "luar nikah", "luar perkawinan", "nikah siri",
+      "siri", "sebelum menikah", "sebelum nikah", "ayah biologis",
+      "tidak mengakui", "tidak diakui", "hamil di luar")),
+    ({"KHI-185-2", "ahli-waris-pengganti-185"},
+     ("menggantikan", "pengganti", "meninggal lebih dulu",
+      "wafat sebelum", "meninggal sebelum", "meninggal duluan",
+      "sudah meninggal")),
+    ({"KHI-209-1", "wasiat-wajibah-209"},
+     ("anak angkat", "mengangkat anak", "wasiat wajibah",
+      "orang tua angkat", "diangkat anak")),
+)
+
+
+def _penalti_pembeda(kueri, id_dokumen):
+    """Penalti skor akhir untuk klaster waris tanpa penanda khas."""
+    teks = kueri.lower()
+    for klaster, penanda in KLASTER_PEMBEDA:
+        if id_dokumen in klaster and not any(p in teks for p in penanda):
+            return PENALTI_PEMBEDA
+    return 0.0
+
+
 class PencarianOtak:
     def __init__(self, model=MODEL):
         from fastembed import TextEmbedding
@@ -133,24 +217,50 @@ class PencarianOtak:
         self.vektor /= np.linalg.norm(self.vektor, axis=1, keepdims=True)
         self.token_dokumen = [set(_token(d["teks"]))
                               for d in self.dokumen]
+        self.frasa_dokumen = [
+            [_token_frasa(f) for f in d.get("frasa", [])]
+            for d in self.dokumen]
+        self.df_token = {}
+        for frasa_doc in self.frasa_dokumen:
+            for tf in frasa_doc:
+                if len(tf) == 1:
+                    self.df_token[tf[0]] = self.df_token.get(tf[0], 0) + 1
 
-    def _skor_kata_kunci(self, token_kueri):
+    def _skor_frasa(self, kueri):
+        token_kueri = _token_frasa(kueri)
         if not token_kueri:
             return [0.0] * len(self.dokumen)
         mentah = []
-        for token_doc in self.token_dokumen:
-            cocok = len(set(token_kueri) & token_doc)
-            mentah.append(cocok / len(set(token_kueri)))
+        for frasa_doc in self.frasa_dokumen:
+            cocok = sum(1 for tf in frasa_doc
+                        if _frasa_cocok(tf, token_kueri, self.df_token))
+            mentah.append(float(cocok))
         maks = max(mentah) if mentah else 0.0
         return [m / maks if maks else 0.0 for m in mentah]
+
+    def _skor_token(self, kueri):
+        token_kueri = set(_token(kueri))
+        if not token_kueri:
+            return [0.0] * len(self.dokumen)
+        mentah = [len(token_kueri & td) / len(token_kueri)
+                  for td in self.token_dokumen]
+        maks = max(mentah) if mentah else 0.0
+        return [m / maks if maks else 0.0 for m in mentah]
+
+    def _skor_kata_kunci(self, kueri):
+        """Campuran frasa utuh (0,7) dan tumpang-tindih token (0,3)."""
+        fr = self._skor_frasa(kueri)
+        tk = self._skor_token(kueri)
+        return [0.7 * fr[i] + 0.3 * tk[i] for i in range(len(fr))]
 
     def cari(self, kueri, k=5):
         v = self.np.array(list(self.model.embed([kueri])))[0]
         v = v / self.np.linalg.norm(v)
         sim = self.vektor @ v
-        kk = self._skor_kata_kunci(_token(kueri))
+        kk = self._skor_kata_kunci(kueri)
         akhir = [BOBOT_SEMANTIK * float(sim[i])
                  + (1 - BOBOT_SEMANTIK) * kk[i]
+                 - _penalti_pembeda(kueri, self.dokumen[i]["id"])
                  for i in range(len(self.dokumen))]
         urut = sorted(range(len(self.dokumen)), key=lambda i: -akhir[i])
         hasil = []

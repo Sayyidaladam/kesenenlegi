@@ -16,10 +16,21 @@ masih beredar memerintahkan norma yang sudah diganti UU:
   PHK tanpa kesepakatan/putusan PHI batal demi hukum →
   [[KER-CELAH-04]] (C1, MA).
 - **Alih daya:** [[PP-35-2021-18-20]] tanpa daftar tertutup;
-  [[UU-27-2026-95-2-3]] membatasi jasa penunjang dan
-  [[UU-27-2026-98]] memberi peralihan demi hukum, tetapi
-  [[UU-27-2026-306]] memberi masa penyesuaian 1 tahun →
-  [[KER-CELAH-05]] kuat sesudah 28 Oktober 2027.
+  [[UU-27-2026-95-2-3]] membatasi jasa penunjang pada empat usaha,
+  dengan jalur keluar hanya [[UU-27-2026-96]] (pertambangan/
+  perminyakan wajib anak perusahaan PT) dan [[UU-27-2026-97]]
+  (BUMN wajib anak perusahaan PT, tata cara PP).
+  [[PERMENAKER-7-2026-3-2]] menambah "layanan penunjang
+  operasional" tanpa definisi (objek utama) dan memperluas jalur
+  Pasal 96 ke gas/ketenagalistrikan tanpa syarat anak perusahaan.
+  Tabrakan peralihan: [[UU-27-2026-306]] dan
+  [[UU-27-2026-308]]/[[UU-27-2026-309]] berakhir 28 Oktober 2027,
+  [[PERMENAKER-7-2026-10]] memberi sampai 30 April 2028;
+  pencatatan Dinas [[PERMENAKER-7-2026-5]] sesudah Oktober 2027
+  harus membedakan perjanjian lama yang dilindungi Pasal 306
+  ayat (2) dari perjanjian baru. Fork tafsir cabang kedua
+  Pasal 95 ayat (2) dan PP [[UU-27-2026-101]] yang belum terbit
+  menahan kekuatan bukti pada 3 → [[KER-CELAH-05]] (C1, MA).
 
 Sub-isu: [[KER-03-01]], [[KER-02-01]], [[KER-01-01]].
 Temuan transisi dapat berubah bila PP pelaksana baru terbit;

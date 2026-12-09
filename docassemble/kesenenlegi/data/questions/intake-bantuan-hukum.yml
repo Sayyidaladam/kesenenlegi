@@ -28,12 +28,32 @@ buttons:
 ---
 question: Data pemohon
 fields:
-  - Nama lengkap: pemohon.name.full
+  - Anda mengisi formulir ini untuk siapa?: mengisi_untuk
+    datatype: radio
+    choices:
+      - Diri saya sendiri
+      - Orang lain yang saya dampingi
+    help: |
+      Bila Anda mendampingi orang lain (misalnya ibu, anak, atau tetangga),
+      pilih "Orang lain yang saya dampingi". Nama yang diisi di bawah adalah
+      nama orang yang bermasalah hukum (pemohon), bukan nama pendamping.
+  - Nama lengkap pemohon: pemohon.name.full
     datatype: text
+    help: |
+      Nama orang yang bermasalah hukum. Bila Anda pendamping, isi nama
+      orang yang Anda dampingi.
+  - Nama Anda sebagai pendamping (bila mengisi untuk orang lain): nama_pendamping
+    datatype: text
+    required: False
   - Tempat, tanggal lahir: pemohon.tempat_tanggal_lahir
     datatype: text
-  - Alamat domisili: pemohon.address.address
+    help: |
+      Contoh format: Gresik, 12 Mei 1990.
+  - Alamat tempat tinggal saat ini (domisili): pemohon.address.address
     datatype: text
+    help: |
+      Alamat rumah tempat pemohon tinggal sekarang. Boleh berbeda dari
+      alamat KTP bila memang sudah pindah.
   - Nomor HP / WhatsApp: pemohon.no_hp
     datatype: text
     help: |
@@ -63,12 +83,21 @@ fields:
       - Lainnya
   - Ceritakan masalahnya secara singkat: uraian_masalah
     input type: area
+    help: |
+      Ceritakan dengan bahasa sendiri. Bila bisa, sebutkan: sejak kapan
+      masalah ini terjadi, siapa saja yang terlibat, dan bukti apa yang
+      Anda punya (surat, foto, tangkapan layar, saksi).
   - Pihak lawan / pihak terkait (bila ada): pihak_lawan
     datatype: text
     required: False
+    help: |
+      Kosongkan bila tidak ada pihak lawan. Untuk belanja daring, nama toko
+      atau nama akun penjual sudah cukup. Pada masalah waris keluarga,
+      anggota keluarga lain bukan "pihak lawan" — tuliskan di uraian masalah.
   - Seberapa mendesak masalah ini?: urgensi
     datatype: radio
     choices:
+      - Keselamatan saya / keluarga terancam
       - Ada tenggat / panggilan resmi dalam 14 hari
       - Sedang berjalan, tanpa tenggat dekat
       - Baru rencana / konsultasi awal
@@ -78,9 +107,9 @@ mandatory: True
 code: |
   # Minta pertanyaan klarifikasi yang relevan dengan kategori terpilih.
   # Variabel klar_* hanya ditanyakan bila dirujuk di sini.
-  if kategori_masalah in ("Keuangan & perbankan", "Digital, data & kekayaan intelektual", "Konsumen"):
+  if kategori_masalah in ("Keuangan & perbankan", "Digital, data & kekayaan intelektual", "Konsumen", "Pidana"):
       klar_identitas
-  if kategori_masalah in ("Keuangan & perbankan", "Konsumen"):
+  if kategori_masalah in ("Keuangan & perbankan", "Konsumen", "Pidana"):
       klar_jenis_utang
       klar_penagihan
   if kategori_masalah == "Digital, data & kekayaan intelektual":
@@ -98,6 +127,10 @@ code: |
       klar_perizinan
   if kategori_masalah in ("Kesehatan", "Ketenagakerjaan"):
       klar_bpjs
+  if kategori_masalah == "Waris & wasiat":
+      klar_waris
+  if kategori_masalah == "Ketenagakerjaan":
+      klar_phk
 ---
 question: Klarifikasi — pinjol, paylater, dan identitas
 fields:
@@ -116,6 +149,7 @@ fields:
       - Pinjaman online (pinjol)
       - Paylater / pinjaman aplikasi
       - Utang konsumen lain
+      - Saya tidak pernah mengajukan pinjaman ini
       - Bukan masalah utang
 ---
 question: Klarifikasi — penagihan
@@ -164,7 +198,7 @@ fields:
     datatype: checkboxes
     choices:
       - Laporan pidana ke kepolisian
-      - Perlindungan dan penetapan pengadilan
+      - Perlindungan dari pengadilan (penetapan perlindungan)
       - Perceraian
       - Belum tahu — minta arahan
 ---
@@ -176,17 +210,25 @@ fields:
       - Perceraian
       - Nafkah istri
       - Nafkah anak
+      - Hak asuh anak (anak ikut saya)
       - Perceraian dan nafkah
+      - Perceraian, nafkah, dan hak asuh anak
       - Lainnya
 ---
 question: Klarifikasi — sertifikat tanah
+subquestion: |
+  Pilih yang paling dekat dengan keadaan Anda. Contoh: sertifikat tetangga
+  terbit di atas tanah Anda — pilih pilihan pertama bila Anda minta
+  sertifikat itu dibatalkan, atau pilihan kedua bila yang diperebutkan
+  adalah siapa pemilik tanahnya. Bila ragu, pilih yang paling dekat;
+  pemberi bantuan hukum yang menilai forum akhirnya.
 fields:
   - Masalah sertifikat tanah Anda termasuk yang mana?: klar_sertifikat
     datatype: radio
     choices:
-      - Membatalkan sertifikat yang diterbitkan BPN
-      - Sengketa siapa pemilik yang sah
-      - Koreksi data administratif di BPN
+      - Saya minta sertifikat yang diterbitkan BPN itu dibatalkan (mis. sertifikat orang lain terbit di atas tanah saya)
+      - Kami berebut siapa pemilik tanah yang sah (mis. sama-sama merasa tanah ini milik keluarga kami)
+      - Data di sertifikat salah dan perlu diperbaiki di BPN (mis. salah nama atau luas)
       - Masalah tanah lain
 ---
 question: Klarifikasi — perizinan
@@ -208,6 +250,26 @@ fields:
       - BPJS Ketenagakerjaan
       - Bukan BPJS
 ---
+question: Klarifikasi — waris
+fields:
+  - Kebutuhan waris Anda termasuk yang mana?: klar_waris
+    datatype: radio
+    choices:
+      - Menghitung bagian waris masing-masing (faraid)
+      - Menetapkan siapa saja ahli warisnya
+      - Sengketa pembagian waris
+      - Wasiat
+      - Lainnya
+---
+question: Klarifikasi — PHK dan pesangon
+fields:
+  - Masalah ketenagakerjaan Anda termasuk yang mana?: klar_phk
+    datatype: radio
+    choices:
+      - PHK / diberhentikan sepihak
+      - Pesangon atau kompensasi belum dibayar
+      - Masalah ketenagakerjaan lain
+---
 code: |
   def pemilah_klarifikasi(kategori, jawaban):
       """Petakan jawaban klarifikasi ke sub-isu taksonomi v0.2.
@@ -218,6 +280,8 @@ code: |
       """
       hasil = []
       def tambah(kode, label, forum, catatan):
+          if any(h["kode"] == kode and h["forum"] == forum for h in hasil):
+              return
           hasil.append({"kode": kode, "label": label, "forum": forum, "catatan": catatan})
       if jawaban.get("identitas") == "Ya, identitas saya dipakai orang lain":
           tambah("DIG-01-02", "Penyalahgunaan data & doxing", "Kepolisian / Pengadilan Negeri",
@@ -228,6 +292,9 @@ code: |
       if jawaban.get("jenis_utang") == "Pinjaman online (pinjol)":
           tambah("KEU-03-01", "Pinjol legal & ilegal", "OJK / Satgas PASTI / Kepolisian",
                  "Periksa legalitas penyelenggara; pinjol ilegal dilaporkan ke Satgas PASTI/Kepolisian.")
+      elif jawaban.get("jenis_utang") == "Saya tidak pernah mengajukan pinjaman ini":
+          tambah("DIG-01-02", "Penyalahgunaan data & doxing", "Kepolisian / Pengadilan Negeri",
+                 "Tagihan atas pinjaman yang tidak pernah diajukan: sanggah utangnya ke penyelenggara dan laporkan dugaan pemakaian identitas tanpa izin; jangan membayar utang yang bukan milik pemohon.")
       elif jawaban.get("jenis_utang") == "Paylater / pinjaman aplikasi":
           tambah("KEU-03-02", "Paylater & pinjaman aplikasi", "OJK / LAPS SJK / Kepolisian",
                  "Sengketa dengan penyelenggara berizin dapat dibawa ke LAPS SJK.")
@@ -253,23 +320,26 @@ code: |
           tambah("KEL-05-01", "Kekerasan dalam rumah tangga", "Kepolisian / Pengadilan Negeri / Pengadilan Agama (penetapan perlindungan) / UPTD PPA",
                  "KDRT ditempuh dua jalur sekaligus: pidana dan perlindungan/perceraian. Jalur yang dipilih pemohon: " + dipilih + ". Keselamatan pemohon didahulukan; pendampingan UPTD PPA dapat diminta.")
       tujuan = jawaban.get("tujuan_keluarga")
-      if tujuan in ("Perceraian", "Perceraian dan nafkah"):
+      if tujuan in ("Perceraian", "Perceraian dan nafkah", "Perceraian, nafkah, dan hak asuh anak"):
           tambah("KEL-01-01 / KEL-01-02", "Cerai talak / cerai gugat", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
                  "Talak atau gugat ditentukan siapa yang mengajukan; pemberi bantuan hukum menilai sesudah melihat posisi pemohon.")
-      if tujuan in ("Nafkah istri", "Perceraian dan nafkah"):
+      if tujuan in ("Nafkah istri", "Perceraian dan nafkah", "Perceraian, nafkah, dan hak asuh anak"):
           tambah("KEL-04-02", "Nafkah istri & kelalaian kewajiban", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
                  "Nafkah istri dapat digabung dengan gugatan cerai atau berdiri sendiri.")
-      if tujuan in ("Nafkah anak", "Perceraian dan nafkah"):
+      if tujuan in ("Nafkah anak", "Perceraian dan nafkah", "Perceraian, nafkah, dan hak asuh anak"):
           tambah("KEL-03-02", "Nafkah anak", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
                  "Nafkah anak tetap kewajiban ayah sesudah perceraian; siapkan bukti kebutuhan anak.")
+      if tujuan in ("Hak asuh anak (anak ikut saya)", "Perceraian, nafkah, dan hak asuh anak"):
+          tambah("KEL-03-01", "Hak asuh anak", "Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+                 "Hak asuh (hadhanah) dinilai dari kepentingan terbaik anak; dapat digabung dengan gugatan cerai.")
       sertifikat = jawaban.get("sertifikat")
-      if sertifikat == "Membatalkan sertifikat yang diterbitkan BPN":
+      if sertifikat == "Saya minta sertifikat yang diterbitkan BPN itu dibatalkan (mis. sertifikat orang lain terbit di atas tanah saya)":
           tambah("TAN-01-01", "Sertifikat tumpang tindih", "Pengadilan Tata Usaha Negara",
                  "Pembatalan sertifikat sebagai keputusan tata usaha negara digugat ke PTUN; perhatikan tenggat 90 hari.")
-      elif sertifikat == "Sengketa siapa pemilik yang sah":
+      elif sertifikat == "Kami berebut siapa pemilik tanah yang sah (mis. sama-sama merasa tanah ini milik keluarga kami)":
           tambah("TAN-01-01", "Sertifikat tumpang tindih", "Pengadilan Negeri",
                  "Sengketa hak/kepemilikan atas tanah adalah gugatan perdata ke Pengadilan Negeri.")
-      elif sertifikat == "Koreksi data administratif di BPN":
+      elif sertifikat == "Data di sertifikat salah dan perlu diperbaiki di BPN (mis. salah nama atau luas)":
           tambah("TAN-01-01", "Sertifikat tumpang tindih", "BPN",
                  "Koreksi administratif ditempuh di kantor pertanahan setempat sebelum jalur pengadilan.")
       perizinan = jawaban.get("perizinan")
@@ -289,6 +359,26 @@ code: |
       elif bpjs == "BPJS Ketenagakerjaan":
           tambah("KER-04-01", "BPJS Ketenagakerjaan", "BPJS Ketenagakerjaan (pengaduan/mediasi) / Pengadilan Negeri",
                  "Klaim dan kepesertaan BPJS Ketenagakerjaan lewat pengaduan/mediasi lebih dulu.")
+      waris = jawaban.get("waris")
+      if waris == "Menghitung bagian waris masing-masing (faraid)":
+          tambah("WAR-01-02", "Perhitungan bagian faraid", "Pengadilan Agama / konsultasi",
+                 "Bagian masing-masing ahli waris dihitung menurut faraid/KHI; kalkulator faraid lab dapat membantu hitungan awal, penetapan resmi lewat Pengadilan Agama.")
+      elif waris == "Menetapkan siapa saja ahli warisnya":
+          tambah("WAR-01-01", "Penetapan ahli waris", "Pengadilan Agama (Muslim) / Pengadilan Negeri atau notaris (non-Muslim)",
+                 "Penetapan ahli waris diperlukan antara lain untuk balik nama dan pembagian; siapkan akta kematian dan kartu keluarga.")
+      elif waris == "Sengketa pembagian waris":
+          tambah("WAR-01-03", "Sengketa pembagian waris Islam", "Pengadilan Agama",
+                 "Sengketa pembagian harta peninggalan bagi Muslim diajukan ke Pengadilan Agama; musyawarah keluarga ditempuh lebih dulu bila memungkinkan.")
+      elif waris == "Wasiat":
+          tambah("WAR-04-01", "Wasiat", "Pengadilan Agama / Pengadilan Negeri",
+                 "Keabsahan dan batas wasiat (maksimal 1/3 harta bagi bukan ahli waris menurut KHI) dinilai pemberi bantuan hukum dari dokumen wasiatnya.")
+      phk = jawaban.get("phk")
+      if phk == "PHK / diberhentikan sepihak":
+          tambah("KER-01-01", "PHK sepihak", "Disnaker / Pengadilan Hubungan Industrial",
+                 "PHK yang dipersoalkan ditempuh lewat perundingan bipartit, lalu mediasi Disnaker, kemudian Pengadilan Hubungan Industrial.")
+      elif phk == "Pesangon atau kompensasi belum dibayar":
+          tambah("KER-01-02", "Pesangon & kompensasi", "Disnaker / Pengadilan Hubungan Industrial",
+                 "Pesangon dan kompensasi yang belum dibayar ditagih lewat perundingan dan mediasi Disnaker; siapkan slip gaji dan surat PHK.")
       return hasil
 
   jawaban_klarifikasi = {
@@ -303,6 +393,8 @@ code: |
       "sertifikat": klar_sertifikat if defined("klar_sertifikat") else None,
       "perizinan": klar_perizinan if defined("klar_perizinan") else None,
       "bpjs": klar_bpjs if defined("klar_bpjs") else None,
+      "waris": klar_waris if defined("klar_waris") else None,
+      "phk": klar_phk if defined("klar_phk") else None,
   }
   klarifikasi_hasil = pemilah_klarifikasi(kategori_masalah, jawaban_klarifikasi)
   if klarifikasi_hasil:
@@ -322,7 +414,8 @@ fields:
     choices:
       - Musyawarah langsung dengan pihak lawan
       - Mediasi (desa / lembaga / pengadilan)
-      - Somasi / surat teguran
+      - Somasi (surat teguran resmi)
+      - Pengaduan ke dinas / instansi pemerintah (mis. Disnaker, Ombudsman)
       - Lapor polisi / pengaduan resmi
       - Sudah ada gugatan / proses pengadilan
       - Belum ada langkah apa pun
@@ -343,6 +436,7 @@ fields:
   - Hasil yang diharapkan: harapan
     datatype: radio
     choices:
+      - Penjelasan hak dan pilihan langkah
       - Penyelesaian damai / mediasi
       - Pendampingan hukum di pengadilan
       - Konsultasi dan pendapat hukum tertulis
@@ -389,7 +483,7 @@ attachment:
 mandatory: True
 question: Ringkasan permohonan Anda
 subquestion: |
-  **Pemohon:** ${ pemohon.name.full } (${ pemohon.no_hp })
+  **Pemohon:** ${ pemohon.name.full } (${ pemohon.no_hp })${ " — formulir diisi pendamping: " + nama_pendamping if defined("mengisi_untuk") and mengisi_untuk == "Orang lain yang saya dampingi" and defined("nama_pendamping") and nama_pendamping else "" }
 
   **Kategori:** ${ kategori_masalah } — urgensi: ${ urgensi }
 
@@ -398,6 +492,8 @@ subquestion: |
   **Uraian:** ${ uraian_masalah }
 
   **Hasil klarifikasi awal (alat bantu pencatatan, bukan penetapan final):**
+  "Forum awal" di bawah adalah tempat pertama mengurus masalah ini;
+  pemberi bantuan hukum dapat mengarahkan ke forum lain bila perlu.
 
   ${ klarifikasi_teks }
 

@@ -180,3 +180,72 @@ Pembacaan jujur:
   independen menegaskan pencarian otak adalah alat bantu
   deteksi yang wajib diverifikasi manusia terhadap teks resmi,
   bukan penetapan otomatis.
+
+## Putaran 4 (9 Desember 2026) — kriteria dibekukan sebelum pengukuran
+
+Hold-out v4 (`tests/otak/korpus_holdout_kueri_v4.json`, 25 kueri:
+19 dalam korpus, 6 luar korpus) dibekukan 9 Desember 2026 sebelum
+pengukuran apa pun pada putaran ini, SHA-256
+`4c0daf624fe394f71826ffb944113b12a6579401d023645dcf4ce169b1895ce8`.
+Korpus saat pengukuran: main 92fe7aa (19 peraturan, 62 pasal,
+3 putusan/SEMA, 10 konsep). Hold-out v1+v2+v3 berstatus korpus
+penyesuaian (51 kueri dalam korpus, 14 luar korpus) untuk
+penyetelan putaran ini; v4 hanya diukur.
+
+Perbaikan yang dinilai putaran ini, dari catatan putaran 3:
+
+1. Penanda pembeda berjarak kata: penanda klaster waris cocok
+   bila token-tokennya muncul berurutan dalam kueri dengan jarak
+   terbatas antar-token (mis. "anak angkat" cocok pada "anak
+   laki-laki angkat"), tanpa membuka tumpang-tindih token bebas.
+   **Kriteria adopsi (dibekukan di muka):** penanda berjarak kata
+   diadopsi bila pada korpus penyesuaian v1+v2+v3 tepat-1 dan
+   tiga teratas tidak turun dari kode putaran 3 dan penanda luar
+   korpus benar tidak turun; jarak maksimum dipilih dari bukti
+   penyesuaian saja.
+2. Model embedding: mpnet-base-v2 dinilai melawan MiniLM dengan
+   kode akhir putaran 4 yang sama. **Kriteria adopsi (dibekukan
+   di muka, berbasis tiga teratas):** mpnet diadopsi bila pada
+   v4 tiga teratas naik >= 2 kueri dibanding MiniLM, tepat-1
+   tidak turun, dan penanda luar korpus benar tidak turun. Bila
+   kriteria tidak terpenuhi, MiniLM dipertahankan dan selisihnya
+   dicatat apa adanya.
+
+### Hasil putaran 4 (9 Desember 2026)
+
+Baseline v4 dengan kode putaran 3 apa adanya (MiniLM):
+**tepat-1 7/19, tiga teratas 13/19, penanda luar korpus benar 6/6.**
+
+Penanda berjarak kata disetel pada korpus penyesuaian v1+v2+v3:
+jarak 0 (setara substring) mencatat tepat-1 31/51, tiga teratas
+41/51, luar korpus 13/14; jarak 1, 2, dan 3 masing-masing
+32/51, 42/51, 13/14. Kriteria adopsi terpenuhi (tidak ada
+ukuran yang turun), dan jarak 2 dipilih. Pada v3 (kini
+penyesuaian) W03 kembali tepat-1 KHI-209-1.
+
+Hasil akhir v4 dengan kode putaran 4 (MiniLM): **tepat-1 7/19,
+tiga teratas 14/19, penanda luar korpus benar 6/6.** Klaster
+waris: 7/7 masuk tiga teratas dan 5 tepat-1, termasuk W01
+(cucu dari anak yang meninggal dua tahun lebih dulu ->
+KHI-185-2) dan W03 (anak laki-laki angkat -> KHI-209-1) yang
+memakai pola berjarak kata. Kegagalan tiga teratas berpindah ke
+keuangan dan ketenagakerjaan: K01 (penagih membocorkan utang ke
+atasan), K03 (laporan tak dibalas), K04 (klausula ubah sepihak),
+E03 (pencatatan perjanjian alih daya), E04 (PKWT tak tertulis).
+
+Penilaian model dengan kode putaran 4 yang sama: mpnet-base-v2
+mencatat v4 tepat-1 9/19, tiga teratas 14/19, luar korpus 6/6,
+dan pada penyesuaian 35/51, 47/51, 13/14 melawan MiniLM
+32/51, 42/51, 13/14. **Kriteria adopsi yang dibekukan di muka
+tidak terpenuhi**: tiga teratas v4 mpnet tidak naik >= 2 dari
+MiniLM (14 melawan 14), walaupun tepat-1 naik 2. MiniLM
+dipertahankan sesuai kriteria; mpnet dicatat kandidat putaran
+berikut dan kriteria berikutnya harus diputuskan sebelum
+pengukuran, bukan sesudah melihat angka ini.
+
+Pembacaan jujur: penanda berjarak kata memperbaiki klaster
+waris secara terukur pada penyesuaian dan v4, tetapi tepat-1
+v4 keseluruhan tetap 7/19 (37%) — pencarian otak tetap alat
+bantu deteksi yang wajib diverifikasi manusia terhadap teks
+resmi, bukan penetapan otomatis. v4 berstatus data penyesuaian
+sesudah putaran ini.

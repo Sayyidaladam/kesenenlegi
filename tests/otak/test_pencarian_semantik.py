@@ -120,8 +120,34 @@ def uji_putaran3():
     return gagal
 
 
+def uji_putaran4():
+    """Penanda berjarak kata (murni Python, tanpa embedding)."""
+    gagal = []
+    # Penanda disela kata lain tetap cocok dalam jarak terbatas.
+    if _penalti_pembeda("anak laki-laki angkat meminta bagian waris",
+                        "KHI-209-1") != 0.0:
+        gagal.append("penanda 'anak angkat' gagal pada jarak kata")
+    if _penalti_pembeda("anak perempuan angkat sejak kecil",
+                        "KHI-209-1") != 0.0:
+        gagal.append("penanda 'anak angkat' gagal pada 'anak perempuan angkat'")
+    if _penalti_pembeda("cucu dari anak yang meninggal dua tahun "
+                        "lebih dulu", "KHI-185-2") != 0.0:
+        gagal.append("penanda 'meninggal lebih dulu' gagal pada jarak kata")
+    if _penalti_pembeda("ia diangkat menjadi anak oleh pasangan itu",
+                        "KHI-209-1") != 0.0:
+        gagal.append("penanda 'diangkat anak' gagal pada jarak kata")
+    # Token tersebar jauh atau urutan terbalik tidak cocok.
+    if _penalti_pembeda("anak saya sudah dewasa dan sekarang angkat "
+                        "bicara soal waris", "KHI-209-1") <= 0:
+        gagal.append("token tersebar jauh ikut dianggap penanda")
+    if _penalti_pembeda("angkat tangan soal anak perempuan waris",
+                        "KHI-209-1") <= 0:
+        gagal.append("urutan terbalik ikut dianggap penanda")
+    return gagal
+
+
 def main():
-    gagal = uji_cakupan() + uji_putaran3() + uji_kueri()
+    gagal = uji_cakupan() + uji_putaran3() + uji_putaran4() + uji_kueri()
     if gagal:
         print("\n".join(f"GAGAL: {g}" for g in gagal))
         return 1

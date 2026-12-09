@@ -1,0 +1,177 @@
+{
+ "catatan": "Hold-out kueri pencarian otak v4 (putaran 4), disusun 9 Desember 2026 dan dibekukan sebelum pengukuran apa pun pada putaran ini. Redaksi kueri baru, tidak dipakai pada v1/v2/v3 dan tidak menyalin frasa_kunci korpus. Cakupan: 19 kueri dalam korpus (waris/KHI 7 termasuk pola penanda berjarak kata seperti anak laki-laki angkat dan cucu yang ayahnya wafat lebih dulu, pinjol/keuangan 4, ketenagakerjaan 6, data pribadi 2) dan 6 kueri di luar korpus. Kueri v4 hanya diukur, tidak dipakai menyetel penanda, campuran, ambang, atau model; penyetelan putaran 4 hanya memakai korpus penyesuaian v1+v2+v3 dan kueri kurasi tests/otak/test_pencarian_semantik.py. Harapan adalah dokumen yang secara substansi menjawab kueri pada korpus main 92fe7aa (19 peraturan, 62 pasal, 3 putusan/SEMA, 10 konsep).",
+ "kueri": [
+  {
+   "kode": "W01",
+   "teks": "Paman saya wafat, anak laki-lakinya sudah meninggal tiga tahun lebih dulu, apakah cucu dari anak itu ikut mendapat bagian warisan",
+   "harapan": [
+    "KHI-185-2",
+    "ahli-waris-pengganti-185"
+   ]
+  },
+  {
+   "kode": "W02",
+   "teks": "Warisannya hanya untuk istri dan dua anak perempuan, sesudah bagian wajib dihitung ternyata masih ada sisa harta yang belum terbagi",
+   "harapan": [
+    "KHI-193"
+   ]
+  },
+  {
+   "kode": "W03",
+   "teks": "Sejak bayi kami membesarkan anak laki-laki angkat, sekarang suami saya meninggal tanpa meninggalkan wasiat untuknya",
+   "harapan": [
+    "KHI-209-1",
+    "wasiat-wajibah-209"
+   ]
+  },
+  {
+   "kode": "W04",
+   "teks": "Putri saya mengandung dan melahirkan sebelum ada pernikahan yang sah, apakah cucunya berhak atas harta ayah biologisnya",
+   "harapan": [
+    "KHI-186",
+    "UU-1-1974-43-1",
+    "anak-luar-kawin-186"
+   ]
+  },
+  {
+   "kode": "W05",
+   "teks": "Kakak beradik sepakat membagi sawah peninggalan ibu sama rata sesudah masing-masing tahu bagian menurut hukum",
+   "harapan": [
+    "KHI-183"
+   ]
+  },
+  {
+   "kode": "W06",
+   "teks": "Ayah meninggal, ibu masih hidup, mobil dibeli dari gaji ayah selama pernikahan mereka, bagaimana status mobil itu",
+   "harapan": [
+    "KHI-96",
+    "UU-1-1974-35"
+   ]
+  },
+  {
+   "kode": "W07",
+   "teks": "Adik saya sudah keluar dari Islam sejak lama, apakah ia tetap dihitung ahli waris ayah kami",
+   "harapan": [
+    "KHI-171-C"
+   ]
+  },
+  {
+   "kode": "K01",
+   "teks": "Petugas penagihan menelepon rekan kerja saya dan membocorkan utang saya ke atasan",
+   "harapan": [
+    "POJK-22-2023-62-2"
+   ]
+  },
+  {
+   "kode": "K02",
+   "teks": "Utang pokok saya dua juta, sesudah setahun tagihannya membengkak berkali lipat karena bunga dan denda harian",
+   "harapan": [
+    "SEOJK-19-2025-XIV"
+   ]
+  },
+  {
+   "kode": "K03",
+   "teks": "Laporan saya soal potongan ganda di aplikasi pinjaman tidak pernah dibalas berbulan-bulan",
+   "harapan": [
+    "POJK-22-2023-72-78"
+   ]
+  },
+  {
+   "kode": "K04",
+   "teks": "Di ketentuan aplikasi tertulis perusahaan berhak menaikkan biaya kapan saja dan saya dianggap setuju",
+   "harapan": [
+    "UU-8-1999-18"
+   ]
+  },
+  {
+   "kode": "E01",
+   "teks": "Pabrik semen menyerahkan pekerjaan pengemasan produk inti ke perusahaan alih daya",
+   "harapan": [
+    "UU-27-2026-96",
+    "UU-27-2026-308",
+    "PERMENAKER-7-2026-3-2"
+   ]
+  },
+  {
+   "kode": "E02",
+   "teks": "Perusahaan negara memakai tenaga alih daya untuk pekerjaan di luar kegiatan pokoknya tanpa syarat apa pun",
+   "harapan": [
+    "UU-27-2026-97",
+    "UU-27-2026-309"
+   ]
+  },
+  {
+   "kode": "E03",
+   "teks": "Perusahaan alih daya di tempat saya bekerja tidak pernah mencatatkan perjanjiannya ke dinas",
+   "harapan": [
+    "PERMENAKER-7-2026-5"
+   ]
+  },
+  {
+   "kode": "E04",
+   "teks": "Status saya karyawan kontrak bertahun-tahun tetapi perjanjian kerja saya tidak pernah dibuat tertulis",
+   "harapan": [
+    "UU-27-2026-85"
+   ]
+  },
+  {
+   "kode": "E05",
+   "teks": "Ijazah asli saya ditahan perusahaan dan tidak dikembalikan walau saya sudah berhenti bekerja",
+   "harapan": [
+    "UU-27-2026-78",
+    "UU-27-2026-79"
+   ]
+  },
+  {
+   "kode": "E06",
+   "teks": "Pendapatan saya sebagai kurir platform dipotong biaya aplikasi belasan persen dari ongkos kirim",
+   "harapan": [
+    "PERPRES-27-2026-12"
+   ]
+  },
+  {
+   "kode": "D01",
+   "teks": "Toko daring membagikan data belanja dan alamat saya ke perusahaan iklan tanpa sepengetahuan saya",
+   "harapan": [
+    "UU-27-2022-20"
+   ]
+  },
+  {
+   "kode": "D02",
+   "teks": "Nama saya salah eja pada data aplikasi dan pihak aplikasi menolak membetulkannya",
+   "harapan": [
+    "UU-27-2022-30"
+   ]
+  },
+  {
+   "kode": "X01",
+   "teks": "Saya ingin membuat paspor baru karena paspor lama saya habis masa berlakunya",
+   "harapan": []
+  },
+  {
+   "kode": "X02",
+   "teks": "Rumah saya kebanjiran karena tanggul sungai jebol semalam",
+   "harapan": []
+  },
+  {
+   "kode": "X03",
+   "teks": "Saya mau mendaftarkan merek dagang untuk usaha kopi saya",
+   "harapan": []
+  },
+  {
+   "kode": "X04",
+   "teks": "Kucing tetangga merusak tanaman hias di halaman rumah saya",
+   "harapan": []
+  },
+  {
+   "kode": "X05",
+   "teks": "Saya mencari beasiswa kuliah untuk anak saya yang baru lulus SMA",
+   "harapan": []
+  },
+  {
+   "kode": "X06",
+   "teks": "Jadwal kereta ke Surabaya berubah menjelang libur panjang",
+   "harapan": []
+  }
+ ]
+}

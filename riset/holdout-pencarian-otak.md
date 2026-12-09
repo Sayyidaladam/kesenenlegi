@@ -249,3 +249,95 @@ v4 keseluruhan tetap 7/19 (37%) — pencarian otak tetap alat
 bantu deteksi yang wajib diverifikasi manusia terhadap teks
 resmi, bukan penetapan otomatis. v4 berstatus data penyesuaian
 sesudah putaran ini.
+
+## Putaran 5 (10 Desember 2026) — kriteria dibekukan sebelum pengukuran
+
+Hold-out v5 (`tests/otak/korpus_holdout_kueri_v5.json`, 25 kueri:
+19 dalam korpus, 6 luar korpus) dibekukan 10 Desember 2026
+sebelum pengukuran apa pun pada putaran ini, SHA-256
+`aeca7b63f20e359773b41535feac6581f880c0417db13d58dc0ad64ebc8657d5`.
+Korpus saat pengukuran: main 3ef34a25 (22 peraturan, 71 pasal,
+5 putusan/SEMA, 11 konsep). Hold-out v1+v2+v3+v4 berstatus
+korpus penyesuaian (70 kueri dalam korpus, 20 luar korpus)
+untuk penyetelan putaran ini; v5 hanya diukur.
+
+Perbaikan yang dinilai putaran ini, disasar pada klaster
+keuangan dan ketenagakerjaan tempat kegagalan v4 berpindah
+(K01, K03, K04, E03, E04):
+
+1. Pengayaan `frasa_kunci` bahasa warga pada sembilan pasal
+   sasaran (POJK-22-2023-62-2 penagihan, POJK-22-2023-72-78
+   pengaduan, UU-8-1999-18 klausula baku, PERMENAKER-7-2026-5
+   pencatatan alih daya, UU-27-2026-85 PKWT tidak tertulis,
+   UU-27-2026-95-2-3 dan UU-27-2026-98 batas alih daya,
+   PP-35-2021-8 dan UU-27-2026-82-2 durasi PKWT), diturunkan
+   dari substansi norma dan uraian register, termasuk varian
+   morfologi me-/di- kata warga (mis. "membocorkan utang",
+   "menagih ke kantor").
+2. Pembeda klaster keuangan/ketenagakerjaan mengikuti pola
+   pembeda waris: dokumen platform (pekerja-platform-
+   kemitraan, UU-27-2026-102-2-4, UU-27-2026-103-1,
+   PERPRES-27-2026-16, PERPRES-27-2026-12), dokumen SLIK
+   (POJK-18-2017-22-26, POJK-18-2017-18,
+   slik-data-disengketakan), pencatatan PKWT (UU-27-2026-87),
+   alih daya rezim lama (PP-35-2021-18-20), dan hak konsumen
+   umum (UU-8-1999-4) menerima penalti 0,08 bila kueri tidak
+   memuat penanda khas klaster itu, dengan pencocokan penanda
+   berjarak kata <=2 token penyela seperti putaran 4.
+
+**Kriteria adopsi (dibekukan di muka):** perbaikan diadopsi
+bila pada korpus penyesuaian v1+v2+v3+v4 tiga teratas naik
+>= 2 kueri dibanding baseline kode putaran 4, tepat-1 tidak
+turun, dan penanda luar korpus benar tidak turun. Model
+embedding tetap MiniLM; kriteria model tidak dibuka pada
+putaran ini.
+
+### Hasil putaran 5 (10 Desember 2026)
+
+Baseline kode putaran 4 pada korpus penyesuaian: **tepat-1
+33/70, tiga teratas 55/70, penanda luar korpus benar 19/20**
+(v1 10/16, 14/16, 4/4; v2 7/16, 11/16, 4/4; v3 10/19, 16/19,
+5/6; v4 6/19, 14/19, 6/6). Tepat-1 v4 satu lebih rendah
+daripada laporan putaran 4 (7/19) karena korpus bertambah:
+KHI-185-1 yang masuk sesudah putaran 4 mengalahkan KHI-185-2
+pada W01; tiga teratas v4 sama 14/19 dan himpunan kegagalan
+tiga teratas sama persis (K01, K03, K04, E03, E04).
+
+Tiga varian disetel berurutan hanya pada korpus penyesuaian.
+Pengayaan frasa saja: tepat-1 39/70, tiga teratas 60/70, luar
+korpus 19/20 — memenuhi kriteria tetapi menimbulkan regresi
+E01/E02 v4 (UU-27-2026-98 yang diperkaya menggeser harapan
+keluar tiga teratas). Ditambah pembeda: 40/70, 64/70, 19/20.
+Ditambah varian morfologi frasa dan pembeda klausula:
+**tepat-1 44/70, tiga teratas 68/70, luar korpus 19/20**,
+tanpa regresi per kueri terhadap baseline. Kriteria adopsi
+terpenuhi (tiga teratas naik 13, tepat-1 naik 11, luar korpus
+tidak turun), jadi varian terakhir diadopsi. Sisa kegagalan
+penyesuaian: H06 dan V01, keduanya karena KHI-185-1 belum
+termasuk klaster pembeda ahli waris pengganti sehingga
+menarik kueri radd dan cucu — dicatat sebagai bahan putaran
+6, bukan disetel diam-diam di luar cakupan kriteria putaran
+ini — dan X01 v3 yang lolos ambang pada skor 0,420 persis,
+sudah ada sejak baseline.
+
+Hasil akhir v5 dengan kode putaran 5: **tepat-1 14/19, tiga
+teratas 19/19, penanda luar korpus benar 5/6**, melawan
+baseline kode putaran 4 pada v5 yang sama sebesar **tepat-1
+10/19, tiga teratas 13/19, luar korpus 5/6**. Perbaikan
+menggeneralisasi ke kueri independen: seluruh kueri keuangan
+dan ketenagakerjaan v5 masuk tiga teratas (baseline gagal
+pada K01, K02, K03, E01, E02, E03), dengan tepat-1 pada
+K03, K04, K05, E01, E02, E04, E05, E06. K01 dan K02 belum
+tepat-1 (konsep kontak darurat dan UU-27-2022-30 di
+peringkat pertama) dan E03 berhenti di tiga teratas di bawah
+UUD-1945-28D-2; ketiganya bahan putaran 6.
+
+Pembacaan jujur: penanda luar korpus tetap 5/6 — X04
+(pembagian harta pusaka adat matrilineal) lolos ambang pada
+skor 0,514 baik pada baseline maupun hasil akhir, ditarik
+UU-1-1974-43-2; ambang 0,42 rapuh untuk kueri tetangga
+waris dan tidak disetel dari v5. Tepat-1 keseluruhan naik ke
+14/19 (74%) pada kueri independen, tetapi pencarian otak
+tetap alat bantu deteksi yang wajib diverifikasi manusia
+terhadap teks resmi, bukan penetapan otomatis. v5 berstatus
+data penyesuaian sesudah putaran ini.

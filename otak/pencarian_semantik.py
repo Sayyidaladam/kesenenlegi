@@ -33,6 +33,16 @@ putusan/konsep, mengikuti pola tests/taksonomi/pencocok_semantik.py:
   penyesuaian v1/v2 dan kueri kurasi; hold-out v3 hanya diukur,
   tidak dipakai menyetel. Hasil pengukuran putaran 3 ada di
   riset/holdout-pencarian-otak.md.
+- Putaran 4: penanda pembeda dicocokkan berjarak kata (token
+  penanda berurutan dengan paling banyak 2 token penyela, mis.
+  "anak angkat" pada "anak laki-laki angkat"), disetel pada
+  korpus penyesuaian v1+v2+v3 dan diukur pada hold-out v4 beku:
+  tepat-1 7/19, tiga teratas 14/19, luar korpus 6/6 (baseline
+  kode putaran 3: 7/19, 13/19, 6/6). mpnet-base-v2 dinilai
+  dengan kriteria adopsi berbasis tiga teratas yang dibekukan
+  di muka dan tidak terpenuhi (tiga teratas v4 sama 14/19),
+  jadi MiniLM dipertahankan. Rincian di
+  riset/holdout-pencarian-otak.md bagian Putaran 4.
 
 Model bawaan: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 (ONNX melalui fastembed). Model diunduh sekali lalu berjalan lokal.
@@ -181,6 +191,7 @@ def _frasa_cocok(token_frasa, token_kueri, df_token=None):
 # bukan soal anak luar kawin tidak ditarik KHI-186. Penanda
 # disetel hanya pada korpus penyesuaian v1/v2 dan kueri kurasi.
 PENALTI_PEMBEDA = 0.08
+JARAK_PENANDA = 2
 KLASTER_PEMBEDA = (
     ({"KHI-186", "anak-luar-kawin-186", "UU-1-1974-43-1"},
      ("luar kawin", "luar nikah", "luar perkawinan", "nikah siri",
@@ -196,11 +207,51 @@ KLASTER_PEMBEDA = (
 )
 
 
+def _penanda_cocok(penanda, token_kueri, jarak_maks=JARAK_PENANDA):
+    """Penanda cocok bila tokennya muncul berurutan berjarak terbatas.
+
+    Putaran 4: pencocokan substring putaran 3 melewatkan penanda
+    yang disela kata lain ("anak angkat" pada "anak laki-laki
+    angkat"). Penanda kini cocok bila token-tokennya muncul dalam
+    urutan yang sama dengan paling banyak `jarak_maks` token
+    penyela di antara dua token penanda berurutan. Ini bukan
+    tumpang-tindih token bebas: urutan dan jarak tetap dibatasi,
+    sehingga token generik yang tersebar jauh tidak menggelembungkan
+    kecocokan.
+    """
+    token_penanda = _token_frasa(penanda)
+    if not token_penanda or not token_kueri:
+        return False
+    if len(token_penanda) == 1:
+        return token_penanda[0] in token_kueri
+    posisi = [i for i, t in enumerate(token_kueri)
+              if t == token_penanda[0]]
+    for mulai in posisi:
+        kini = mulai
+        cocok = True
+        for tok in token_penanda[1:]:
+            berikut = None
+            for j in range(kini + 1,
+                           min(len(token_kueri),
+                               kini + 2 + jarak_maks)):
+                if token_kueri[j] == tok:
+                    berikut = j
+                    break
+            if berikut is None:
+                cocok = False
+                break
+            kini = berikut
+        if cocok:
+            return True
+    return False
+
+
 def _penalti_pembeda(kueri, id_dokumen):
     """Penalti skor akhir untuk klaster waris tanpa penanda khas."""
-    teks = kueri.lower()
+    token_kueri = _token_frasa(kueri)
     for klaster, penanda in KLASTER_PEMBEDA:
-        if id_dokumen in klaster and not any(p in teks for p in penanda):
+        if id_dokumen in klaster and not any(
+                _penanda_cocok(p, token_kueri) for p in penanda):
             return PENALTI_PEMBEDA
     return 0.0
 

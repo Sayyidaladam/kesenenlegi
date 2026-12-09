@@ -350,22 +350,96 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
     <div class="vizcard" id="uji-faraid">
       <h3>Uji kalkulator faraid</h3>
       <p class="lead">Masukkan ahli waris dan harta bersih; mesin peramban menghitung dengan pecahan eksak
-      (furud, asabah, aul, radd, umariyyah, muqasamah, akdariyyah). Cakupan uji ini: pasangan, ayah, ibu,
-      kakek, anak, dan saudara kandung — cucu pengganti, saudara seayah, paman, dan mode KHI penuh ada di
-      wawancara lengkapnya.</p>
+      (furud, asabah, aul, radd, umariyyah, muqasamah, akdariyyah) dan mode KHI v0.3 (ahli waris pengganti
+      Pasal 185, wasiat wajibah setara sederajat, anak luar kawin empat cabang, saringan Pasal 171 huruf c/173,
+      keponakan SEMA 3/2015, radd Pasal 193, harta bersama per rumah tangga). Cakupan mesin peramban ini:
+      <strong>83 dari 83 kasus uji repo tercakup</strong> (51 kasus fikih dan 32 kasus mode KHI), diverifikasi
+      harness diferensial terhadap nilai harapan kasus-uji.json; <strong>0 kasus tidak dicakup</strong>.
+      Batas antarmuka: paling banyak 3 stirps pengganti per jenis anak (kasus uji memerlukan paling banyak 2);
+      anak paman tidak dimodelkan, sama seperti implementasi referensi; cabang hubungan darah terbukti
+      MK 46/2010 ditandai perlu penetapan Pengadilan Agama tanpa dihitung, sesuai kasus K14. Mekanika batas
+      Pasal 185 ayat (2), besaran wasiat wajibah setara sederajat, dan muqasamah seayah adalah
+      <strong>keputusan desain menunggu validasi praktisi</strong>. Alat ini <strong>belum diuji di server</strong>
+      dan <strong>bukan nasihat hukum</strong>.</p>
       <div class="uji-form">
         <label>Harta bersih (Rp)<input id="uf-harta" type="number" value="120000000" min="0"></label>
-        <label>Pasangan<select id="uf-pasangan"><option value="tidak">Tidak ada</option><option value="suami">Suami</option><option value="istri">Istri</option></select></label>
+        <label>Pasangan<select id="uf-pasangan" onchange="ufPasanganBerubah()"><option value="tidak">Tidak ada</option><option value="suami">Suami</option><option value="istri">Istri</option></select></label>
+        <label id="uf-jmlIstri-wrap" style="display:none">Jumlah istri<input id="uf-jmlIstri" type="number" value="1" min="1" max="4"></label>
+        <label>Mode perhitungan<select id="uf-modekhi" onchange="ufModeKhiBerubah()"><option value="fikih">Fikih (jumhur)</option><option value="khi">KHI v0.3</option></select></label>
         <label>Mode kakek<select id="uf-mode"><option value="syafii">Syafi'i (muqasamah)</option><option value="hanafi">Abu Hanifah</option></select></label>
         <label>Anak laki-laki<input id="uf-anakL" type="number" value="1" min="0" max="20"></label>
         <label>Anak perempuan<input id="uf-anakP" type="number" value="1" min="0" max="20"></label>
         <label>Saudara kandung laki-laki<input id="uf-sdrL" type="number" value="0" min="0" max="20"></label>
         <label>Saudara kandung perempuan<input id="uf-sdrP" type="number" value="0" min="0" max="20"></label>
+        <label>Saudara seibu<input id="uf-seibu" type="number" value="0" min="0" max="20"></label>
+        <label>Saudara seayah laki-laki<input id="uf-seayahL" type="number" value="0" min="0" max="20"></label>
+        <label>Saudara seayah perempuan<input id="uf-seayahP" type="number" value="0" min="0" max="20"></label>
+        <label>Paman kandung<input id="uf-pamanK" type="number" value="0" min="0" max="20"></label>
+        <label>Paman seayah<input id="uf-pamanS" type="number" value="0" min="0" max="20"></label>
       </div>
       <div class="uji-check">
         <label><input type="checkbox" id="uf-ayah"> Ayah hidup</label>
         <label><input type="checkbox" id="uf-ibu" checked> Ibu hidup</label>
         <label><input type="checkbox" id="uf-kakek"> Kakek hidup</label>
+        <label><input type="checkbox" id="uf-nenekIbu"> Nenek dari ibu hidup</label>
+        <label><input type="checkbox" id="uf-nenekAyah"> Nenek dari ayah hidup</label>
+      </div>
+      <div id="uf-panel-khi" style="display:none">
+        <h4>Masukan mode KHI</h4>
+        <div class="uji-check">
+          <label><input type="checkbox" id="uf-pewarisP"> Pewaris perempuan</label>
+          <label><input type="checkbox" id="uf-suamiNm"> Suami non-Muslim (Pasal 171 huruf c)</label>
+          <label><input type="checkbox" id="uf-setuju"> Semua ahli waris menyetujui kelebihan wasiat (Pasal 195 ayat (2))</label>
+          <label><input type="checkbox" id="uf-pisahHarta"> Perjanjian pisah harta (tidak ada harta bersama)</label>
+        </div>
+        <div class="uji-form">
+          <label>Istri non-Muslim (dari jumlah istri)<input id="uf-istriNm" type="number" value="0" min="0" max="4"></label>
+          <label>Mekanika batas Pasal 185 ayat (2) — menunggu validasi praktisi<select id="uf-batas185"><option value="terkecil">Pembanding terkecil (bawaan)</option><option value="hitung_ulang">Hitung ulang (stirps sebagai satuan anak perempuan)</option><option value="derajat_diganti">Derajat yang diganti (bagian penuh)</option></select></label>
+        <label>Pengganti anak laki-laki #1: cucu laki-laki<input id="uf-stlk1l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak laki-laki #1: cucu perempuan<input id="uf-stlk1p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stlk1t"> Pengganti anak laki-laki #1 terhalang Pasal 173</label>
+        <label>Pengganti anak laki-laki #2: cucu laki-laki<input id="uf-stlk2l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak laki-laki #2: cucu perempuan<input id="uf-stlk2p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stlk2t"> Pengganti anak laki-laki #2 terhalang Pasal 173</label>
+        <label>Pengganti anak laki-laki #3: cucu laki-laki<input id="uf-stlk3l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak laki-laki #3: cucu perempuan<input id="uf-stlk3p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stlk3t"> Pengganti anak laki-laki #3 terhalang Pasal 173</label>
+        <label>Pengganti anak perempuan #1: cucu laki-laki<input id="uf-stpr1l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak perempuan #1: cucu perempuan<input id="uf-stpr1p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stpr1t"> Pengganti anak perempuan #1 terhalang Pasal 173</label>
+        <label>Pengganti anak perempuan #2: cucu laki-laki<input id="uf-stpr2l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak perempuan #2: cucu perempuan<input id="uf-stpr2p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stpr2t"> Pengganti anak perempuan #2 terhalang Pasal 173</label>
+        <label>Pengganti anak perempuan #3: cucu laki-laki<input id="uf-stpr3l" type="number" value="0" min="0" max="20"></label>
+        <label>Pengganti anak perempuan #3: cucu perempuan<input id="uf-stpr3p" type="number" value="0" min="0" max="20"></label>
+        <label><input type="checkbox" id="uf-stpr3t"> Pengganti anak perempuan #3 terhalang Pasal 173</label>
+          <label>Anak luar kawin laki-laki<input id="uf-alkL" type="number" value="0" min="0" max="20"></label>
+          <label>Anak luar kawin perempuan<input id="uf-alkP" type="number" value="0" min="0" max="20"></label>
+          <label>Status anak luar kawin (dari pewaris laki-laki)<select id="uf-alkStatus"><option value="">Tanpa status (Pasal 186: tidak mewarisi dari ayah)</option><option value="sah">Sudah isbat / tercatat (anak sah)</option><option value="siri">Nikah siri tanpa isbat (wasiat wajibah, SEMA 3/2023)</option><option value="zina">Hasil zina (wasiat wajibah, Fatwa MUI 11/2012)</option><option value="mk46">Hubungan darah terbukti (MK 46/2010: perlu penetapan Pengadilan Agama)</option></select></label>
+          <label>Anak non-Muslim laki-laki (Pasal 171 huruf c)<input id="uf-nmL" type="number" value="0" min="0" max="20"></label>
+          <label>Anak non-Muslim perempuan<input id="uf-nmP" type="number" value="0" min="0" max="20"></label>
+          <label>Anak terhalang Pasal 173 laki-laki<input id="uf-thL" type="number" value="0" min="0" max="20"></label>
+          <label>Anak terhalang Pasal 173 perempuan<input id="uf-thP" type="number" value="0" min="0" max="20"></label>
+          <label>Keponakan laki-laki (SEMA 3/2015)<input id="uf-kepL" type="number" value="0" min="0" max="20"></label>
+          <label>Keponakan perempuan (SEMA 3/2015)<input id="uf-kepP" type="number" value="0" min="0" max="20"></label>
+          <label>Anak angkat laki-laki<input id="uf-aaL" type="number" value="0" min="0" max="20"></label>
+          <label>Anak angkat perempuan<input id="uf-aaP" type="number" value="0" min="0" max="20"></label>
+          <label>Orang tua angkat<input id="uf-ota" type="number" value="0" min="0" max="2"></label>
+          <label>Wasiat biasa (pecahan, mis. 1/4)<input id="uf-wasiatBiasa" type="text" placeholder="0"></label>
+          <label>Wasiat wajibah manual (pecahan, maks. 1/3)<input id="uf-wwManual" type="text" placeholder="0"></label>
+          <label>Penerima wasiat wajibah manual<input id="uf-wwPenerima" type="number" value="1" min="1" max="20"></label>
+          <label>Anak laki-laki meninggal sesudah pewaris (munasakhah)<input id="uf-munaL" type="number" value="0" min="0" max="20"></label>
+          <label>Anak perempuan meninggal sesudah pewaris (munasakhah)<input id="uf-munaP" type="number" value="0" min="0" max="20"></label>
+          <label>Harta bawaan pewaris (Rp, untuk pemisahan harta bersama)<input id="uf-bawaan" type="number" value="0" min="0"></label>
+          <label>Harta bersama rumah tangga ke-1 (Rp)<input id="uf-hb1" type="number" value="0" min="0"></label>
+          <label>Harta bersama rumah tangga ke-2 (Rp)<input id="uf-hb2" type="number" value="0" min="0"></label>
+          <label>Harta bersama rumah tangga ke-3 (Rp)<input id="uf-hb3" type="number" value="0" min="0"></label>
+          <label>Harta bersama rumah tangga ke-4 (Rp)<input id="uf-hb4" type="number" value="0" min="0"></label>
+        </div>
+        <p class="viznote">Harta bersama dipisah per rumah tangga sebelum faraid (Pasal 96 ayat (1) jo. 190 KHI):
+        pasangan yang hidup menerima separuh harta bersama rumah tangganya di luar pembagian faraid, dan faraid
+        dihitung dari harta bawaan ditambah separuh pewaris. Isi harta bawaan dan harta bersama hanya bila ingin
+        memakai pemisahan ini; bila semuanya 0, harta bersih di atas dipakai sebagai harta warisan.</p>
       </div>
       <button class="vizbtn" onclick="ujiFaraid()">Hitung pembagian</button>
       <div id="uf-hasil" style="margin-top:12px"></div>
@@ -965,7 +1039,21 @@ renderStory(0);
 })();
 </script>
 <script>
-// Mesin faraid inti (jumhur) — pecahan eksak BigInt
+// Mesin faraid peramban Kesenen Legi — pecahan eksak BigInt.
+// Inti fikih (jumhur) + mode KHI v0.3: ahli waris pengganti Pasal 185
+// (tiga mekanika batas ayat (2): pembanding terkecil, hitung ulang,
+// derajat yang diganti — pilihan final menunggu validasi praktisi),
+// wasiat wajibah setara sederajat + plafon gabungan Pasal 195 ayat
+// (2)/201/209, anak luar kawin empat cabang (isbat = anak sah; siri
+// tanpa isbat = wasiat wajibah SEMA 3/2023; zina = jalur wasiat
+// wajibah Fatwa MUI 11/2012; hubungan darah terbukti MK 46/2010
+// ditandai perlu penetapan Pengadilan Agama tanpa dihitung),
+// saringan Pasal 171 huruf c dan Pasal 173, keponakan SEMA 3/2015,
+// radd Pasal 193 termasuk pasangan, munasakhah, saudara seayah
+// Pasal 182, paman Pasal 174 (pinjaman fikih), dan pemisahan harta
+// bersama per rumah tangga Pasal 96 ayat (1)/190.
+// Alat bantu hitung edukasi: bukan nasihat hukum, belum diuji di
+// server, dan keputusan desain di dalamnya menunggu validasi praktisi.
 function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a||1n;}
 class F{constructor(n,d=1n){n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d;}const g=gcd(n,d);this.n=n/g;this.d=d/g;}
  add(o){return new F(this.n*o.d+o.n*this.d,this.d*o.d);} sub(o){return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
@@ -973,99 +1061,427 @@ class F{constructor(n,d=1n){n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d;}const g=
  cmp(o){const a=this.n*o.d,b=o.n*this.d;return a<b?-1:a>b?1:0;} isZero(){return this.n===0n;}
  toString(){return this.d===1n?String(this.n):this.n+"/"+this.d;} pct(){return Number(this.n*10000n/this.d)/100;}}
 const f=(n,d)=>new F(n,d), ZERO=f(0), ONE=f(1);
-function hitungFaraid(inp){
-  const {pasangan,ayah,ibu,kakek,anakL,anakP,sdrL,sdrP,modeKakek} = inp;
-  const adaAnak=anakL+anakP>0, jmlSdr=sdrL+sdrP;
-  const langkah=[]; const hasil={}; // nama -> {frac, perOrang, jumlah}
-  const set=(k,frac,jumlah=1)=>{hasil[k]={frac,jumlah};};
-  const kakekAktif = kakek && !ayah;
-  const hanafi = modeKakek==='hanafi';
-  // Akdariyyah
-  if(pasangan==='suami'&&ibu&&kakekAktif&&sdrP===1&&sdrL===0&&!adaAnak){
-    set('Suami',f(9,27)); set('Ibu',f(6,27)); set('Kakek',f(8,27)); set('Saudara perempuan kandung',f(4,27));
-    langkah.push('Kasus akdariyyah: furud suami 1/2, ibu 1/3, kakek 1/6, saudara perempuan 1/2 berjumlah 3/2 sehingga diaul-kan, lalu bagian kakek dan saudara perempuan digabung dan dibagi muqasamah 2:1 (hasil akhir per 27).');
-    return {hasil,langkah};
-  }
-  let furud={}; let asabah=null; // {jenis}
-  // Pasangan
-  if(pasangan==='suami') furud['Suami']=adaAnak?f(1,4):f(1,2);
-  if(pasangan==='istri') furud['Istri']=adaAnak?f(1,8):f(1,4);
-  // Ibu
+function parseFrac(s){
+  if(s===undefined||s===null||s==="") return ZERO;
+  if(s instanceof F) return s;
+  if(typeof s==="number") return f(s);
+  const t=String(s).trim();
+  if(t.includes("/")){ const [a,b]=t.split("/"); return f(BigInt(a.trim()),BigInt(b.trim())); }
+  if(t.includes("%")) return f(BigInt(Math.round(parseFloat(t)*100)),10000);
+  return f(BigInt(t));
+}
+const maxF=(a,b)=>a.cmp(b)>=0?a:b, minF=(a,b)=>a.cmp(b)<=0?a:b;
+const sumF=arr=>arr.reduce((a,b)=>a.add(b),ZERO);
+const gv=(h,k)=>h[k]||0;
+
+// Inti faraid fikih atas hitungan ahli waris efektif.
+// raddPasangan=false: jumhur (pasangan tidak menerima radd, sisa ke
+// baitul mal). raddPasangan=true: Pasal 193 KHI.
+function hitungInti(h, modeKakek, raddPasangan){
+  const suami=gv(h,"suami"), istri=gv(h,"istri"), ayah=gv(h,"ayah"), ibu=gv(h,"ibu");
+  const anakLk=gv(h,"anak_laki"), anakPr=gv(h,"anak_perempuan"), kakek=gv(h,"kakek");
+  const nenekIbu=gv(h,"nenek_ibu"), nenekAyah=gv(h,"nenek_ayah");
+  const sdraLk=gv(h,"saudara_laki_kandung"), sdraPr=gv(h,"saudara_perempuan_kandung");
+  const seibu=gv(h,"saudara_seibu");
+  const sayLk=gv(h,"saudara_laki_seayah"), sayPr=gv(h,"saudara_perempuan_seayah");
+  const pamanKandung=gv(h,"paman_kandung"), pamanSeayah=gv(h,"paman_seayah");
+  const adaAnak=(anakLk+anakPr)>0, adaAnakLk=anakLk>0;
+  const jumlahSaudara=sdraLk+sdraPr+seibu+sayLk+sayPr;
+  const syafii=modeKakek==="syafii";
+  const shares={};
+  const kakekAktif=kakek>0&&ayah===0;
+  const nenekIbuAktif=nenekIbu>0&&ibu===0;
+  const nenekAyahAktif=nenekAyah>0&&ibu===0&&ayah===0;
+  const sdraKandungAktif=(sdraLk+sdraPr)>0&&!adaAnakLk&&ayah===0&&(syafii||!kakekAktif);
+  const seibuAktif=seibu>0&&!adaAnak&&ayah===0&&!kakekAktif;
+  const kandungPrAsabah=sdraKandungAktif&&sdraPr>0&&sdraLk===0&&anakPr>0;
+  const seayahAktif=(sayLk+sayPr)>0&&!adaAnakLk&&ayah===0&&sdraLk===0&&(syafii||!kakekAktif)&&!kandungPrAsabah;
+  const muqasamah=syafii&&kakekAktif&&(sdraKandungAktif||seayahAktif);
+  const muqSeayah=muqasamah&&!sdraKandungAktif;
+  let muqLk,muqPr,muqKunciLk,muqKunciPr;
+  if(muqSeayah){ muqLk=sayLk; muqPr=sayPr; muqKunciLk="saudara_laki_seayah"; muqKunciPr="saudara_perempuan_seayah"; }
+  else { muqLk=sdraLk; muqPr=sdraPr; muqKunciLk="saudara_laki_kandung"; muqKunciPr="saudara_perempuan_kandung"; }
+
+  if(suami) shares.suami=adaAnak?f(1,4):f(1,2);
+  if(istri) shares.istri=adaAnak?f(1,8):f(1,4);
+  const umariyyah=(suami||istri)&&ibu&&ayah&&!adaAnak&&jumlahSaudara===0&&!kakekAktif&&!nenekIbuAktif&&!nenekAyahAktif;
   if(ibu){
-    if(pasangan!=='tidak'&&ayah&&!adaAnak&&jmlSdr<2){
-      const sisa=ONE.sub(furud[pasangan==='suami'?'Suami':'Istri']);
-      furud['Ibu']=sisa.mul(f(1,3)); langkah.push('Umariyyah: ibu mengambil 1/3 dari sisa sesudah pasangan, bukan 1/3 harta penuh.');
-    } else if(adaAnak||jmlSdr>=2){ furud['Ibu']=f(1,6); }
-    else furud['Ibu']=f(1,3);
+    if(umariyyah){ const sp=shares.suami||shares.istri||ZERO; shares.ibu=ONE.sub(sp).mul(f(1,3)); }
+    else if(adaAnak||jumlahSaudara>=2) shares.ibu=f(1,6);
+    else shares.ibu=f(1,3);
   }
-  // Anak perempuan (furud bila tak ada anak laki-laki)
-  if(anakP>0&&anakL===0) furud['Anak perempuan']=anakP===1?f(1,2):f(2,3);
-  // Ayah / kakek furud 1/6 bila ada anak
-  if(ayah&&adaAnak) furud['Ayah']=f(1,6);
-  if(kakekAktif&&adaAnak) furud['Kakek']=f(1,6);
-  // Saudara perempuan furud (bila tidak terhalang)
-  const sdrTerhalang = ayah || anakL>0 || (kakekAktif&&hanafi);
-  const muqasamah = kakekAktif&&!hanafi&&jmlSdr>0&&!adaAnak;
-  if(sdrP>0&&sdrL===0&&!adaAnak&&!sdrTerhalang&&!muqasamah) furud['Saudara perempuan kandung']=sdrP===1?f(1,2):f(2,3);
-  // Asabah
-  if(anakL>0) asabah='anak';
-  else if(ayah) asabah='ayah';
-  else if(muqasamah) asabah='muqasamah';
-  else if(kakekAktif&&!(jmlSdr>0&&!hanafi&&adaAnak)) asabah='kakek';
-  else if(sdrL>0&&!sdrTerhalang) asabah='saudara';
-  else if(sdrP>0&&anakP>0&&!ayah&&!kakekAktif) asabah='saudara-perempuan';
-  else if(kakekAktif) asabah='kakek';
-  let totalFurud=Object.values(furud).reduce((a,b)=>a.add(b),ZERO);
-  if(totalFurud.cmp(ONE)>0){
-    langkah.push('Jumlah furud '+totalFurud.toString()+' melebihi harta, maka dilakukan aul: penyebut dinaikkan dan semua bagian furud menyusut berimbang; asabah tidak menerima sisa.');
-    for(const k in furud) set(k,furud[k].div(totalFurud), k==='Anak perempuan'?anakP:(k==='Saudara perempuan kandung'?sdrP:1));
-    return {hasil,langkah};
+  const nenekTotalAktif=(nenekIbuAktif?1:0)+(nenekAyahAktif?1:0);
+  if(nenekTotalAktif) shares.nenek=f(1,6);
+  if(ayah&&adaAnak) shares.ayah=f(1,6);
+  if(kakekAktif&&adaAnak&&!muqasamah) shares.kakek=f(1,6);
+  if(anakPr&&!adaAnakLk) shares.anak_perempuan=anakPr===1?f(1,2):f(2,3);
+  if(sdraKandungAktif&&sdraPr&&!sdraLk&&!adaAnak&&!muqasamah) shares.saudara_perempuan_kandung=sdraPr===1?f(1,2):f(2,3);
+  if(seayahAktif&&sayPr&&!sayLk&&!adaAnak&&!muqasamah){
+    if(sdraKandungAktif&&sdraPr===1) shares.saudara_perempuan_seayah=f(1,6);
+    else if(!sdraKandungAktif) shares.saudara_perempuan_seayah=sayPr===1?f(1,2):f(2,3);
   }
-  for(const k in furud) set(k,furud[k], k==='Anak perempuan'?anakP:(k==='Saudara perempuan kandung'?sdrP:1));
-  let sisa=ONE.sub(totalFurud);
-  if(sisa.isZero()){ langkah.push('Furud tepat menghabiskan harta.'); return {hasil,langkah}; }
-  if(!asabah){
-    // Radd (jumhur: pasangan tidak menerima radd)
-    const penerima=Object.keys(furud).filter(k=>k!=='Suami'&&k!=='Istri');
-    if(penerima.length===0){ set('Baitul mal (sisa)',sisa); langkah.push('Tidak ada asabah dan tidak ada penerima radd selain pasangan; sisa menurut jumhur masuk baitul mal.'); return {hasil,langkah}; }
-    const basis=penerima.reduce((a,k)=>a.add(furud[k]),ZERO);
-    penerima.forEach(k=>{ hasil[k].frac=furud[k].add(sisa.mul(furud[k].div(basis))); });
-    langkah.push('Tidak ada asabah: sisa '+sisa.toString()+' dikembalikan (radd) berimbang kepada ahli waris furud selain pasangan, mengikuti jumhur.');
-    return {hasil,langkah};
+  if(seibuAktif) shares.saudara_seibu=seibu===1?f(1,6):f(1,3);
+
+  let totalFard=sumF(Object.values(shares));
+  let sisa=ONE.sub(totalFard);
+
+  let akdariyyahSelesai=false;
+  if(muqasamah){
+    const unitsSib=2*muqLk+muqPr;
+    let sibPool;
+    if(totalFard.isZero()){
+      const gf=maxF(f(1,3),f(2,2+unitsSib));
+      shares.kakek=gf; sibPool=ONE.sub(gf);
+    } else if(!muqSeayah&&muqLk===0&&!adaAnak&&sisa.cmp(f(1,6))<=0){
+      shares.kakek=f(1,6);
+      shares[muqKunciPr]=muqPr===1?f(1,2):f(2,3);
+      const total=sumF(Object.values(shares));
+      for(const k in shares) shares[k]=shares[k].div(total);
+      const pool=shares.kakek.add(shares[muqKunciPr]);
+      const units=2+muqPr;
+      shares.kakek=pool.mul(f(2,units));
+      shares[muqKunciPr]=pool.mul(f(muqPr,units));
+      akdariyyahSelesai=true; sibPool=ZERO;
+    } else {
+      const muq=sisa.cmp(ZERO)>0?sisa.mul(f(2,2+unitsSib)):ZERO;
+      const gf=maxF(f(1,6),maxF(sisa.cmp(ZERO)>0?sisa.div(f(3)):ZERO,muq));
+      shares.kakek=gf; sibPool=sisa.sub(gf);
+    }
+    if(!akdariyyahSelesai&&sibPool.cmp(ZERO)>0){
+      if(muqLk) shares[muqKunciLk]=sibPool.mul(f(2*muqLk,unitsSib));
+      if(muqPr) shares[muqKunciPr]=sibPool.mul(f(muqPr,unitsSib));
+    }
+    totalFard=sumF(Object.values(shares));
+    sisa=ONE.sub(totalFard);
   }
-  langkah.push('Sisa sesudah furud adalah '+sisa.toString()+', diberikan kepada asabah.');
-  if(asabah==='anak'){
-    const bobot=2*anakL+anakP;
-    set('Anak laki-laki',sisa.mul(f(2*anakL,bobot)),anakL);
-    if(anakP>0) set('Anak perempuan',sisa.mul(f(anakP,bobot)),anakP);
-    langkah.push('Anak laki-laki dan perempuan menjadi asabah dengan perbandingan 2:1.');
-  } else if(asabah==='ayah'){
-    hasil['Ayah']={frac:(hasil['Ayah']?hasil['Ayah'].frac:ZERO).add(sisa),jumlah:1};
-    langkah.push(adaAnak?'Ayah menerima furud 1/6 ditambah sisa sebagai asabah.':'Ayah mengambil seluruh sisa sebagai asabah.');
-  } else if(asabah==='kakek'){
-    hasil['Kakek']={frac:(hasil['Kakek']?hasil['Kakek'].frac:ZERO).add(sisa),jumlah:1};
-    langkah.push(hanafi?'Menurut Abu Hanifah kakek menempati kedudukan ayah dan menghalangi saudara.':(adaAnak?'Kakek menerima furud 1/6 ditambah sisa sebagai asabah.':'Kakek mengambil seluruh sisa sebagai asabah.'));
-  } else if(asabah==='muqasamah'){
-    const bobot=2+2*sdrL+sdrP;
-    const viaMuq=sisa.mul(f(2,bobot)), viaTiga=sisa.mul(f(1,3)), viaEnam=f(1,6);
-    let kakekFrac=viaMuq, cara='muqasamah (kakek berbagi seolah saudara laki-laki)';
-    if(viaTiga.cmp(kakekFrac)>0){kakekFrac=viaTiga;cara='1/3 dari sisa';}
-    if(viaEnam.cmp(kakekFrac)>0){kakekFrac=viaEnam;cara='1/6 dari harta';}
-    set('Kakek',kakekFrac);
-    const rest=sisa.sub(kakekFrac), bobotSdr=2*sdrL+sdrP;
-    if(sdrL>0) set('Saudara laki-laki kandung',rest.mul(f(2*sdrL,bobotSdr)),sdrL);
-    if(sdrP>0) set('Saudara perempuan kandung',rest.mul(f(sdrP,bobotSdr)),sdrP);
-    langkah.push('Muqasamah Syafi\u2019i: kakek mengambil yang terbesar di antara muqasamah, 1/3 sisa, dan 1/6 harta — terpilih '+cara+' sebesar '+kakekFrac.toString()+'.');
-  } else if(asabah==='saudara'){
-    const bobot=2*sdrL+sdrP;
-    set('Saudara laki-laki kandung',sisa.mul(f(2*sdrL,bobot)),sdrL);
-    if(sdrP>0) set('Saudara perempuan kandung',sisa.mul(f(sdrP,bobot)),sdrP);
-    langkah.push('Saudara kandung menjadi asabah dengan perbandingan 2:1.');
-  } else if(asabah==='saudara-perempuan'){
-    set('Saudara perempuan kandung',sisa,sdrP);
-    langkah.push('Saudara perempuan kandung menjadi asabah ma\u2019al ghair bersama anak perempuan dan mengambil sisa.');
+
+  const musytarakah=suami&&seibuAktif&&seibu>=2&&sdraKandungAktif&&sdraLk>0&&sisa.isZero()&&!muqasamah;
+  if(musytarakah){
+    const third=shares.saudara_seibu;
+    const per=third.div(f(seibu+sdraLk));
+    shares.saudara_seibu=per.mul(f(seibu));
+    shares.saudara_laki_kandung=per.mul(f(sdraLk));
+    sisa=ZERO;
   }
-  return {hasil,langkah};
+
+  if(sisa.cmp(ZERO)>0&&!muqasamah){
+    if(adaAnakLk){
+      const units=2*anakLk+anakPr;
+      shares.anak_laki=sisa.mul(f(2*anakLk,units));
+      if(anakPr) shares.anak_perempuan=sisa.mul(f(anakPr,units));
+      sisa=ZERO;
+    } else if(ayah){ shares.ayah=(shares.ayah||ZERO).add(sisa); sisa=ZERO; }
+    else if(kakekAktif){ shares.kakek=(shares.kakek||ZERO).add(sisa); sisa=ZERO; }
+    else if(sdraKandungAktif&&sdraLk){
+      const units=2*sdraLk+sdraPr;
+      shares.saudara_laki_kandung=sisa.mul(f(2*sdraLk,units));
+      if(sdraPr) shares.saudara_perempuan_kandung=sisa.mul(f(sdraPr,units));
+      sisa=ZERO;
+    } else if(sdraKandungAktif&&sdraPr&&anakPr){ shares.saudara_perempuan_kandung=sisa; sisa=ZERO; }
+    else if(seayahAktif&&sayLk){
+      const units=2*sayLk+sayPr;
+      shares.saudara_laki_seayah=sisa.mul(f(2*sayLk,units));
+      if(sayPr) shares.saudara_perempuan_seayah=sisa.mul(f(sayPr,units));
+      sisa=ZERO;
+    } else if(seayahAktif&&sayPr&&anakPr){ shares.saudara_perempuan_seayah=sisa; sisa=ZERO; }
+    else if(gv(h,"keponakan_laki")){ shares.keponakan_laki=sisa; sisa=ZERO; }
+    else if(pamanKandung){ shares.paman_kandung=sisa; sisa=ZERO; }
+    else if(pamanSeayah){ shares.paman_seayah=sisa; sisa=ZERO; }
+  }
+
+  if(sisa.cmp(ZERO)<0){
+    const factor=ONE.div(totalFard);
+    for(const k in shares) shares[k]=shares[k].mul(factor);
+    sisa=ZERO;
+  } else if(sisa.cmp(ZERO)>0){
+    const raddKeys=raddPasangan?Object.keys(shares):Object.keys(shares).filter(k=>k!=="suami"&&k!=="istri");
+    if(raddKeys.length){
+      const base=sumF(raddKeys.map(k=>shares[k]));
+      raddKeys.forEach(k=>{ shares[k]=shares[k].add(sisa.mul(shares[k].div(base))); });
+    } else shares.baitul_mal=sisa;
+    sisa=ZERO;
+  }
+
+  const perOrang={};
+  if(shares.baitul_mal) perOrang.baitul_mal=shares.baitul_mal;
+  ["suami","ayah","ibu","kakek"].forEach(k=>{ if(shares[k]) perOrang[k]=shares[k]; });
+  if(istri&&shares.istri) perOrang.istri=shares.istri.div(f(istri));
+  if(anakLk&&shares.anak_laki) perOrang.anak_laki=shares.anak_laki.div(f(anakLk));
+  if(anakPr&&shares.anak_perempuan) perOrang.anak_perempuan=shares.anak_perempuan.div(f(anakPr));
+  if(nenekTotalAktif&&shares.nenek){
+    if(nenekIbuAktif) perOrang.nenek_ibu=shares.nenek.div(f(nenekTotalAktif));
+    if(nenekAyahAktif) perOrang.nenek_ayah=shares.nenek.div(f(nenekTotalAktif));
+  }
+  if(sdraLk&&shares.saudara_laki_kandung) perOrang.saudara_laki_kandung=shares.saudara_laki_kandung.div(f(sdraLk));
+  if(sdraPr&&shares.saudara_perempuan_kandung) perOrang.saudara_perempuan_kandung=shares.saudara_perempuan_kandung.div(f(sdraPr));
+  if(seibu&&shares.saudara_seibu) perOrang.saudara_seibu=shares.saudara_seibu.div(f(seibu));
+  if(sayLk&&shares.saudara_laki_seayah) perOrang.saudara_laki_seayah=shares.saudara_laki_seayah.div(f(sayLk));
+  if(sayPr&&shares.saudara_perempuan_seayah) perOrang.saudara_perempuan_seayah=shares.saudara_perempuan_seayah.div(f(sayPr));
+  if(gv(h,"keponakan_laki")&&shares.keponakan_laki) perOrang.keponakan_laki=shares.keponakan_laki.div(f(h.keponakan_laki));
+  if(pamanKandung&&shares.paman_kandung) perOrang.paman_kandung=shares.paman_kandung.div(f(pamanKandung));
+  if(pamanSeayah&&shares.paman_seayah) perOrang.paman_seayah=shares.paman_seayah.div(f(pamanSeayah));
+  return {kelompok:shares, perOrang};
+}
+
+function setaraAnak(eff, modeKakek, nLk, nPr){
+  if(!(nLk||nPr)) return {total:ZERO, per:{}};
+  const bayangan={...eff};
+  bayangan.anak_laki=gv(bayangan,"anak_laki")+nLk;
+  bayangan.anak_perempuan=gv(bayangan,"anak_perempuan")+nPr;
+  const hasil=hitungInti(bayangan, modeKakek, true);
+  const per={}; let total=ZERO;
+  if(nLk){ per.laki=hasil.perOrang.anak_laki||ZERO; total=total.add(per.laki.mul(f(nLk))); }
+  if(nPr){ per.perempuan=hasil.perOrang.anak_perempuan||ZERO; total=total.add(per.perempuan.mul(f(nPr))); }
+  return {total, per};
+}
+
+// Pisah harta bersama per rumah tangga (Pasal 96 ayat (1) jo. 190
+// KHI): tiap pasangan yang hidup berhak atas separuh harta bersama
+// rumah tangganya; harta warisan = harta bawaan + separuh pewaris
+// dari tiap rumah tangga. pisahHarta=true: perjanjian pisah harta,
+// tidak ada pemisahan. Semua nilai F (pecahan rupiah eksak).
+function pisahHartaBersama(rumahTangga, hartaBawaan, pisahHarta){
+  const totalBersama=sumF(rumahTangga);
+  if(pisahHarta) return {bagianPasangan:ZERO, hartaWarisan:hartaBawaan.add(totalBersama), perRumahTangga:rumahTangga.map(()=>ZERO)};
+  return {bagianPasangan:totalBersama.div(f(2)), hartaWarisan:hartaBawaan.add(totalBersama.div(f(2))), perRumahTangga:rumahTangga.map(x=>x.div(f(2)))};
+}
+
+// Hitung satu kasus. h memakai kunci yang sama dengan kasus-uji.json.
+// modeKhi=false: inti fikih. modeKhi=true: jembatan KHI v0.3.
+function hitungKasus(h, modeKakek, modeKhi){
+  modeKakek=modeKakek||"hanafi";
+  if(!modeKhi){ const r=hitungInti(h, modeKakek, false); return {kelompok:r.kelompok, perOrang:r.perOrang, pengganti:[], munasakhah:[], catatan:[]}; }
+  const catatan=[];
+  let stirpsLk=(h.pengganti_anak_laki||[]).slice();
+  let stirpsPr=(h.pengganti_anak_perempuan||[]).slice();
+  const wwManual=parseFrac(h.wasiat_wajibah);
+  const alkLk=gv(h,"anak_luar_kawin_laki"), alkPr=gv(h,"anak_luar_kawin_perempuan");
+  const modeBatas=h.mode_batas185||"terkecil";
+
+  const nLkAwal=stirpsLk.length, nPrAwal=stirpsPr.length;
+  stirpsLk=stirpsLk.filter(s=>!s.terhalang);
+  stirpsPr=stirpsPr.filter(s=>!s.terhalang);
+  if(stirpsLk.length!==nLkAwal||stirpsPr.length!==nPrAwal)
+    catatan.push("Anak yang terhalang Pasal 173 KHI tidak dapat digantikan (Pasal 185 ayat (1)).");
+
+  let anakLkHidup=gv(h,"anak_laki"), anakPrHidup=gv(h,"anak_perempuan");
+  const nmLk=gv(h,"anak_nonmuslim_laki"), nmPr=gv(h,"anak_nonmuslim_perempuan");
+  if(nmLk||nmPr) catatan.push("Anak non-Muslim bukan ahli waris (Pasal 171 huruf c KHI); diarahkan ke wasiat wajibah beda agama setara anak kandung (yurisprudensi MA).");
+  if(gv(h,"anak_terhalang_laki")||gv(h,"anak_terhalang_perempuan")) catatan.push("Anak terhalang Pasal 173 KHI dikeluarkan dari hitungan dan tidak dapat digantikan.");
+  let suamiEff=gv(h,"suami"), istriEff=gv(h,"istri"), pasanganNm=0;
+  if(h.suami_nonmuslim&&suamiEff){ suamiEff=0; pasanganNm+=1; catatan.push("Suami non-Muslim bukan ahli waris (Pasal 171 huruf c KHI); diarahkan ke wasiat wajibah setara pasangan."); }
+  const istriNm=gv(h,"istri_nonmuslim");
+  if(istriNm){ istriEff=Math.max(0,istriEff-istriNm); pasanganNm+=istriNm; catatan.push("Istri non-Muslim bukan ahli waris (Pasal 171 huruf c KHI); diarahkan ke wasiat wajibah setara pasangan."); }
+
+  let alkWwLk=0, alkWwPr=0;
+  if(alkLk||alkPr){
+    const status=h.status_anak_luar_kawin;
+    if(h.pewaris_perempuan){ anakLkHidup+=alkLk; anakPrHidup+=alkPr; catatan.push("Anak luar kawin dihitung sebagai anak pewaris perempuan (Pasal 186 KHI)."); }
+    else if(status==="sah"){ anakLkHidup+=alkLk; anakPrHidup+=alkPr; catatan.push("Anak dari perkawinan tercatat/sudah isbat adalah anak sah dan ahli waris penuh."); }
+    else if(status==="siri"){ alkWwLk=alkLk; alkWwPr=alkPr; catatan.push("Anak nikah siri tanpa isbat ditetapkan sebagai penerima wasiat wajibah (SEMA 3/2023)."); }
+    else if(status==="zina"){ alkWwLk=alkLk; alkWwPr=alkPr; catatan.push("Anak hasil zina tidak mewarisi dari ayah (Pasal 186 KHI); jalur wasiat wajibah menurut Fatwa MUI 11/2012."); }
+    else if(status==="mk46"){ catatan.push("Hubungan perdata anak luar perkawinan terbukti (Putusan MK 46/PUU-VIII/2010); akibat kewarisannya belum seragam dan perlu penetapan Pengadilan Agama — tidak dihitung dalam kalkulator ini."); }
+    else catatan.push("Anak luar kawin tidak mewarisi dari pewaris laki-laki; nasabnya hanya kepada ibu (Pasal 186 KHI).");
+  }
+
+  const munasakhahLk=gv(h,"munasakhah_anak_laki"), munasakhahPr=gv(h,"munasakhah_anak_perempuan");
+  if(munasakhahLk||munasakhahPr){
+    anakLkHidup+=munasakhahLk; anakPrHidup+=munasakhahPr;
+    catatan.push("Anak yang meninggal sesudah pewaris (munasakhah) dihitung sebagai ahli waris yang hidup pada pembagian ini; bagiannya menjadi warisan tersendiri bagi anak-anaknya dan tidak dimasukkan sebagai ahli waris pengganti Pasal 185 KHI.");
+  }
+
+  if(gv(h,"saudara_laki_seayah")||gv(h,"saudara_perempuan_seayah")) catatan.push("Saudara seayah dihitung menurut Pasal 182 KHI: saudara perempuan seayah 1/2 sendiri, 2/3 berdua atau lebih, takmilah 1/6 bersama satu saudara perempuan kandung, dan asabah 2:1 bersama saudara laki-laki seayah.");
+  if(gv(h,"paman_kandung")||gv(h,"paman_seayah")) catatan.push("Paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih (pinjaman fikih). Anak paman tidak dimodelkan.");
+
+  const eff={...h};
+  eff.suami=suamiEff; eff.istri=istriEff;
+  if(modeBatas==="hitung_ulang"){
+    eff.anak_laki=anakLkHidup;
+    eff.anak_perempuan=anakPrHidup+stirpsLk.length+stirpsPr.length;
+  } else {
+    eff.anak_laki=anakLkHidup+stirpsLk.length;
+    eff.anak_perempuan=anakPrHidup+stirpsPr.length;
+  }
+
+  let kepLk=gv(h,"keponakan_laki"), kepPr=gv(h,"keponakan_perempuan");
+  const adaAnakEfektif=(eff.anak_laki+eff.anak_perempuan)>0;
+  const adaSaudaraHidup=(gv(h,"saudara_laki_kandung")+gv(h,"saudara_perempuan_kandung"))>0;
+  const kepAktif=!!((kepLk||kepPr)&&!adaAnakEfektif&&!adaSaudaraHidup&&!gv(h,"saudara_laki_seayah"));
+  if((kepLk||kepPr)&&!kepAktif) catatan.push("Keponakan tidak dihitung: SEMA 3/2015 berlaku bila pewaris tanpa anak dan saudara kandung meninggal lebih dulu.");
+  if(kepAktif){ eff.keponakan_laki=kepLk; catatan.push("Keponakan laki-laki menjadi ahli waris asabah dan keponakan perempuan penerima wasiat wajibah (SEMA 3/2015)."); }
+  else { delete eff.keponakan_laki; kepLk=0; kepPr=0; }
+
+  const inti=hitungInti(eff, modeKakek, true);
+  const kelompok={...inti.kelompok};
+  const pengganti=[];
+  if(stirpsLk.length||stirpsPr.length){
+    const perLk=inti.perOrang.anak_laki, perPr=inti.perOrang.anak_perempuan;
+    let mentah;
+    if(modeBatas==="hitung_ulang"){
+      if(kelompok.anak_laki){ kelompok.anak_laki=perLk.mul(f(anakLkHidup)); if(anakLkHidup===0) delete kelompok.anak_laki; }
+      if(kelompok.anak_perempuan){ kelompok.anak_perempuan=perPr.mul(f(anakPrHidup)); if(anakPrHidup===0) delete kelompok.anak_perempuan; }
+      mentah=stirpsLk.map(s=>["anak_laki",s,perPr]).concat(stirpsPr.map(s=>["anak_perempuan",s,perPr]));
+      catatan.push("Batas Pasal 185 ayat (2) memakai mekanika hitung ulang: stirps dihitung sebagai satu satuan anak perempuan (belum final).");
+    } else {
+      if(kelompok.anak_laki){ kelompok.anak_laki=perLk.mul(f(anakLkHidup)); if(anakLkHidup===0) delete kelompok.anak_laki; }
+      if(kelompok.anak_perempuan){ kelompok.anak_perempuan=perPr.mul(f(anakPrHidup)); if(anakPrHidup===0) delete kelompok.anak_perempuan; }
+      mentah=stirpsLk.map(s=>["anak_laki",s,perLk]).concat(stirpsPr.map(s=>["anak_perempuan",s,perPr]));
+    }
+    let batas=null, kelebihan=ZERO;
+    if(modeBatas==="terkecil"){
+      const bagianHidup=[];
+      if(anakLkHidup&&perLk) bagianHidup.push(perLk);
+      if(anakPrHidup&&perPr) bagianHidup.push(perPr);
+      if(bagianHidup.length) batas=bagianHidup.reduce((a,b)=>minF(a,b));
+    }
+    mentah.forEach(([dari,s,bagian0])=>{
+      let bagian=bagian0;
+      if(batas&&bagian.cmp(batas)>0){
+        kelebihan=kelebihan.add(bagian.sub(batas)); bagian=batas;
+        catatan.push("Bagian satu stirps pengganti dibatasi Pasal 185 ayat (2) KHI (mekanika pembanding terkecil, belum final).");
+      }
+      const cl=s.cucu_laki||0, cp=s.cucu_perempuan||0;
+      let perCl=null, perCp=null;
+      if(cl&&cp){ perCl=bagian.mul(f(2,2*cl+cp)); perCp=bagian.mul(f(1,2*cl+cp)); }
+      else if(cl) perCl=bagian.div(f(cl));
+      else perCp=bagian.div(f(cp));
+      pengganti.push({dari, bagian, cucu_laki:perCl, cucu_perempuan:perCp, nCucuLaki:cl, nCucuPerempuan:cp});
+    });
+    if(kelebihan.cmp(ZERO)>0){
+      const dasar=sumF(Object.values(kelompok));
+      for(const k in kelompok) kelompok[k]=kelompok[k].add(kelebihan.mul(kelompok[k].div(dasar)));
+    }
+    [["anak_laki","pengganti_anak_laki"],["anak_perempuan","pengganti_anak_perempuan"]].forEach(([dari,kunci])=>{
+      const total=sumF(pengganti.filter(g=>g.dari===dari).map(g=>g.bagian));
+      if(total.cmp(ZERO)>0) kelompok[kunci]=total;
+    });
+  }
+
+  let penerima=[]; // [kunciPerOrang, jumlah, totalSetara, perOrangSetara]
+  const aaLk=gv(h,"anak_angkat_laki"), aaPr=gv(h,"anak_angkat_perempuan");
+  if(aaLk||aaPr){
+    const {per}=setaraAnak(eff, modeKakek, aaLk, aaPr);
+    if(aaLk) penerima.push(["ww_anak_angkat_laki",aaLk,per.laki.mul(f(aaLk)),per.laki]);
+    if(aaPr) penerima.push(["ww_anak_angkat_perempuan",aaPr,per.perempuan.mul(f(aaPr)),per.perempuan]);
+  }
+  if(nmLk||nmPr){
+    const {per}=setaraAnak(eff, modeKakek, nmLk, nmPr);
+    if(nmLk) penerima.push(["ww_anak_nonmuslim_laki",nmLk,per.laki.mul(f(nmLk)),per.laki]);
+    if(nmPr) penerima.push(["ww_anak_nonmuslim_perempuan",nmPr,per.perempuan.mul(f(nmPr)),per.perempuan]);
+  }
+  if(alkWwLk||alkWwPr){
+    const {per}=setaraAnak(eff, modeKakek, alkWwLk, alkWwPr);
+    if(alkWwLk) penerima.push(["ww_anak_luar_kawin_laki",alkWwLk,per.laki.mul(f(alkWwLk)),per.laki]);
+    if(alkWwPr) penerima.push(["ww_anak_luar_kawin_perempuan",alkWwPr,per.perempuan.mul(f(alkWwPr)),per.perempuan]);
+  }
+  const ota=gv(h,"orang_tua_angkat");
+  if(ota){
+    const bayangan={...eff}; bayangan.ayah=1; bayangan.ibu=1;
+    const hb=hitungInti(bayangan, modeKakek, true);
+    const perAyah=hb.perOrang.ayah||ZERO, perIbu=hb.perOrang.ibu||ZERO;
+    const totalOta=perAyah.add(ota>=2?perIbu:ZERO);
+    penerima.push(["ww_orang_tua_angkat",ota,totalOta,totalOta.div(f(ota))]);
+  }
+  if(pasanganNm){
+    const bayangan={...eff};
+    if(h.suami_nonmuslim) bayangan.suami=1;
+    if(istriNm) bayangan.istri=istriEff+istriNm;
+    const hb=hitungInti(bayangan, modeKakek, true);
+    let totalP=ZERO;
+    if(h.suami_nonmuslim) totalP=totalP.add(hb.perOrang.suami||ZERO);
+    if(istriNm) totalP=totalP.add((hb.perOrang.istri||ZERO).mul(f(istriNm)));
+    penerima.push(["ww_pasangan_nonmuslim",pasanganNm,totalP,totalP.div(f(pasanganNm))]);
+  }
+  if(kepPr){
+    const bayangan={...eff}; delete bayangan.keponakan_laki;
+    bayangan.saudara_perempuan_kandung=gv(bayangan,"saudara_perempuan_kandung")+kepPr;
+    const hb=hitungInti(bayangan, modeKakek, true);
+    const perKp=hb.perOrang.saudara_perempuan_kandung||ZERO;
+    penerima.push(["ww_keponakan_perempuan",kepPr,perKp.mul(f(kepPr)),perKp]);
+  }
+
+  const wasiatBiasa=parseFrac(h.wasiat_biasa);
+  const persetujuan=!!h.persetujuan_semua_ahli_waris;
+  let wwTotal=ZERO; const wwPerOrang={}; let wasiatEff;
+  if(penerima.length){
+    if(h.penerima_sudah_menerima_wasiat&&!h.ww_topup){
+      catatan.push("Penerima sudah menerima wasiat biasa: wasiat wajibah gugur menurut bacaan harfiah Pasal 209 KHI (bacaan top-up belum terverifikasi).");
+      penerima=[];
+      wasiatEff=wasiatBiasa;
+    } else {
+      const mentahTotal=sumF(penerima.map(p=>p[2]));
+      wwTotal=minF(mentahTotal,f(1,3));
+      if(mentahTotal.cmp(f(1,3))>0) catatan.push("Wasiat wajibah setara sederajat melebihi sepertiga; dibatasi Pasal 209 KHI.");
+      wasiatEff=wasiatBiasa;
+      if(!persetujuan){
+        if(wasiatEff.cmp(f(1,3))>0){ wasiatEff=f(1,3); catatan.push("Wasiat biasa melebihi sepertiga tanpa persetujuan semua ahli waris: dilaksanakan sampai sepertiga (Pasal 201 KHI)."); }
+        const ruang=f(1,3).sub(wasiatEff);
+        if(wwTotal.cmp(ruang)>0){ wwTotal=maxF(ruang,ZERO); catatan.push("Gabungan wasiat biasa dan wasiat wajibah dibatasi sepertiga (Pasal 195 ayat (2) KHI)."); }
+      } else catatan.push("Kelebihan wasiat dilaksanakan dengan persetujuan semua ahli waris (Pasal 195 ayat (2) KHI).");
+      if(mentahTotal.cmp(ZERO)>0){
+        const skala=wwTotal.div(mentahTotal);
+        penerima.forEach(([kunci,n,totalT,perT])=>{ wwPerOrang[kunci]=perT.mul(skala); });
+      }
+      catatan.push("Wasiat wajibah dihitung setara bagian ahli waris sederajat dan diberikan sebelum faraid (Pasal 209 KHI); besaran akhir adalah diskresi hakim.");
+    }
+  } else {
+    wasiatEff=wasiatBiasa;
+    if(!persetujuan&&wasiatEff.cmp(f(1,3))>0){ wasiatEff=f(1,3); catatan.push("Wasiat biasa melebihi sepertiga tanpa persetujuan semua ahli waris: dilaksanakan sampai sepertiga (Pasal 201 KHI)."); }
+    if(wwManual.cmp(ZERO)>0){
+      wwTotal=wwManual;
+      if(!persetujuan&&wasiatEff.add(wwTotal).cmp(f(1,3))>0){ wwTotal=maxF(f(1,3).sub(wasiatEff),ZERO); catatan.push("Gabungan wasiat biasa dan wasiat wajibah dibatasi sepertiga (Pasal 195 ayat (2) KHI)."); }
+      wwPerOrang.wasiat_wajibah=wwTotal.div(f(gv(h,"penerima_wasiat_wajibah")||1));
+      catatan.push("Wasiat wajibah diberikan sebelum faraid (Pasal 209 KHI).");
+    }
+  }
+
+  const perOrang={};
+  if(kelompok.baitul_mal) perOrang.baitul_mal=kelompok.baitul_mal;
+  ["suami","ayah","ibu","kakek"].forEach(k=>{ if(kelompok[k]) perOrang[k]=kelompok[k]; });
+  const hitungan={istri:istriEff, anak_laki:anakLkHidup, anak_perempuan:anakPrHidup,
+    saudara_laki_kandung:gv(h,"saudara_laki_kandung"), saudara_perempuan_kandung:gv(h,"saudara_perempuan_kandung"),
+    saudara_seibu:gv(h,"saudara_seibu"), saudara_laki_seayah:gv(h,"saudara_laki_seayah"),
+    saudara_perempuan_seayah:gv(h,"saudara_perempuan_seayah"), keponakan_laki:kepLk,
+    paman_kandung:gv(h,"paman_kandung"), paman_seayah:gv(h,"paman_seayah")};
+  for(const k in hitungan){ const n=hitungan[k]; if(n&&kelompok[k]) perOrang[k]=kelompok[k].div(f(n)); }
+  if(kelompok.nenek){
+    const nNenek=["nenek_ibu","nenek_ayah"].filter(k=>inti.perOrang[k]).length;
+    ["nenek_ibu","nenek_ayah"].forEach(k=>{ if(inti.perOrang[k]) perOrang[k]=kelompok.nenek.div(f(nNenek)); });
+  }
+
+  const munasakhah=[];
+  if(munasakhahLk&&perOrang.anak_laki) munasakhah.push({dari:"anak_laki", jumlah:munasakhahLk, bagian_per_orang:perOrang.anak_laki, bagian_total:perOrang.anak_laki.mul(f(munasakhahLk))});
+  if(munasakhahPr&&perOrang.anak_perempuan) munasakhah.push({dari:"anak_perempuan", jumlah:munasakhahPr, bagian_per_orang:perOrang.anak_perempuan, bagian_total:perOrang.anak_perempuan.mul(f(munasakhahPr))});
+
+  const diambil=wasiatEff.add(wwTotal);
+  let kelompokAkhir=kelompok, perOrangAkhir=perOrang;
+  if(diambil.cmp(ZERO)>0){
+    const faktor=ONE.sub(diambil);
+    kelompokAkhir={}; for(const k in kelompok) kelompokAkhir[k]=kelompok[k].mul(faktor);
+    perOrangAkhir={}; for(const k in perOrang) perOrangAkhir[k]=perOrang[k].mul(faktor);
+    pengganti.forEach(g=>{ g.bagian=g.bagian.mul(faktor); if(g.cucu_laki) g.cucu_laki=g.cucu_laki.mul(faktor); if(g.cucu_perempuan) g.cucu_perempuan=g.cucu_perempuan.mul(faktor); });
+    munasakhah.forEach(m=>{ m.bagian_per_orang=m.bagian_per_orang.mul(faktor); m.bagian_total=m.bagian_total.mul(faktor); });
+    if(wasiatEff.cmp(ZERO)>0){ kelompokAkhir.wasiat=wasiatEff; perOrangAkhir.wasiat=wasiatEff; }
+    if(wwTotal.cmp(ZERO)>0){ kelompokAkhir.wasiat_wajibah=wwTotal; Object.assign(perOrangAkhir,wwPerOrang); }
+  }
+  return {kelompok:kelompokAkhir, perOrang:perOrangAkhir, pengganti, munasakhah, catatan};
+}
+
+// Alokasi rupiah bilangan bulat dari pecahan eksak per unit penerima:
+// sisa pembulatan terbesar (largest remainder) sehingga jumlah
+// rupiah tepat sama dengan harta.
+function alokasiRupiah(units, harta){
+  const H=BigInt(Math.round(harta));
+  const raw=units.map(u=>{ const num=u.frac.n*H, den=u.frac.d; return {q:num/den, r:num%den, den}; });
+  let terpakai=raw.reduce((a,x)=>a+x.q,0n);
+  let sisaRp=H-terpakai;
+  const urut=raw.map((x,i)=>i).sort((a,b)=>{
+    const l=raw[a].r*raw[b].den, r=raw[b].r*raw[a].den;
+    return l>r?-1:l<r?1:a-b;
+  });
+  const hasil=raw.map(x=>x.q);
+  for(let i=0;sisaRp>0n&&i<urut.length;i++){ hasil[urut[i]]+=1n; sisaRp-=1n; }
+  return hasil.map(x=>Number(x));
 }
 
 
@@ -1077,26 +1493,171 @@ const PALET=["#3e3823","#7a8b4f","#a97e10","#b8860b","#7a3b2e","#c9a227","#5b6b3
 const rpFmt=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 // --- Uji faraid ---
+function ufPasanganBerubah(){
+  document.getElementById("uf-jmlIstri-wrap").style.display=document.getElementById("uf-pasangan").value==="istri"?"":"none";
+}
+function ufModeKhiBerubah(){
+  document.getElementById("uf-panel-khi").style.display=document.getElementById("uf-modekhi").value==="khi"?"":"none";
+}
+const LABEL_FARAID={suami:"Suami",istri:"Istri",ayah:"Ayah",ibu:"Ibu",kakek:"Kakek",nenek:"Nenek",
+  anak_laki:"Anak laki-laki",anak_perempuan:"Anak perempuan",
+  saudara_laki_kandung:"Saudara laki-laki kandung",saudara_perempuan_kandung:"Saudara perempuan kandung",
+  saudara_seibu:"Saudara seibu",saudara_laki_seayah:"Saudara laki-laki seayah",saudara_perempuan_seayah:"Saudara perempuan seayah",
+  keponakan_laki:"Keponakan laki-laki (SEMA 3/2015)",paman_kandung:"Paman kandung",paman_seayah:"Paman seayah",
+  pengganti_anak_laki:"Ahli waris pengganti anak laki-laki (Pasal 185)",pengganti_anak_perempuan:"Ahli waris pengganti anak perempuan (Pasal 185)",
+  wasiat:"Wasiat biasa",wasiat_wajibah:"Wasiat wajibah",baitul_mal:"Baitul mal (sisa)"};
+const LABEL_WW={ww_anak_angkat_laki:"Wasiat wajibah anak angkat laki-laki",ww_anak_angkat_perempuan:"Wasiat wajibah anak angkat perempuan",
+  ww_anak_nonmuslim_laki:"Wasiat wajibah anak non-Muslim laki-laki",ww_anak_nonmuslim_perempuan:"Wasiat wajibah anak non-Muslim perempuan",
+  ww_anak_luar_kawin_laki:"Wasiat wajibah anak luar kawin laki-laki",ww_anak_luar_kawin_perempuan:"Wasiat wajibah anak luar kawin perempuan",
+  ww_orang_tua_angkat:"Wasiat wajibah orang tua angkat",ww_pasangan_nonmuslim:"Wasiat wajibah pasangan non-Muslim",
+  ww_keponakan_perempuan:"Wasiat wajibah keponakan perempuan",wasiat_wajibah:"Wasiat wajibah"};
 function ujiFaraid(){
-  const harta=Number(document.getElementById("uf-harta").value)||0;
-  const inp={pasangan:document.getElementById("uf-pasangan").value,
-    ayah:document.getElementById("uf-ayah").checked, ibu:document.getElementById("uf-ibu").checked,
-    kakek:document.getElementById("uf-kakek").checked,
-    anakL:+document.getElementById("uf-anakL").value||0, anakP:+document.getElementById("uf-anakP").value||0,
-    sdrL:+document.getElementById("uf-sdrL").value||0, sdrP:+document.getElementById("uf-sdrP").value||0,
-    modeKakek:document.getElementById("uf-mode").value};
   const box=document.getElementById("uf-hasil");
-  const ada=inp.pasangan!=="tidak"||inp.ayah||inp.ibu||inp.kakek||inp.anakL+inp.anakP+inp.sdrL+inp.sdrP>0;
-  if(!ada){box.innerHTML="<p>Pilih minimal satu ahli waris.</p>";return;}
-  const {hasil,langkah}=hitungFaraid(inp);
-  const urut=["Suami","Istri","Ayah","Ibu","Kakek","Anak laki-laki","Anak perempuan","Saudara laki-laki kandung","Saudara perempuan kandung","Baitul mal (sisa)"];
+  const hartaRaw=document.getElementById("uf-harta").value;
+  const harta=Number(hartaRaw);
+  if(hartaRaw===""||!Number.isFinite(harta)||harta<0){ box.innerHTML="<p>Masukkan harta bersih yang sah (angka nol atau lebih). Tidak ada hasil yang dihitung dari masukan tidak sah.</p>"; return; }
+  const num=id=>{ const v=Number(document.getElementById(id).value); return Number.isFinite(v)&&v>0?Math.floor(v):0; };
+  const chk=id=>document.getElementById(id).checked;
+  const pasangan=document.getElementById("uf-pasangan").value;
+  const modeKhi=document.getElementById("uf-modekhi").value==="khi";
+  const h={};
+  if(pasangan==="suami") h.suami=1;
+  if(pasangan==="istri") h.istri=Math.min(4,Math.max(1,num("uf-jmlIstri")||1));
+  if(chk("uf-ayah")) h.ayah=1;
+  if(chk("uf-ibu")) h.ibu=1;
+  if(chk("uf-kakek")) h.kakek=1;
+  if(chk("uf-nenekIbu")) h.nenek_ibu=1;
+  if(chk("uf-nenekAyah")) h.nenek_ayah=1;
+  h.anak_laki=num("uf-anakL"); h.anak_perempuan=num("uf-anakP");
+  h.saudara_laki_kandung=num("uf-sdrL"); h.saudara_perempuan_kandung=num("uf-sdrP");
+  h.saudara_seibu=num("uf-seibu");
+  h.saudara_laki_seayah=num("uf-seayahL"); h.saudara_perempuan_seayah=num("uf-seayahP");
+  h.paman_kandung=num("uf-pamanK"); h.paman_seayah=num("uf-pamanS");
+  const wwHitungan={};
+  if(modeKhi){
+    if(chk("uf-pewarisP")) h.pewaris_perempuan=1;
+    if(chk("uf-suamiNm")) h.suami_nonmuslim=1;
+    h.istri_nonmuslim=num("uf-istriNm");
+    h.mode_batas185=document.getElementById("uf-batas185").value;
+    const ambilStirps=jenis=>{
+      const out=[];
+      for(let i=1;i<=3;i++){
+        const cl=num("uf-st"+jenis+i+"l"), cp=num("uf-st"+jenis+i+"p");
+        if(cl+cp>0) out.push({cucu_laki:cl,cucu_perempuan:cp,terhalang:chk("uf-st"+jenis+i+"t")});
+      }
+      return out;
+    };
+    h.pengganti_anak_laki=ambilStirps("lk");
+    h.pengganti_anak_perempuan=ambilStirps("pr");
+    h.anak_luar_kawin_laki=num("uf-alkL"); h.anak_luar_kawin_perempuan=num("uf-alkP");
+    const st=document.getElementById("uf-alkStatus").value;
+    if(st) h.status_anak_luar_kawin=st;
+    h.anak_nonmuslim_laki=num("uf-nmL"); h.anak_nonmuslim_perempuan=num("uf-nmP");
+    h.anak_terhalang_laki=num("uf-thL"); h.anak_terhalang_perempuan=num("uf-thP");
+    h.keponakan_laki=num("uf-kepL"); h.keponakan_perempuan=num("uf-kepP");
+    h.anak_angkat_laki=num("uf-aaL"); h.anak_angkat_perempuan=num("uf-aaP");
+    h.orang_tua_angkat=num("uf-ota");
+    const wb=document.getElementById("uf-wasiatBiasa").value.trim();
+    const wm=document.getElementById("uf-wwManual").value.trim();
+    try{
+      if(wb) h.wasiat_biasa=wb;
+      if(wm){ h.wasiat_wajibah=wm; h.penerima_wasiat_wajibah=Math.max(1,num("uf-wwPenerima")||1); }
+      if(wb) parseFrac(wb);
+      if(wm) parseFrac(wm);
+    }catch(e){ box.innerHTML="<p>Pecahan wasiat tidak sah; tulis seperti 1/4. Tidak ada hasil yang dihitung.</p>"; return; }
+    if(chk("uf-setuju")) h.persetujuan_semua_ahli_waris=true;
+    h.munasakhah_anak_laki=num("uf-munaL"); h.munasakhah_anak_perempuan=num("uf-munaP");
+    wwHitungan.ww_anak_angkat_laki=h.anak_angkat_laki;
+    wwHitungan.ww_anak_angkat_perempuan=h.anak_angkat_perempuan;
+    wwHitungan.ww_anak_nonmuslim_laki=h.anak_nonmuslim_laki;
+    wwHitungan.ww_anak_nonmuslim_perempuan=h.anak_nonmuslim_perempuan;
+    if(!h.pewaris_perempuan&&(st==="siri"||st==="zina")){
+      wwHitungan.ww_anak_luar_kawin_laki=h.anak_luar_kawin_laki;
+      wwHitungan.ww_anak_luar_kawin_perempuan=h.anak_luar_kawin_perempuan;
+    }
+    wwHitungan.ww_orang_tua_angkat=h.orang_tua_angkat;
+    wwHitungan.ww_pasangan_nonmuslim=(h.suami_nonmuslim?1:0)+h.istri_nonmuslim;
+    wwHitungan.ww_keponakan_perempuan=h.keponakan_perempuan;
+    if(h.wasiat_wajibah) wwHitungan.wasiat_wajibah=h.penerima_wasiat_wajibah;
+  }
+  const adaAhli=Object.keys(h).some(k=>typeof h[k]==="number"&&h[k]>0&&!["istri_nonmuslim"].includes(k))||(h.pengganti_anak_laki||[]).length||(h.pengganti_anak_perempuan||[]).length;
+  if(!adaAhli){ box.innerHTML="<p>Pilih minimal satu ahli waris.</p>"; return; }
+  // Harta warisan: pemisahan harta bersama bila masukan KHI diisi.
+  let hartaWarisan=harta, barisBersama=[];
+  if(modeKhi){
+    const bawaan=num("uf-bawaan");
+    const hb=[num("uf-hb1"),num("uf-hb2"),num("uf-hb3"),num("uf-hb4")];
+    if(bawaan>0||hb.some(x=>x>0)){
+      const pisah=pisahHartaBersama(hb.map(x=>f(x)),f(bawaan),chk("uf-pisahHarta"));
+      hartaWarisan=Math.round(Number(pisah.hartaWarisan.n)/Number(pisah.hartaWarisan.d));
+      pisah.perRumahTangga.forEach((bagian,i)=>{
+        if(hb[i]>0) barisBersama.push("Harta bersama rumah tangga ke-"+(i+1)+": pasangan yang hidup menerima separuh "+rpFmt(Math.round(Number(bagian.n)/Number(bagian.d)))+" di luar faraid (Pasal 96 ayat (1) jo. 190 KHI).");
+      });
+      if(chk("uf-pisahHarta")) barisBersama.push("Perjanjian pisah harta: tidak ada pemisahan harta bersama; seluruh harta masuk harta warisan.");
+      barisBersama.push("Harta warisan yang dibagi faraid: "+rpFmt(hartaWarisan)+".");
+    }
+  }
+  let r;
+  try{ r=hitungKasus(h,document.getElementById("uf-mode").value,modeKhi); }
+  catch(e){ box.innerHTML="<p>Masukan tidak dapat dihitung: "+esc(e.message)+"</p>"; return; }
+  // Unit penerima per orang untuk alokasi rupiah eksak.
+  const units=[]; // {grup, label, frac}
+  const tambahUnit=(grup,label,frac,n)=>{ for(let i=0;i<n;i++) units.push({grup,label,frac}); };
+  const hitungDariRasio=k=>{
+    if(r.kelompok[k]&&r.perOrang[k]){ const q=r.kelompok[k].div(r.perOrang[k]); if(q.d===1n) return Number(q.n); }
+    return 1;
+  };
+  Object.keys(r.kelompok).forEach(k=>{
+    if(k==="pengganti_anak_laki"||k==="pengganti_anak_perempuan"||k==="wasiat_wajibah"||k==="nenek") return;
+    tambahUnit(k,LABEL_FARAID[k]||k,r.perOrang[k]||r.kelompok[k],hitungDariRasio(k));
+  });
+  if(r.kelompok.nenek){
+    if(r.perOrang.nenek_ibu) tambahUnit("nenek","Nenek dari ibu",r.perOrang.nenek_ibu,1);
+    if(r.perOrang.nenek_ayah) tambahUnit("nenek","Nenek dari ayah",r.perOrang.nenek_ayah,1);
+  }
+  r.pengganti.forEach((g,i)=>{
+    const grup=g.dari==="anak_laki"?"pengganti_anak_laki":"pengganti_anak_perempuan";
+    if(g.cucu_laki) tambahUnit(grup,"Cucu laki-laki pengganti "+(g.dari==="anak_laki"?"anak laki-laki":"anak perempuan")+" #"+(i+1),g.cucu_laki,g.nCucuLaki);
+    if(g.cucu_perempuan) tambahUnit(grup,"Cucu perempuan pengganti "+(g.dari==="anak_laki"?"anak laki-laki":"anak perempuan")+" #"+(i+1),g.cucu_perempuan,g.nCucuPerempuan);
+  });
+  if(r.kelompok.wasiat_wajibah){
+    Object.keys(LABEL_WW).forEach(k=>{
+      if(r.perOrang[k]) tambahUnit("wasiat_wajibah",LABEL_WW[k],r.perOrang[k],wwHitungan[k]||1);
+    });
+  }
+  const alok=alokasiRupiah(units,hartaWarisan);
+  const grupRp={}, grupN={};
+  units.forEach((u,i)=>{ grupRp[u.grup]=(grupRp[u.grup]||0)+alok[i]; grupN[u.grup]=(grupN[u.grup]||0)+1; });
+  const urut=["suami","istri","ayah","ibu","kakek","nenek","anak_laki","anak_perempuan","pengganti_anak_laki","pengganti_anak_perempuan","saudara_laki_kandung","saudara_perempuan_kandung","saudara_seibu","saudara_laki_seayah","saudara_perempuan_seayah","keponakan_laki","paman_kandung","paman_seayah","wasiat","wasiat_wajibah","baitul_mal"];
   let html="",i=0;
-  urut.forEach(k=>{ if(!hasil[k])return; const h=hasil[k], pct=h.frac.pct(), total=harta*pct/100;
-    const per = h.jumlah>1 ? " · per orang "+h.frac.div(new F(h.jumlah)).toString()+" ("+rpFmt(total/h.jumlah)+")" : "";
-    html+='<div class="bar-row"><span>'+k+(h.jumlah>1?" ("+h.jumlah+" orang)":"")+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(pct,1.5)+'%;background:'+PALET[i++%PALET.length]+'"></div></div><span class="bar-lab">'+h.frac.toString()+" · "+pct.toLocaleString("id-ID")+"% · "+rpFmt(total)+per+"</span></div>"; });
+  barisBersama.forEach(s=>{ html+='<div class="hasilbox">'+esc(s)+"</div>"; });
+  urut.forEach(k=>{
+    if(!r.kelompok[k]) return;
+    const fr=r.kelompok[k], pct=fr.pct(), n=grupN[k]||1;
+    const perOrangTxt=r.perOrang[k]&&n>1?" · per orang "+r.perOrang[k].toString():"";
+    html+='<div class="bar-row"><span>'+(LABEL_FARAID[k]||k)+(n>1?" ("+n+" orang)":"")+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(pct,1.5)+'%;background:'+PALET[i++%PALET.length]+'"></div></div><span class="bar-lab">'+fr.toString()+" · "+pct.toLocaleString("id-ID")+"% · "+rpFmt(grupRp[k]||0)+perOrangTxt+"</span></div>";
+  });
+  // Rincian per orang untuk pengganti dan wasiat wajibah terhitung.
+  const rincian=[];
+  r.pengganti.forEach((g,i)=>{
+    let s="Stirps pengganti "+(g.dari==="anak_laki"?"anak laki-laki":"anak perempuan")+" #"+(i+1)+": "+g.bagian.toString();
+    if(g.cucu_laki) s+=" · cucu laki-laki per orang "+g.cucu_laki.toString();
+    if(g.cucu_perempuan) s+=" · cucu perempuan per orang "+g.cucu_perempuan.toString();
+    rincian.push(s);
+  });
+  Object.keys(LABEL_WW).forEach(k=>{ if(r.perOrang[k]) rincian.push(LABEL_WW[k]+" per orang: "+r.perOrang[k].toString()); });
+  r.munasakhah.forEach(m=>{ rincian.push("Munasakhah: bagian per orang "+(m.dari==="anak_laki"?"anak laki-laki":"anak perempuan")+" yang meninggal sesudah pewaris "+m.bagian_per_orang.toString()+" menjadi warisan tersendiri bagi anak-anaknya."); });
+  const langkah=[];
+  langkah.push(modeKhi?"Mode KHI v0.3: radd mengikuti Pasal 193 KHI (sisa dibagi berimbang di antara dzawil furud termasuk pasangan).":"Mode fikih jumhur: pasangan tidak menerima radd; sisa tanpa penerima radd masuk baitul mal.");
+  langkah.push("Pecahan eksak BigInt; rupiah dialokasikan dengan sisa pembulatan terbesar sehingga jumlahnya tepat sama dengan harta warisan "+rpFmt(hartaWarisan)+".");
+  if(modeKhi) langkah.push("Keputusan desain menunggu validasi praktisi: mekanika batas Pasal 185 ayat (2) yang dipilih, besaran wasiat wajibah setara sederajat (besaran akhir diskresi hakim), dan muqasamah saudara seayah.");
+  r.catatan.forEach(s=>langkah.push(s));
+  if(rincian.length) html+='<div class="hasilbox"><strong>Rincian:</strong><ul>'+rincian.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></div>";
   html+='<div class="hasilbox"><strong>Langkah kaidah:</strong><ul>'+langkah.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></div>";
+  html+='<p class="viznote">Alat bantu hitung edukasi: belum diuji di server, belum divalidasi praktisi, dan bukan nasihat hukum.</p>';
   box.innerHTML=html;
 }
+
 // --- Issue spotting kata kunci ---
 function spotCerita(teks){
   const t=" "+teks.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ")+" ";

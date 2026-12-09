@@ -382,16 +382,36 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
 
     <div class="vizcard" id="uji-intake">
       <h3>Simulasi wawancara intake</h3>
-      <p class="lead">Alur mini wawancara bantuan hukum: cerita Anda dikenali mesin, Anda menegaskan bidangnya
-      (kategori tidak pernah ditetapkan diam-diam), lalu ringkasan intake disusun.</p>
+      <p class="lead">Alur mini wawancara bantuan hukum hasil gladi simulasi AI: cerita Anda dikenali mesin, Anda menegaskan
+      bidangnya (kategori tidak pernah ditetapkan diam-diam), pertanyaan klarifikasi per bidang membantu memilah
+      sub-isu dan forum awalnya, lalu ringkasan intake disusun. Simulasi ini meniru wawancara intake lab;
+      wawancara Docassemble sesungguhnya <strong>belum diuji di server</strong> dan hasilnya
+      <strong>bukan nasihat hukum</strong>.</p>
       <div class="uji-form">
-        <label>Nama samaran<input id="ui-nama" type="text" placeholder="mis. Sari"></label>
-        <label>Bidang masalah<select id="ui-bidang"></select></label>
-        <label>Kapan kejadian?<select id="ui-kapan"><option>Baru terjadi</option><option>Sedang berjalan</option><option>Sudah lama</option></select></label>
-        <label>Sudah melapor?<select id="ui-lapor"><option>Belum</option><option>Sudah, belum ada tindak lanjut</option><option>Sudah ada proses berjalan</option></select></label>
-        <label style="grid-column:1/-1">Ceritakan masalah Anda<textarea id="ui-cerita" oninput="intakeBidangOtomatis()" placeholder="Ceritakan dengan bahasa Anda sendiri…"></textarea></label>
+        <label>Anda mengisi formulir ini untuk siapa?<select id="ui-untuk" onchange="intakeUntukBerubah()"><option>Diri saya sendiri</option><option>Orang lain yang saya dampingi</option></select></label>
+        <label><span id="ui-nama-label">Nama lengkap pemohon</span><input id="ui-nama" type="text" placeholder="mis. Sari"></label>
+        <label id="ui-pendamping-wrap" style="display:none">Nama Anda sebagai pendamping<input id="ui-pendamping" type="text" placeholder="Nama pendamping (opsional)"></label>
+        <label>Alamat tempat tinggal saat ini (domisili)<input id="ui-domisili" type="text" placeholder="Alamat rumah tempat pemohon tinggal sekarang"></label>
+        <label>Bidang masalah<select id="ui-bidang" onchange="intakeRenderKlarifikasi()"></select></label>
+        <label>Seberapa mendesak masalah ini?<select id="ui-urgensi"><option>Keselamatan saya / keluarga terancam</option><option>Ada tenggat / panggilan resmi dalam 14 hari</option><option selected>Sedang berjalan, tanpa tenggat dekat</option><option>Baru rencana / konsultasi awal</option></select></label>
+        <label style="grid-column:1/-1">Ceritakan masalah Anda<textarea id="ui-cerita" oninput="intakeBidangOtomatis()" placeholder="Ceritakan dengan bahasa Anda sendiri: sejak kapan, siapa saja yang terlibat, dan bukti apa yang Anda punya…"></textarea></label>
       </div>
+      <p class="viznote" id="ui-nama-hint">Nama orang yang bermasalah hukum. Bila Anda mendampingi orang lain (misalnya ibu, anak, atau tetangga), pilih “Orang lain yang saya dampingi” dan isi nama orang yang Anda dampingi, bukan nama Anda.</p>
       <p class="viznote" id="ui-usul"></p>
+      <div id="ui-klarifikasi" style="margin-top:12px"></div>
+      <p class="viznote" style="margin-top:14px"><strong>Langkah yang sudah ditempuh</strong> (boleh lebih dari satu):</p>
+      <div class="uji-check" id="ui-langkah">
+        <label><input type="checkbox" value="Musyawarah langsung dengan pihak lawan"> Musyawarah langsung dengan pihak lawan</label>
+        <label><input type="checkbox" value="Mediasi (desa / lembaga / pengadilan)"> Mediasi (desa / lembaga / pengadilan)</label>
+        <label><input type="checkbox" value="Somasi (surat teguran resmi)"> Somasi (surat teguran resmi)</label>
+        <label><input type="checkbox" value="Pengaduan ke dinas / instansi pemerintah (mis. Disnaker, Ombudsman)"> Pengaduan ke dinas / instansi pemerintah (mis. Disnaker, Ombudsman)</label>
+        <label><input type="checkbox" value="Lapor polisi / pengaduan resmi"> Lapor polisi / pengaduan resmi</label>
+        <label><input type="checkbox" value="Sudah ada gugatan / proses pengadilan"> Sudah ada gugatan / proses pengadilan</label>
+        <label><input type="checkbox" value="Belum ada langkah apa pun"> Belum ada langkah apa pun</label>
+      </div>
+      <div class="uji-form">
+        <label>Hasil yang diharapkan<select id="ui-harapan"><option>Penjelasan hak dan pilihan langkah</option><option>Penyelesaian damai / mediasi</option><option>Pendampingan hukum di pengadilan</option><option>Konsultasi dan pendapat hukum tertulis</option><option>Belum tahu — minta arahan</option></select></label>
+      </div>
       <button class="vizbtn" onclick="ujiIntake()">Susun ringkasan intake</button>
       <div id="ui-hasil" style="margin-top:12px"></div>
     </div>
@@ -1106,21 +1126,212 @@ function ujiSpotting(){
   box.innerHTML=html;
 }
 // --- Simulasi intake ---
+// Pemilah klarifikasi murni: meniru pemilah_klarifikasi pada wawancara
+// intake-bantuan-hukum.yml (hasil gladi PR #76). Mengembalikan daftar
+// {kode, label, forum, catatan}; alat bantu pencatatan, bukan penetapan final.
+function pemilahIntake(bidang, jawaban){
+  const hasil=[];
+  const tambah=(kode,label,forum,catatan)=>{
+    if(hasil.some(h=>h.kode===kode&&h.forum===forum)) return;
+    hasil.push({kode:kode,label:label,forum:forum,catatan:catatan});
+  };
+  if(jawaban.identitas==="Ya, identitas saya dipakai orang lain"){
+    tambah("DIG-01-02","Penyalahgunaan data & doxing","Kepolisian / Pengadilan Negeri",
+      "Identitas dipakai orang lain: jalur penyalahgunaan identitas didahulukan; siapkan bukti pemakaian tanpa izin dan sanggahan utang yang bukan milik pemohon.");
+  }
+  if(jawaban.data_bocor==="Ya"){
+    tambah("DIG-01-01","Kebocoran data pribadi","Kementerian Komunikasi dan Digital (pengawasan transisi) / Kepolisian / Pengadilan Negeri",
+      "Lembaga PDP belum terbentuk; pengaduan lewat Kementerian Komunikasi dan Digital sebagai pengawasan transisi.");
+  }
+  if(jawaban.jenis_utang==="Pinjaman online (pinjol)"){
+    tambah("KEU-03-01","Pinjol legal & ilegal","OJK / Satgas PASTI / Kepolisian",
+      "Periksa legalitas penyelenggara; pinjol ilegal dilaporkan ke Satgas PASTI/Kepolisian.");
+  } else if(jawaban.jenis_utang==="Saya tidak pernah mengajukan pinjaman ini"){
+    tambah("DIG-01-02","Penyalahgunaan data & doxing","Kepolisian / Pengadilan Negeri",
+      "Tagihan atas pinjaman yang tidak pernah diajukan: sanggah utangnya ke penyelenggara dan laporkan dugaan pemakaian identitas tanpa izin; jangan membayar utang yang bukan milik pemohon.");
+  } else if(jawaban.jenis_utang==="Paylater / pinjaman aplikasi"){
+    tambah("KEU-03-02","Paylater & pinjaman aplikasi","OJK / LAPS SJK / Kepolisian",
+      "Sengketa dengan penyelenggara berizin dapat dibawa ke LAPS SJK.");
+  }
+  if(jawaban.penagihan==="Mengintimidasi / mengancam / menyebarkan data"){
+    tambah("KON-04-01","Penagihan utang konsumen","LAPS SJK / Kepolisian / Pengadilan Negeri (OJK: kanal pengaduan)",
+      "Penagihan mengintimidasi: simpan bukti ancaman; pengaduan ke OJK dan laporan ke kepolisian bila ada ancaman.");
+  }
+  const penipuan=jawaban.penipuan;
+  if(penipuan==="Transaksi di platform / marketplace"){
+    tambah("KON-02-01","Belanja daring bermasalah","BPSK / platform / Pengadilan Negeri",
+      "Tempuh dulu penyelesaian sengketa platform, lalu BPSK bila buntu.");
+  } else if(penipuan==="Toko daring langsung (transfer ke penjual)"){
+    tambah("KON-02-02","Penipuan toko daring","Kepolisian / BPSK",
+      "Transfer langsung ke penjual: laporan kepolisian dengan bukti transfer dan percakapan.");
+  } else if(penipuan==="Penipuan langsung / tatap muka"){
+    tambah("PID-01-03","Penipuan & penggelapan","Kepolisian / Pengadilan Negeri",
+      "Penipuan langsung: jalur pidana penipuan/penggelapan.");
+  } else if(penipuan==="Akun diambil alih atau phishing"){
+    tambah("DIG-02-01","Penipuan daring","Kepolisian / Pengadilan Negeri",
+      "Pengambilalihan akun/phishing: amankan akun, laporkan ke kepolisian dan penyelenggara sistem elektronik.");
+  }
+  if(jawaban.kdrt_ada==="Ya"){
+    const jalur=jawaban.kdrt_jalur||[];
+    const dipilih=jalur.length?jalur.join(", "):"belum dipilih";
+    tambah("KEL-05-01","Kekerasan dalam rumah tangga","Kepolisian / Pengadilan Negeri / Pengadilan Agama (penetapan perlindungan) / UPTD PPA",
+      "KDRT ditempuh dua jalur sekaligus: pidana dan perlindungan/perceraian. Jalur yang dipilih pemohon: "+dipilih+". Keselamatan pemohon didahulukan; pendampingan UPTD PPA dapat diminta.");
+  }
+  const tujuan=jawaban.tujuan_keluarga;
+  if(["Perceraian","Perceraian dan nafkah","Perceraian, nafkah, dan hak asuh anak"].includes(tujuan)){
+    tambah("KEL-01-01 / KEL-01-02","Cerai talak / cerai gugat","Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+      "Talak atau gugat ditentukan siapa yang mengajukan; pemberi bantuan hukum menilai sesudah melihat posisi pemohon.");
+  }
+  if(["Nafkah istri","Perceraian dan nafkah","Perceraian, nafkah, dan hak asuh anak"].includes(tujuan)){
+    tambah("KEL-04-02","Nafkah istri & kelalaian kewajiban","Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+      "Nafkah istri dapat digabung dengan gugatan cerai atau berdiri sendiri.");
+  }
+  if(["Nafkah anak","Perceraian dan nafkah","Perceraian, nafkah, dan hak asuh anak"].includes(tujuan)){
+    tambah("KEL-03-02","Nafkah anak","Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+      "Nafkah anak tetap kewajiban ayah sesudah perceraian; siapkan bukti kebutuhan anak.");
+  }
+  if(["Hak asuh anak (anak ikut saya)","Perceraian, nafkah, dan hak asuh anak"].includes(tujuan)){
+    tambah("KEL-03-01","Hak asuh anak","Pengadilan Agama (bagi Muslim) / Pengadilan Negeri",
+      "Hak asuh (hadhanah) dinilai dari kepentingan terbaik anak; dapat digabung dengan gugatan cerai.");
+  }
+  const sertifikat=jawaban.sertifikat;
+  if(sertifikat==="Saya minta sertifikat yang diterbitkan BPN itu dibatalkan (mis. sertifikat orang lain terbit di atas tanah saya)"){
+    tambah("TAN-01-01","Sertifikat tumpang tindih","Pengadilan Tata Usaha Negara",
+      "Pembatalan sertifikat sebagai keputusan tata usaha negara digugat ke PTUN; perhatikan tenggat 90 hari.");
+  } else if(sertifikat==="Kami berebut siapa pemilik tanah yang sah (mis. sama-sama merasa tanah ini milik keluarga kami)"){
+    tambah("TAN-01-01","Sertifikat tumpang tindih","Pengadilan Negeri",
+      "Sengketa hak/kepemilikan atas tanah adalah gugatan perdata ke Pengadilan Negeri.");
+  } else if(sertifikat==="Data di sertifikat salah dan perlu diperbaiki di BPN (mis. salah nama atau luas)"){
+    tambah("TAN-01-01","Sertifikat tumpang tindih","BPN",
+      "Koreksi administratif ditempuh di kantor pertanahan setempat sebelum jalur pengadilan.");
+  }
+  const perizinan=jawaban.perizinan;
+  if(perizinan==="Mengurus izin lewat OSS"){
+    tambah("USA-02-01","Perizinan berusaha OSS","OSS / DPMPTSP / PTUN",
+      "Kendala proses OSS diselesaikan lewat DPMPTSP/OSS; PTUN bila berujung keputusan yang merugikan.");
+  } else if(perizinan==="Menggugat keputusan pejabat"){
+    tambah("TUN-01-01","Pembatalan KTUN","Pengadilan Tata Usaha Negara",
+      "Gugatan pembatalan KTUN ke PTUN; perhatikan tenggat 90 hari sejak keputusan diterima/diumumkan.");
+  } else if(perizinan==="Izin ditolak atau sanksi administratif"){
+    tambah("TUN-01-02","Perizinan & sanksi administratif","PTUN / instansi pemberi izin",
+      "Tempuh keberatan administratif ke instansi pemberi izin, lalu PTUN bila ditolak.");
+  }
+  if(jawaban.bpjs==="BPJS Kesehatan"){
+    tambah("KES-02-01","BPJS Kesehatan","BPJS Kesehatan / Ombudsman / Pengadilan Negeri",
+      "Pengaduan layanan BPJS Kesehatan; Ombudsman bila ada maladministrasi.");
+  } else if(jawaban.bpjs==="BPJS Ketenagakerjaan"){
+    tambah("KER-04-01","BPJS Ketenagakerjaan","BPJS Ketenagakerjaan (pengaduan/mediasi) / Pengadilan Negeri",
+      "Klaim dan kepesertaan BPJS Ketenagakerjaan lewat pengaduan/mediasi lebih dulu.");
+  }
+  const waris=jawaban.waris;
+  if(waris==="Menghitung bagian waris masing-masing (faraid)"){
+    tambah("WAR-01-02","Perhitungan bagian faraid","Pengadilan Agama / konsultasi",
+      "Bagian masing-masing ahli waris dihitung menurut faraid/KHI; kalkulator faraid lab dapat membantu hitungan awal, penetapan resmi lewat Pengadilan Agama.");
+  } else if(waris==="Menetapkan siapa saja ahli warisnya"){
+    tambah("WAR-01-01","Penetapan ahli waris","Pengadilan Agama (Muslim) / Pengadilan Negeri atau notaris (non-Muslim)",
+      "Penetapan ahli waris diperlukan antara lain untuk balik nama dan pembagian; siapkan akta kematian dan kartu keluarga.");
+  } else if(waris==="Sengketa pembagian waris"){
+    tambah("WAR-01-03","Sengketa pembagian waris Islam","Pengadilan Agama",
+      "Sengketa pembagian harta peninggalan bagi Muslim diajukan ke Pengadilan Agama; musyawarah keluarga ditempuh lebih dulu bila memungkinkan.");
+  } else if(waris==="Wasiat"){
+    tambah("WAR-04-01","Wasiat","Pengadilan Agama / Pengadilan Negeri",
+      "Keabsahan dan batas wasiat (maksimal 1/3 harta bagi bukan ahli waris menurut KHI) dinilai pemberi bantuan hukum dari dokumen wasiatnya.");
+  }
+  const phk=jawaban.phk;
+  if(phk==="PHK / diberhentikan sepihak"){
+    tambah("KER-01-01","PHK sepihak","Disnaker / Pengadilan Hubungan Industrial",
+      "PHK yang dipersoalkan ditempuh lewat perundingan bipartit, lalu mediasi Disnaker, kemudian Pengadilan Hubungan Industrial.");
+  } else if(phk==="Pesangon atau kompensasi belum dibayar"){
+    tambah("KER-01-02","Pesangon & kompensasi","Disnaker / Pengadilan Hubungan Industrial",
+      "Pesangon dan kompensasi yang belum dibayar ditagih lewat perundingan dan mediasi Disnaker; siapkan slip gaji dan surat PHK.");
+  }
+  return hasil;
+}
+// Pertanyaan klarifikasi per bidang, mengikuti 13 variabel klar_* wawancara.
+const INTAKE_KLARIFIKASI=[
+  {kunci:"identitas",label:"Apakah identitas Anda (KTP, nomor HP, atau data pribadi lain) dipakai orang lain tanpa izin, misalnya untuk mengajukan pinjaman?",bidang:["Keuangan & perbankan","Digital, data & kekayaan intelektual","Konsumen","Pidana"],pilihan:["Ya, identitas saya dipakai orang lain","Tidak","Tidak tahu"]},
+  {kunci:"jenis_utang",label:"Utang yang menjadi masalah ini termasuk yang mana?",bidang:["Keuangan & perbankan","Konsumen","Pidana"],pilihan:["Pinjaman online (pinjol)","Paylater / pinjaman aplikasi","Utang konsumen lain","Saya tidak pernah mengajukan pinjaman ini","Bukan masalah utang"]},
+  {kunci:"penagihan",label:"Bagaimana cara penagihan yang Anda alami?",bidang:["Keuangan & perbankan","Konsumen","Pidana"],pilihan:["Mengintimidasi / mengancam / menyebarkan data","Wajar, tanpa intimidasi","Tidak ada penagihan"]},
+  {kunci:"data_bocor",label:"Apakah masalah ini menyangkut data pribadi Anda yang bocor atau disebarluaskan?",bidang:["Digital, data & kekayaan intelektual"],pilihan:["Ya","Tidak","Tidak tahu"]},
+  {kunci:"penipuan",label:"Bila masalah ini menyangkut penipuan, bagaimana kejadiannya?",bidang:["Konsumen","Pidana","Digital, data & kekayaan intelektual"],pilihan:["Transaksi di platform / marketplace","Toko daring langsung (transfer ke penjual)","Penipuan langsung / tatap muka","Akun diambil alih atau phishing","Bukan penipuan"]},
+  {kunci:"kdrt_ada",label:"Apakah masalah ini menyangkut kekerasan dalam rumah tangga (KDRT)?",bidang:["Keluarga & perkawinan"],pilihan:["Ya","Tidak"]},
+  {kunci:"kdrt_jalur",label:"Jalur yang ingin ditempuh (KDRT dapat ditempuh lebih dari satu jalur sekaligus; pilih semua yang ingin Anda ketahui atau tempuh):",bidang:["Keluarga & perkawinan"],jenis:"checkbox",tampilBila:["kdrt_ada","Ya"],pilihan:["Laporan pidana ke kepolisian","Perlindungan dari pengadilan (penetapan perlindungan)","Perceraian","Belum tahu — minta arahan"]},
+  {kunci:"tujuan_keluarga",label:"Apa tujuan utama yang Anda cari?",bidang:["Keluarga & perkawinan"],pilihan:["Perceraian","Nafkah istri","Nafkah anak","Hak asuh anak (anak ikut saya)","Perceraian dan nafkah","Perceraian, nafkah, dan hak asuh anak","Lainnya"]},
+  {kunci:"sertifikat",label:"Masalah sertifikat tanah Anda termasuk yang mana?",bidang:["Tanah & properti"],bantuan:"Pilih yang paling dekat dengan keadaan Anda. Contoh: sertifikat tetangga terbit di atas tanah Anda — pilih pilihan pertama bila Anda minta sertifikat itu dibatalkan, atau pilihan kedua bila yang diperebutkan adalah siapa pemilik tanahnya. Bila ragu, pilih yang paling dekat; pemberi bantuan hukum yang menilai forum akhirnya.",pilihan:["Saya minta sertifikat yang diterbitkan BPN itu dibatalkan (mis. sertifikat orang lain terbit di atas tanah saya)","Kami berebut siapa pemilik tanah yang sah (mis. sama-sama merasa tanah ini milik keluarga kami)","Data di sertifikat salah dan perlu diperbaiki di BPN (mis. salah nama atau luas)","Masalah tanah lain"]},
+  {kunci:"perizinan",label:"Masalah perizinan Anda termasuk yang mana?",bidang:["Usaha & korporasi","Tata usaha negara & administrasi"],pilihan:["Mengurus izin lewat OSS","Menggugat keputusan pejabat","Izin ditolak atau sanksi administratif","Lainnya"]},
+  {kunci:"bpjs",label:"BPJS yang menjadi masalah ini yang mana?",bidang:["Kesehatan","Ketenagakerjaan"],pilihan:["BPJS Kesehatan","BPJS Ketenagakerjaan","Bukan BPJS"]},
+  {kunci:"waris",label:"Kebutuhan waris Anda termasuk yang mana?",bidang:["Waris & wasiat"],pilihan:["Menghitung bagian waris masing-masing (faraid)","Menetapkan siapa saja ahli warisnya","Sengketa pembagian waris","Wasiat","Lainnya"]},
+  {kunci:"phk",label:"Masalah ketenagakerjaan Anda termasuk yang mana?",bidang:["Ketenagakerjaan"],pilihan:["PHK / diberhentikan sepihak","Pesangon atau kompensasi belum dibayar","Masalah ketenagakerjaan lain"]}
+];
+function intakeUntukBerubah(){
+  const orangLain=document.getElementById("ui-untuk").value==="Orang lain yang saya dampingi";
+  document.getElementById("ui-pendamping-wrap").style.display=orangLain?"":"none";
+  document.getElementById("ui-nama-label").textContent=orangLain?"Nama lengkap pemohon (orang yang Anda dampingi)":"Nama lengkap pemohon";
+}
+function intakeRenderKlarifikasi(){
+  const bidang=document.getElementById("ui-bidang").value;
+  const panel=document.getElementById("ui-klarifikasi");
+  const relevan=INTAKE_KLARIFIKASI.filter(q=>q.bidang.includes(bidang));
+  if(!relevan.length){ panel.innerHTML='<p class="viznote"><strong>Pertanyaan klarifikasi:</strong> tidak ada pemilah khusus untuk bidang ini; pemberi bantuan hukum menilai sub-isu dari uraian masalah.</p>'; return; }
+  let html='<p class="viznote"><strong>Pertanyaan klarifikasi</strong> — jawaban Anda membantu memilah sub-isu dan forum awalnya. Ini alat bantu pencatatan, bukan penetapan kategori final.</p><div class="uji-form">';
+  relevan.forEach(q=>{
+    if(q.tampilBila){ const induk=document.getElementById("ui-k-"+q.tampilBila[0]); if(!induk||induk.value!==q.tampilBila[1]) return; }
+    if(q.jenis==="checkbox"){
+      html+='<div style="grid-column:1/-1"><p class="viznote" style="margin:0 0 4px">'+esc(q.label)+'</p><div class="uji-check">'+q.pilihan.map(p=>'<label><input type="checkbox" class="ui-k-jalur" value="'+esc(p)+'"> '+esc(p)+'</label>').join("")+"</div></div>";
+    } else {
+      html+="<label>"+esc(q.label)+'<select id="ui-k-'+q.kunci+'"'+(q.kunci==="kdrt_ada"?' onchange="intakeRenderKlarifikasi()"':"")+">"+q.pilihan.map(p=>"<option>"+esc(p)+"</option>").join("")+"</select>"+(q.bantuan?'<span class="viznote">'+esc(q.bantuan)+"</span>":"")+"</label>";
+    }
+  });
+  panel.innerHTML=html+"</div>";
+}
+function intakeAmbilJawaban(){
+  const jawaban={identitas:null,jenis_utang:null,penagihan:null,data_bocor:null,penipuan:null,kdrt_ada:null,kdrt_jalur:[],tujuan_keluarga:null,sertifikat:null,perizinan:null,bpjs:null,waris:null,phk:null};
+  INTAKE_KLARIFIKASI.forEach(q=>{
+    if(q.jenis==="checkbox"){ jawaban[q.kunci]=[...document.querySelectorAll(".ui-k-jalur:checked")].map(el=>el.value); return; }
+    const el=document.getElementById("ui-k-"+q.kunci); if(el) jawaban[q.kunci]=el.value;
+  });
+  return jawaban;
+}
 function intakeBidangOtomatis(){
   const teks=document.getElementById("ui-cerita").value; const r=spotCerita(teks);
   const sel=document.getElementById("ui-bidang");
-  if(r.length){ sel.value=r[0].bidang; document.getElementById("ui-usul").textContent="Usulan mesin: "+r[0].bidang+" — "+r[0].label+" ("+r[0].kode+"). Anda dapat mengubahnya; kategori tidak ditetapkan diam-diam."; }
+  if(r.length){ sel.value=r[0].bidang; document.getElementById("ui-usul").textContent="Usulan mesin: "+r[0].bidang+" — "+r[0].label+" ("+r[0].kode+"). Anda dapat mengubahnya; kategori tidak ditetapkan diam-diam."; intakeRenderKlarifikasi(); }
 }
 function ujiIntake(){
+  const untuk=document.getElementById("ui-untuk").value;
   const nama=document.getElementById("ui-nama").value.trim()||"(tanpa nama)";
+  const pendamping=document.getElementById("ui-pendamping").value.trim();
+  const domisili=document.getElementById("ui-domisili").value.trim();
   const cerita=document.getElementById("ui-cerita").value.trim();
   const bidang=document.getElementById("ui-bidang").value;
-  const kapan=document.getElementById("ui-kapan").value, lapor=document.getElementById("ui-lapor").value;
+  const urgensi=document.getElementById("ui-urgensi").value;
+  const harapan=document.getElementById("ui-harapan").value;
+  const langkah=[...document.querySelectorAll("#ui-langkah input:checked")].map(el=>el.value);
+  const box=document.getElementById("ui-hasil");
+  if(langkah.includes("Belum ada langkah apa pun")&&langkah.length>1){
+    box.innerHTML='<p>Pilihan “Belum ada langkah apa pun” tidak dapat digabung dengan langkah lain. Hilangkan pilihan lain, atau hilangkan pilihan tersebut.</p>'; return;
+  }
+  const hasil=pemilahIntake(bidang,intakeAmbilJawaban());
+  const klarifikasiTeks=hasil.length
+    ? hasil.map(h=>h.kode+" — "+h.label+" · Forum awal: "+h.forum+"\n"+h.catatan).join("\n\n")
+    : "Tidak ada pemilah khusus untuk kategori ini; pemberi bantuan hukum menilai sub-isu dari uraian masalah.";
   const r=spotCerita(cerita).filter(x=>x.bidang===bidang);
-  const sub=r.length?r[0].label+" ("+r[0].kode+")":"—";
-  const forum=r.length?r[0].forum:"—";
-  const ringkas=["RINGKASAN INTAKE (SIMULASI UJI — BUKAN DOKUMEN RESMI)","Nama samaran: "+nama,"Bidang: "+bidang,"Sub-isu terdekat: "+sub,"Forum awal: "+forum,"Waktu kejadian: "+kapan,"Sudah melapor: "+lapor,"Cerita: "+cerita,"Catatan: ringkasan ini dihasilkan simulasi di peramban; wawancara Docassemble sesungguhnya belum diuji di server."].join("\n");
-  document.getElementById("ui-hasil").innerHTML='<pre class="draf">'+esc(ringkas)+'</pre><button class="vizbtn" onclick="navigator.clipboard.writeText(document.querySelector(\'#ui-hasil pre\').textContent)">Salin ringkasan</button>';
+  const subMesin=r.length?r[0].label+" ("+r[0].kode+")":"—";
+  const baris=["RINGKASAN INTAKE (SIMULASI UJI — BUKAN DOKUMEN RESMI)","",
+    "Pemohon: "+nama+(untuk==="Orang lain yang saya dampingi"&&pendamping?" — formulir diisi pendamping: "+pendamping:""),
+    "Domisili: "+(domisili||"—"),
+    "Kategori: "+bidang+" — urgensi: "+urgensi];
+  if(urgensi==="Keselamatan saya / keluarga terancam") baris.push("Catatan urgensi: keselamatan terancam — dahulukan keselamatan pemohon dan keluarga; hubungi kepolisian/UPTD PPA bila ada ancaman nyata.");
+  baris.push("","Uraian: "+(cerita||"—"),"",
+    "Hasil klarifikasi awal (alat bantu pencatatan, bukan penetapan final):",
+    "“Forum awal” di bawah adalah tempat pertama mengurus masalah ini; pemberi bantuan hukum dapat mengarahkan ke forum lain bila perlu.","",
+    klarifikasiTeks,"",
+    "Sub-isu terdekat usulan mesin kata kunci: "+subMesin,
+    "Langkah yang sudah ditempuh: "+(langkah.length?langkah.join(", "):"—"),
+    "Harapan: "+harapan,"",
+    "Catatan: ringkasan ini dihasilkan simulasi di peramban dan bukan nasihat hukum; wawancara Docassemble sesungguhnya belum diuji di server. Bawa ringkasan ini saat bertemu pemberi bantuan hukum.");
+  const ringkas=baris.join("\n");
+  box.innerHTML='<pre class="draf">'+esc(ringkas)+'</pre><button class="vizbtn" onclick="navigator.clipboard.writeText(document.querySelector(\'#ui-hasil pre\').textContent)">Salin ringkasan</button>';
 }
 // --- Draf surat kuasa ---
 function ujiKuasa(){
@@ -1151,7 +1362,7 @@ function ujiPasal(){
 }
 
 
-(function(){ const sel=document.getElementById("ui-bidang"); if(sel){ [...new Set(SPOTDATA.map(s=>s.bidang))].forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o);}); } ujiFaraid(); })();
+(function(){ const sel=document.getElementById("ui-bidang"); if(sel){ [...new Set(SPOTDATA.map(s=>s.bidang))].forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;sel.appendChild(o);}); intakeUntukBerubah(); intakeRenderKlarifikasi(); } ujiFaraid(); })();
 </script>
 </body>
 </html>

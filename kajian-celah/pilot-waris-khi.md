@@ -105,3 +105,13 @@ metodologi: deteksi celah dengan bukti komputasional (WAR-CELAH-03)
 dan pemetaan jalur yang jujur. Dossier gugatan pertama program
 ini lebih tepat lahir dari bidang dengan objek peraturan yang
 bersih untuk diuji (pilot keuangan/pinjol ke MA).
+
+## Catatan perkembangan 10 Desember 2026 — tindak lanjut harmonisasi
+
+WAR-CELAH-04 (wasiat wajibah Pasal 209) naik menjadi
+dossier selesai lewat dossier ringkas
+`dossier-waris-wasiat-wajibah.md` (parameter setara
+sederajat, plafon gabungan 1/3, kriteria penerima
+tertulis). WAR-CELAH-01, 05, dan 06 tetap temuan
+terverifikasi dengan alasan kebutuhan bukti yang dicatat
+pada bagian 5 dossier tersebut.

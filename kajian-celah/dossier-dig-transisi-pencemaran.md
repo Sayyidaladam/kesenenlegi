@@ -10,7 +10,9 @@ terpisah (lihat bagian 6) dan hak uji materiil MA tidak
 tersedia karena kedua norma objek adalah undang-undang.
 Kekuatan bukti: 3. Status: dossier selesai, dengan rumusan
 temuan yang dipersempit dari kandidat awal (lihat bagian 3).
-Disusun 10 Desember 2026. Dossier ini adalah kajian meja,
+Disusun 10 Desember 2026; diperbarui 10 Desember 2026
+(verifikasi Pasal 361 UU 20/2025 dan Lampiran I UU 1/2026;
+kekuatan bukti tetap 3). Dossier ini adalah kajian meja,
 bukan nasihat hukum dan bukan permohonan yang sudah
 diajukan; tidak ada kontak eksternal yang dilakukan dalam
 penyusunannya, dan pengajuan apa pun tetap keputusan
@@ -126,12 +128,39 @@ melalui sistem elektronik dari UU ITE ke KUHP Nasional pada
   ayat (3)" sebagaimana dikutip di atas. Pasal II ayat (5)
   dan Pasal VIII UU 1/2026 menyesuaikan denda undang-undang
   di luar KUHP menurut kategori, termasuk untuk ketentuan
-  yang belum tercantum dalam Lampiran I.
-- **UU 20/2025 tentang KUHAP** (LN 2025 No. 188): Pasal 361
-  mengatur peralihan hukum acara menurut tahap pemeriksaan
-  perkara. Bunyi pasal ini dirujuk dari kajian sekunder;
-  teks resminya belum dibaca utuh dalam penyusunan dossier
-  ini dan ditandai sebagai belum terverifikasi utuh.
+  yang belum tercantum dalam Lampiran I. Lampiran I
+  No. 182 (UU 1/2024) hanya memuat baris Pasal 45 ayat (8)
+  dan (10), Pasal 45A ayat (1) (masing-masing penjara
+  paling lama 6 tahun dan/atau denda kategori V), dan
+  Pasal 45B (4 tahun dan/atau kategori IV); tidak ada
+  baris Pasal 27A, Pasal 45 ayat (3), dan Pasal 45
+  ayat (4)–(7).
+- **UU 20/2025 tentang KUHAP** (LN 2025 No. 188, TLN 7149),
+  ditetapkan/diundangkan 17 Desember 2025, berlaku
+  2 Januari 2026 (Pasal 369). Pasal 361 mengatur peralihan
+  hukum acara menurut tahap perkara: (a) penyidikan atau
+  penuntutan yang sedang berjalan diselesaikan menurut
+  UU 8/1981; (b) tindak pidana yang sudah terjadi sebelum
+  berlaku tetapi penyidikan atau penuntutan belum dimulai
+  memakai UU 20/2025; (c) perkara yang sudah dilimpahkan
+  dan pemeriksaannya sudah dimulai tetap diperiksa menurut
+  UU 8/1981, kecuali peninjauan kembali memakai UU 20/2025;
+  (d) perkara yang sudah dilimpahkan tetapi pemeriksaan
+  terdakwa belum dimulai memakai UU 20/2025. Pasal 362
+  mencabut UU 8/1981. Putusan MK 393/PUU-XXIV/2026
+  (23 November 2026) menolak pengujian Pasal 361 huruf c.
+  Pasal 361 murni peralihan hukum acara: ia tidak mengubah
+  ketentuan pencemaran materiil dan tidak memuat daftar
+  pasal yang disesuaikan. Perkara pencemaran pra-2026
+  ditentukan dua lapis — kualifikasi materiil oleh
+  Pasal 618 jo. Pasal 3 KUHP (*lex favor reo*), hukum acara
+  oleh Pasal 361; huruf b berarti perbuatan pra-2026 yang
+  belum disidik memakai acara baru, tetapi kualifikasi
+  materiilnya tetap tunduk *lex favor reo*. Pasal 361 tidak
+  memasok parameter "menguntungkan" materiil dan tidak
+  mengatur *tempus delicti* konten yang tetap terakses,
+  sehingga tidak menyelesaikan sisa kedua dan ketiga
+  dossier ini.
 - **SEMA 1/2026 tentang Pedoman Implementasi KUHP 2023 dan
   KUHAP 2025** (ditetapkan 2 Januari 2026, JDIH Mahkamah
   Agung) dan Surat Wakil Jaksa Agung/Jampidum B-5433/2025:
@@ -237,7 +266,20 @@ mempertahankan penomoran basi itu. Akibatnya:
   bertujuan: yang dicabut adalah ketentuan pencemaran
   penomoran lama. Tetapi kepastian hukum pidana menuntut
   daftar pencabutan yang dapat dibaca harfiah tanpa
-  rekonstruksi sejarah penomoran.
+  rekonstruksi sejarah penomoran. Lampiran I UU 1/2026
+  mengonfirmasi Pasal 45 ayat (8), (10), Pasal 45A ayat
+  (1), dan Pasal 45B sebagai ketentuan bertahan yang
+  dendanya disesuaikan, tetapi ketiadaan baris Pasal 45
+  ayat (3) tidak memilih antara dua pembacaan statusnya —
+  bila bertahan, dendanya jatuh ke Pasal VIII jo. Pasal II
+  ayat (5) huruf c UU 1/2026 (penjara maks. 10 tahun →
+  kategori VI); bila dicabut harfiah, tidak ada penyesuaian
+  — sehingga ambiguitas sisa pertama tidak tertutup
+  Lampiran I, padahal undang-undang yang sama mengubah
+  huruf r dan mencantumkan baris ITE lain; ketiadaan baris
+  Pasal 27A dan Pasal 45 ayat (4)–(7) konsisten dengan
+  *sunset* Pasal II UU 1/2024 (berakhir, bukan
+  disesuaikan).
 - Pasal 622 ayat (10) huruf b mengalihkan pengacuan
   "Pasal 27 ayat (3) dan Pasal 45 ayat (3)" kepada
   "Pasal 441" saja. Pasal 441 adalah norma pemberatan
@@ -328,6 +370,11 @@ status tersangka serta barang bukti.
    konstitusionalitasnya memerlukan kajian tersendiri.
    Dossier ini mencatatnya sebagai catatan pendamping
    (bagian 6), bukan bagian rumusan DIG-CELAH-08.
+5. *"Pasal 361 KUHAP menyelesaikan peralihan pencemaran."*
+   Ditolak: Pasal 361 hanya mengalokasikan hukum acara
+   lama/baru menurut tahap perkara; kualifikasi materiil
+   tetap Pasal 618 jo. Pasal 3 KUHP tanpa parameter dimensi
+   pencemaran.
 
 ## 4. Dampak dan kerugian
 
@@ -481,6 +528,15 @@ terbatas pada perkara peralihan yang jumlahnya menyusut
 seiring waktu, tetapi perbaikan redaksionalnya murah dan
 menutup risiko salah kualifikasi.
 
+Verifikasi 10 Desember 2026 menutup dua caveat (Pasal 361
+dan Lampiran I kini bertumpu teks primer lengkap), tetapi
+kekuatan bukti tetap 3: penentu skor sejak awal adalah
+kecilnya kemungkinan akibat terburuk — penafsiran
+bertujuan, pedoman SEMA 1/2026, dan tiadanya putusan 2026
+yang menerapkan pencabutan harfiah Pasal 45 ayat (3) —
+dan verifikasi ini tidak mengubah penilaian akibat itu;
+menaikkan ke 4 akan menghitung dua kali hal yang sama.
+
 Keputusan yang dicatat dossier ini: DIG-CELAH-08 naik
 dari kandidat menjadi **dossier selesai** dalam rumusan
 yang dipersempit (C2;C3, harmonisasi, kekuatan 3);
@@ -500,9 +556,18 @@ berikutnya adalah keputusan pengguna.
   Details/276648 ternyata menunjuk dokumen lain dan
   diperbaiki dalam ingest korpus dossier ini.
 - Pasal 361 UU 20/2025 (KUHAP) dan baris Lampiran I UU
-  1/2026 untuk UU ITE belum dibaca utuh dari salinan
-  resmi; keduanya ditandai belum terverifikasi utuh dan
-  tidak menjadi tumpuan kesimpulan utama.
+  1/2026 untuk UU ITE terverifikasi 10 Desember 2026 dari
+  sumber resmi: JDIH BPK UU 20/2025
+  (peraturan.bpk.go.id/Details/337302; bunyi Pasal 361
+  dibaca dari salinan PDF resmi yang sama, halaman 182,
+  BAB XXII Ketentuan Peralihan, dan huruf c cocok kata
+  demi kata dengan kutipan resmi MKRI atas perkara
+  393/PUU-XXIV/2026); JDIH BPK UU 1/2026
+  (peraturan.bpk.go.id/Details/337869) dan metadata JDIH
+  Setjen DPR RI (jdih.dpr.go.id/setjen/detail-dokumen/
+  tipe/uu/id/2012, lampiran 2026uu1.pdf), dengan bunyi
+  dibaca dari teks lengkap salinan Setneg (LN 2026 No. 1)
+  yang konsisten dengan kedua metadata resmi itu.
 - Putusan MK 105/2024, 115/2024, dan 78/2023 dibaca dari
   berita resmi MKRI dan ikhtisar putusan; Putusan MK
   50/PUU-XXIV/2026 dibaca dari teks putusannya (amar:
@@ -517,6 +582,8 @@ berikutnya adalah keputusan pengguna.
 
 - UU 1/2023: https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023
 - UU 1/2026: https://peraturan.bpk.go.id/Details/337869/uu-no-1-tahun-2026
+- UU 1/2026 (JDIH DPR RI): https://jdih.dpr.go.id/setjen/detail-dokumen/tipe/uu/id/2012
+- UU 20/2025: https://peraturan.bpk.go.id/Details/337302/uu-no-20-tahun-2025
 - UU 1/2024 (JDIH Komdigi): https://jdih.komdigi.go.id/produk_hukum/view/id/884/t/undangundang+nomor+1+tahun+2024
 - SEMA 1/2026 (JDIH MA): https://jdih.mahkamahagung.go.id/legal-product/sema-nomor-1-tahun-2026/detail
 - Berita MKRI Putusan 105/2024: https://www.mkri.id/berita/mk-mempertegas-pemaknaan-unsur-unsur-pencemaran-nama-baik-dalam-uu-ite--23133

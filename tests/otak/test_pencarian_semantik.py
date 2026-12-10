@@ -146,8 +146,63 @@ def uji_putaran4():
     return gagal
 
 
+def uji_putaran5():
+    """Pembeda keuangan/ketenagakerjaan (murni Python, tanpa embedding)."""
+    gagal = []
+    # Platform: penalti tanpa penanda platform, bebas dengan penanda.
+    if _penalti_pembeda("perjanjian kerja saya tidak pernah dibuat tertulis",
+                        "pekerja-platform-kemitraan") <= 0:
+        gagal.append("dokumen platform tanpa penalti pada kueri PKWT")
+    if _penalti_pembeda("akun ojol saya dibekukan tanpa penjelasan",
+                        "PERPRES-27-2026-16") != 0.0:
+        gagal.append("PERPRES-27-2026-16 kena penalti padahal penanda ada")
+    if _penalti_pembeda("kurir platform dipotong biaya aplikasi",
+                        "PERPRES-27-2026-12") != 0.0:
+        gagal.append("PERPRES-27-2026-12 kena penalti padahal penanda ada")
+    # SLIK: penalti pada kueri pengaduan umum, bebas pada kueri SLIK.
+    if _penalti_pembeda("laporan saya ke aplikasi pinjaman tidak dibalas",
+                        "POJK-18-2017-22-26") <= 0:
+        gagal.append("dokumen SLIK tanpa penalti pada kueri pengaduan umum")
+    if _penalti_pembeda("nama saya jelek di SLIK padahal sudah lunas",
+                        "POJK-18-2017-22-26") != 0.0:
+        gagal.append("dokumen SLIK kena penalti padahal penanda ada")
+    if _penalti_pembeda("catatan kredit lama saya masih jelek",
+                        "slik-data-disengketakan") != 0.0:
+        gagal.append("konsep SLIK kena penalti padahal penanda ada")
+    # Pencatatan PKWT melawan pencatatan alih daya.
+    if _penalti_pembeda("perjanjian alih daya tidak dicatatkan ke dinas",
+                        "UU-27-2026-87") <= 0:
+        gagal.append("UU-27-2026-87 tanpa penalti pada kueri alih daya")
+    if _penalti_pembeda("PKWT saya dicatatkan tiga hari sesudah tanda tangan",
+                        "UU-27-2026-87") != 0.0:
+        gagal.append("UU-27-2026-87 kena penalti padahal penanda ada")
+    # Alih daya rezim lama: penalti tanpa penanda khasnya.
+    if _penalti_pembeda("pekerjaan inti dialihdayakan ke perusahaan luar",
+                        "PP-35-2021-18-20") <= 0:
+        gagal.append("PP-35-2021-18-20 tanpa penalti pada kueri alih daya umum")
+    if _penalti_pembeda("penyerahan sebagian pekerjaan tanpa daftar tertutup",
+                        "PP-35-2021-18-20") != 0.0:
+        gagal.append("PP-35-2021-18-20 kena penalti padahal penanda ada")
+    # Hak konsumen umum melawan klausula baku.
+    if _penalti_pembeda("perusahaan berhak menaikkan biaya kapan saja",
+                        "UU-8-1999-4") <= 0:
+        gagal.append("UU-8-1999-4 tanpa penalti pada kueri klausula")
+    if _penalti_pembeda("hak konsumen atas keamanan barang dan jasa",
+                        "UU-8-1999-4") != 0.0:
+        gagal.append("UU-8-1999-4 kena penalti padahal penanda ada")
+    # Dokumen sasaran sendiri tidak pernah kena penalti pembeda baru.
+    for id_doc in ("POJK-22-2023-62-2", "POJK-22-2023-72-78",
+                   "UU-8-1999-18", "PERMENAKER-7-2026-5",
+                   "UU-27-2026-85"):
+        if _penalti_pembeda("kueri warga biasa tanpa penanda apa pun",
+                            id_doc) != 0.0:
+            gagal.append(f"{id_doc} kena penalti padahal dokumen sasaran")
+    return gagal
+
+
 def main():
-    gagal = uji_cakupan() + uji_putaran3() + uji_putaran4() + uji_kueri()
+    gagal = (uji_cakupan() + uji_putaran3() + uji_putaran4()
+             + uji_putaran5() + uji_kueri())
     if gagal:
         print("\n".join(f"GAGAL: {g}" for g in gagal))
         return 1

@@ -43,6 +43,24 @@ putusan/konsep, mengikuti pola tests/taksonomi/pencocok_semantik.py:
   di muka dan tidak terpenuhi (tiga teratas v4 sama 14/19),
   jadi MiniLM dipertahankan. Rincian di
   riset/holdout-pencarian-otak.md bagian Putaran 4.
+- Putaran 5: pembeda diperluas ke klaster keuangan dan
+  ketenagakerjaan tempat kegagalan v4 berpindah — dokumen
+  platform (kemitraan, Pasal 102/103, Perpres 27/2026),
+  dokumen SLIK, pencatatan PKWT (Pasal 87), alih daya rezim
+  lama (PP 35/2021 Pasal 18-20), dan hak konsumen umum
+  (UU 8/1999 Pasal 4) menerima penalti 0,08 bila kueri tidak
+  memuat penanda khas klaster itu, dengan pencocokan penanda
+  berjarak kata yang sama seperti putaran 4; frasa_kunci
+  bahasa warga diperkaya pada sembilan pasal sasaran
+  penagihan, pengaduan, klausula baku, pencatatan alih daya,
+  PKWT tidak tertulis, batas alih daya, dan durasi PKWT.
+  Penyetelan hanya memakai korpus penyesuaian v1+v2+v3+v4:
+  tepat-1 44/70 dan tiga teratas 68/70 melawan baseline kode
+  putaran 4 sebesar 33/70 dan 55/70 (luar korpus sama 19/20),
+  memenuhi kriteria adopsi yang dibekukan sebelum pengukuran.
+  Pada hold-out v5 beku: tepat-1 14/19, tiga teratas 19/19,
+  luar korpus 5/6 (baseline 10/19, 13/19, 5/6). Rincian di
+  riset/holdout-pencarian-otak.md bagian Putaran 5.
 
 Model bawaan: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 (ONNX melalui fastembed). Model diunduh sekali lalu berjalan lokal.
@@ -185,11 +203,18 @@ def _frasa_cocok(token_frasa, token_kueri, df_token=None):
                for i in range(len(token_kueri) - n + 1))
 
 
-# Pembeda klaster waris (putaran 3). Tiga klaster KHI yang rawan
-# tertukar menerima penalti bila kueri tidak memuat penanda khas
-# klaster itu, supaya kueri waris berunsur anak/perempuan yang
-# bukan soal anak luar kawin tidak ditarik KHI-186. Penanda
-# disetel hanya pada korpus penyesuaian v1/v2 dan kueri kurasi.
+# Pembeda klaster (putaran 3, diperluas putaran 5). Klaster
+# dokumen yang rawan tertukar menerima penalti bila kueri tidak
+# memuat penanda khas klaster itu: tiga klaster KHI putaran 3
+# (supaya kueri waris berunsur anak/perempuan yang bukan soal
+# anak luar kawin tidak ditarik KHI-186) dan lima klaster
+# keuangan/ketenagakerjaan putaran 5 — platform, SLIK,
+# pencatatan PKWT, alih daya rezim lama, dan hak konsumen
+# umum — yang pada korpus penyesuaian v1-v4 terbukti menarik
+# kueri penagihan, pengaduan, klausula baku, pencatatan alih
+# daya, dan PKWT tidak tertulis. Penanda disetel hanya pada
+# korpus penyesuaian dan kueri kurasi; hold-out v5 hanya
+# diukur.
 PENALTI_PEMBEDA = 0.08
 JARAK_PENANDA = 2
 KLASTER_PEMBEDA = (
@@ -204,6 +229,26 @@ KLASTER_PEMBEDA = (
     ({"KHI-209-1", "wasiat-wajibah-209"},
      ("anak angkat", "mengangkat anak", "wasiat wajibah",
       "orang tua angkat", "diangkat anak")),
+    ({"pekerja-platform-kemitraan", "UU-27-2026-102-2-4",
+      "UU-27-2026-103-1", "PERPRES-27-2026-16",
+      "PERPRES-27-2026-12"},
+     ("platform", "ojol", "ojek", "kurir", "pengemudi", "driver",
+      "mitra", "kemitraan", "algoritma", "suspend",
+      "akun dibekukan", "akun dinonaktifkan")),
+    ({"POJK-18-2017-22-26", "POJK-18-2017-18",
+      "slik-data-disengketakan"},
+     ("slik", "catatan kredit", "riwayat kredit",
+      "informasi debitur", "skor kredit", "laporan debitur",
+      "kredit macet", "blacklist", "nama bersih")),
+    ({"UU-27-2026-87"},
+     ("pkwt", "jangka waktu", "waktu tertentu", "tiga hari",
+      "3 hari")),
+    ({"PP-35-2021-18-20"},
+     ("daftar tertutup", "penyerahan sebagian",
+      "sebagian pekerjaan")),
+    ({"UU-8-1999-4"},
+     ("hak konsumen", "keamanan", "keselamatan", "kenyamanan",
+      "advokasi", "penyelesaian sengketa", "barang dan jasa")),
 )
 
 
@@ -247,7 +292,7 @@ def _penanda_cocok(penanda, token_kueri, jarak_maks=JARAK_PENANDA):
 
 
 def _penalti_pembeda(kueri, id_dokumen):
-    """Penalti skor akhir untuk klaster waris tanpa penanda khas."""
+    """Penalti skor akhir untuk klaster pembeda tanpa penanda khas."""
     token_kueri = _token_frasa(kueri)
     for klaster, penanda in KLASTER_PEMBEDA:
         if id_dokumen in klaster and not any(

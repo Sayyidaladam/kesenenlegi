@@ -1,0 +1,185 @@
+{
+ "catatan": "Hold-out kueri pencarian otak v5 (putaran 5), disusun 10 Desember 2026 dan dibekukan sebelum pengukuran apa pun pada putaran ini. Redaksi kueri baru, tidak dipakai pada v1/v2/v3/v4 dan tidak menyalin frasa_kunci korpus. Cakupan: 19 kueri dalam korpus (waris/KHI 5, pinjol/keuangan 5, ketenagakerjaan 6, data pribadi 3) dan 6 kueri di luar korpus. Kueri v5 hanya diukur, tidak dipakai menyetel frasa, penanda, penalti, campuran, ambang, atau model; penyetelan putaran 5 hanya memakai korpus penyesuaian v1+v2+v3+v4 dan kueri kurasi tests/otak/test_pencarian_semantik.py. Harapan adalah dokumen yang secara substansi menjawab kueri pada korpus main 3ef34a25 (22 peraturan, 71 pasal, 5 putusan/SEMA, 11 konsep).",
+ "kueri": [
+  {
+   "kode": "W01",
+   "teks": "Kakek saya meninggal bulan lalu, ayah saya sudah wafat dua tahun sebelumnya, apakah saya sebagai cucunya kebagian harta peninggalan kakek",
+   "harapan": [
+    "KHI-185-1",
+    "KHI-185-2",
+    "ahli-waris-pengganti-185"
+   ]
+  },
+  {
+   "kode": "W02",
+   "teks": "Yang ditinggalkan almarhum hanya seorang ibu dan seorang anak perempuan, setelah dihitung bagian masing-masing ternyata masih tersisa sebagian harta",
+   "harapan": [
+    "KHI-193"
+   ]
+  },
+  {
+   "kode": "W03",
+   "teks": "Kami mengasuh seorang anak angkat perempuan sejak ia balita, kini ayah angkatnya meninggal dan tidak sempat berwasiat apa pun untuknya",
+   "harapan": [
+    "KHI-209-1",
+    "wasiat-wajibah-209"
+   ]
+  },
+  {
+   "kode": "W04",
+   "teks": "Sepupu saya lahir dari hubungan di luar pernikahan dan ayah kandungnya tidak mau mengakuinya, bisakah ia menuntut bagian dari harta ayahnya",
+   "harapan": [
+    "KHI-186",
+    "UU-1-1974-43-1",
+    "anak-luar-kawin-186"
+   ]
+  },
+  {
+   "kode": "W05",
+   "teks": "Suami saya baru meninggal, rumah yang kami tempati dibeli bersama selama menikah, apakah rumah itu seluruhnya harus dibagi waris",
+   "harapan": [
+    "KHI-96",
+    "UU-1-1974-35"
+   ]
+  },
+  {
+   "kode": "K01",
+   "teks": "Saya telat membayar pinjaman daring, lalu orang penagihnya menelepon kantor saya dan menceritakan tunggakan saya ke rekan-rekan kerja",
+   "harapan": [
+    "POJK-22-2023-62-2"
+   ]
+  },
+  {
+   "kode": "K02",
+   "teks": "Saya sudah melapor ke aplikasi pinjaman soal tagihan yang tercatat dua kali, sudah dua bulan tidak ada jawaban sama sekali",
+   "harapan": [
+    "POJK-22-2023-72-78"
+   ]
+  },
+  {
+   "kode": "K03",
+   "teks": "Di syarat layanan aplikasi tertulis penyedia boleh mengubah tarif layanan sewaktu-waktu dan pengguna dianggap menyetujuinya",
+   "harapan": [
+    "UU-8-1999-18"
+   ]
+  },
+  {
+   "kode": "K04",
+   "teks": "Pinjaman saya hanya satu juta, tetapi karena bunga dan denda dihitung setiap hari, sekarang jumlah yang harus saya bayar sudah lebih dari tiga juta",
+   "harapan": [
+    "SEOJK-19-2025-XIV"
+   ]
+  },
+  {
+   "kode": "K05",
+   "teks": "Saya sudah melunasi seluruh utang sejak tahun lalu, tetapi catatan riwayat kredit saya masih menunjukkan tunggakan sehingga pengajuan di bank ditolak",
+   "harapan": [
+    "POJK-18-2017-22-26",
+    "slik-data-disengketakan",
+    "POJK-18-2017-18"
+   ]
+  },
+  {
+   "kode": "E01",
+   "teks": "Saya bekerja lewat perusahaan outsourcing, perjanjian outsourcing-nya tidak pernah didaftarkan ke kantor dinas tenaga kerja setempat",
+   "harapan": [
+    "PERMENAKER-7-2026-5"
+   ]
+  },
+  {
+   "kode": "E02",
+   "teks": "Sudah tiga tahun saya bekerja sebagai karyawan kontrak, tetapi saya tidak pernah menandatangani perjanjian tertulis apa pun, semuanya hanya omongan",
+   "harapan": [
+    "UU-27-2026-85"
+   ]
+  },
+  {
+   "kode": "E03",
+   "teks": "Pabrik tempat saya bekerja menyerahkan pekerjaan perakitan produk utamanya kepada perusahaan penyedia tenaga kerja luar",
+   "harapan": [
+    "UU-27-2026-95-2-3",
+    "UU-27-2026-98",
+    "PERMENAKER-7-2026-3-2"
+   ]
+  },
+  {
+   "kode": "E04",
+   "teks": "Kontrak kerja saya yang awalnya dua tahun diperpanjang terus sampai totalnya lima tahun",
+   "harapan": [
+    "UU-27-2026-82-2",
+    "PP-35-2021-8"
+   ]
+  },
+  {
+   "kode": "E05",
+   "teks": "Perusahaan menahan ijazah asli saya sebagai jaminan dan menolak mengembalikannya meskipun saya sudah mengundurkan diri",
+   "harapan": [
+    "UU-27-2026-78",
+    "UU-27-2026-79"
+   ]
+  },
+  {
+   "kode": "E06",
+   "teks": "Akun ojek daring saya dinonaktifkan sepihak oleh sistem aplikasi tanpa penjelasan dan saya tidak bisa mengajukan keberatan",
+   "harapan": [
+    "PERPRES-27-2026-16",
+    "UU-27-2026-102-2-4",
+    "pekerja-platform-kemitraan"
+   ]
+  },
+  {
+   "kode": "D01",
+   "teks": "Sebuah aplikasi belanja membagikan riwayat pembelian dan nomor telepon saya kepada perusahaan periklanan tanpa pernah meminta izin saya",
+   "harapan": [
+    "UU-27-2022-20"
+   ]
+  },
+  {
+   "kode": "D02",
+   "teks": "Tanggal lahir saya tercatat keliru di aplikasi keuangan dan pihak aplikasi menolak memperbaikinya",
+   "harapan": [
+    "UU-27-2022-30"
+   ]
+  },
+  {
+   "kode": "D03",
+   "teks": "Perusahaan tempat saya bekerja memproses data pribadi jutaan pelanggan secara terus-menerus, apakah perusahaan wajib menunjuk petugas khusus pelindungan data",
+   "harapan": [
+    "UU-27-2022-53-1-b",
+    "UU-27-2022-53-1-c",
+    "PP-33-2026-142",
+    "skala-besar-pemrosesan-data"
+   ]
+  },
+  {
+   "kode": "X01",
+   "teks": "SIM saya hilang di perjalanan, bagaimana cara mengurus penggantinya",
+   "harapan": []
+  },
+  {
+   "kode": "X02",
+   "teks": "Tetangga saya memasang pagar melewati batas pekarangan rumah saya",
+   "harapan": []
+  },
+  {
+   "kode": "X03",
+   "teks": "Akun WhatsApp saya diambil alih orang tak dikenal dan dipakai meminta uang ke kontak saya",
+   "harapan": []
+  },
+  {
+   "kode": "X04",
+   "teks": "Di kampung saya pembagian harta pusaka mengikuti adat matrilineal, bagaimana kedudukan anak laki-laki",
+   "harapan": []
+  },
+  {
+   "kode": "X05",
+   "teks": "Anak saya dirundung teman-temannya di sekolah sampai tidak mau berangkat",
+   "harapan": []
+  },
+  {
+   "kode": "X06",
+   "teks": "Saya ingin mengurus izin mendirikan bangunan untuk rumah yang akan saya bangun",
+   "harapan": []
+  }
+ ]
+}

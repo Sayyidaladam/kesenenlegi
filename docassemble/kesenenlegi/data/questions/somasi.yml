@@ -1,0 +1,441 @@
+---
+metadata:
+  title: Somasi (Surat Peringatan)
+  short title: Somasi
+  description: >-
+    Wawancara terpandu berbahasa Indonesia untuk menyusun draf somasi
+    (surat peringatan) atas wanprestasi atau perbuatan melawan hukum,
+    dengan pengirim perorangan atau badan hukum. Bagian dari Lab Legal
+    Tech — https://github.com/Sayyidaladam/kesenenlegi
+  authors:
+    - name: Ahmad Sayyid Al Adam
+  revision_date: 2026-12-10
+  version: "0.1"
+---
+objects:
+  - pengirim: Individual
+  - penerima: Individual
+---
+mandatory: True
+question: Somasi (Surat Peringatan)
+subquestion: |
+  Wawancara ini menyusun draf **somasi (surat peringatan)**: surat resmi
+  yang menyatakan adanya wanprestasi atau perbuatan yang merugikan,
+  merinci tuntutan pemenuhannya, dan memberi tenggat sebelum langkah
+  hukum berikutnya ditempuh.
+
+  Pengirim dapat berupa perorangan atau badan hukum. Hasil akhir berupa
+  ringkasan dan draf somasi yang siap ditinjau advokat sebelum dikirim.
+
+  Wawancara ini adalah **alat bantu penyusunan draf, bukan nasihat hukum**, dan berstatus **belum diuji di server** Docassemble. Draf yang
+  dihasilkan **wajib ditinjau advokat sebelum dikirim** — periksa kembali
+  dasar hubungan hukum, bukti, dan kewajaran tuntutan Anda.
+
+  Data yang Anda isi hanya tersimpan pada sesi ini.
+buttons:
+  - Mulai: continue
+---
+question: Jenis pengirim somasi
+fields:
+  - Pengirim somasi adalah: jenis_pengirim
+    datatype: radio
+    choices:
+      - Perorangan
+      - Badan hukum
+---
+question: Data pengirim (perorangan)
+fields:
+  - Nama lengkap: pengirim.name.full
+    datatype: text
+  - NIK (opsional): pengirim.nik
+    datatype: text
+    required: False
+    help: |
+      NIK membantu identifikasi pengirim. Kosongkan bila Anda tidak ingin
+      mencantumkannya pada draf.
+  - Tempat, tanggal lahir: pengirim.tempat_tanggal_lahir
+    datatype: text
+  - Pekerjaan: pengirim.pekerjaan
+    datatype: text
+  - Alamat domisili: pengirim.address.address
+    datatype: text
+  - Nomor HP / WhatsApp untuk balasan (opsional): pengirim.no_hp
+    datatype: text
+    required: False
+    help: |
+      Nomor yang dapat dihubungi penerima untuk menanggapi somasi ini.
+---
+question: Data pengirim (badan hukum)
+fields:
+  - Nama badan hukum: nama_badan_hukum
+    datatype: text
+    help: |
+      Contoh: PT Sinar Contoh Sejahtera.
+  - Bentuk badan hukum: bentuk_badan_hukum
+    datatype: radio
+    choices:
+      - Perseroan Terbatas (PT)
+      - Commanditaire Vennootschap (CV)
+      - Firma
+      - Yayasan
+      - Koperasi
+      - Lainnya
+  - Alamat kantor: alamat_badan_hukum
+    datatype: text
+  - NPWP badan hukum (opsional): npwp_badan_hukum
+    datatype: text
+    required: False
+  - Nama perwakilan yang menandatangani: perwakilan_nama
+    datatype: text
+  - Jabatan perwakilan: perwakilan_jabatan
+    datatype: text
+    help: |
+      Contoh: Direktur Utama, Direktur, Ketua Pengurus, atau jabatan lain
+      yang berwenang mewakili badan hukum menurut anggaran dasar.
+  - Dasar kewenangan perwakilan: dasar_kewenangan
+    input type: area
+    help: |
+      Sebutkan akta dan pengesahan yang menjadi dasar kewenangan,
+      misalnya: Akta Pendirian No. 12 tanggal 3 Maret 2020 di hadapan
+      Notaris X, S.H., disahkan dengan Keputusan Menteri Hukum dan HAM
+      No. AHU-... .
+  - Kontak untuk balasan (opsional): kontak_badan_hukum
+    datatype: text
+    required: False
+    help: |
+      Nomor telepon, WhatsApp, atau email yang dapat dihubungi penerima
+      untuk menanggapi somasi ini.
+---
+code: |
+  if jenis_pengirim == "Badan hukum":
+      pengirim_baris = [
+          f"**Nama badan hukum:** {nama_badan_hukum}",
+          f"**Bentuk:** {bentuk_badan_hukum}",
+          f"**Alamat kantor:** {alamat_badan_hukum}",
+      ]
+      if defined("npwp_badan_hukum") and npwp_badan_hukum:
+          pengirim_baris.append(f"**NPWP:** {npwp_badan_hukum}")
+      pengirim_baris.append(f"**Diwakili oleh:** {perwakilan_nama}, selaku {perwakilan_jabatan}")
+      pengirim_baris.append(f"**Dasar kewenangan:** {dasar_kewenangan}")
+      pengirim_blok = "\n\n".join(pengirim_baris)
+      pengirim_ringkas = f"{nama_badan_hukum} (diwakili {perwakilan_nama}, {perwakilan_jabatan})"
+      pengirim_ttd = f"{nama_badan_hukum}\n\n(materai Rp10.000 dan stempel perusahaan)\n\n**{perwakilan_nama}**\n{perwakilan_jabatan}"
+      kontak_teks = kontak_badan_hukum if defined("kontak_badan_hukum") and kontak_badan_hukum else alamat_badan_hukum
+  else:
+      pengirim_baris = [
+          f"**Nama:** {pengirim.name.full}",
+      ]
+      if defined("pengirim.nik") and pengirim.nik:
+          pengirim_baris.append(f"**NIK:** {pengirim.nik}")
+      pengirim_baris.append(f"**Tempat, tanggal lahir:** {pengirim.tempat_tanggal_lahir}")
+      pengirim_baris.append(f"**Pekerjaan:** {pengirim.pekerjaan}")
+      pengirim_baris.append(f"**Alamat:** {pengirim.address.address}")
+      pengirim_blok = "\n\n".join(pengirim_baris)
+      pengirim_ringkas = pengirim.name.full
+      pengirim_ttd = f"(materai Rp10.000)\n\n**{pengirim.name.full}**"
+      kontak_teks = pengirim.no_hp if defined("pengirim.no_hp") and pengirim.no_hp else pengirim.address.address
+---
+question: Data penerima somasi
+fields:
+  - Penerima somasi adalah: jenis_penerima
+    datatype: radio
+    choices:
+      - Perorangan
+      - Badan hukum
+  - Nama penerima: penerima.name.full
+    datatype: text
+    help: |
+      Nama lengkap penerima perorangan, atau nama badan hukum penerima.
+  - Jabatan / perwakilan penerima (opsional): penerima_jabatan
+    datatype: text
+    required: False
+    help: |
+      Bila penerima adalah badan hukum, sebutkan jabatan yang dituju,
+      misalnya: Direktur PT Contoh, atau u.p. Bagian Penagihan.
+  - Alamat penerima: penerima.address.address
+    datatype: text
+    help: |
+      Alamat tujuan pengiriman somasi. Pastikan alamat ini benar —
+      somasi yang tidak sampai ke alamat penerima melemahkan langkah
+      hukum berikutnya.
+---
+code: |
+  penerima_baris = [f"**{penerima.name.full}**"]
+  if defined("penerima_jabatan") and penerima_jabatan:
+      penerima_baris.append(penerima_jabatan)
+  penerima_baris.append(f"di {penerima.address.address}")
+  penerima_blok = "\n\n".join(penerima_baris)
+  penerima_ringkas = penerima.name.full
+  if defined("penerima_jabatan") and penerima_jabatan:
+      penerima_ringkas = f"{penerima.name.full} ({penerima_jabatan})"
+---
+question: Dasar hubungan hukum
+fields:
+  - Dasar hubungan hukum dengan penerima: dasar_hubungan
+    datatype: radio
+    choices:
+      - Perjanjian tertulis
+      - Utang piutang
+      - Perbuatan melawan hukum
+      - Lainnya
+  - Rincian dasar hubungan hukum: rincian_dasar
+    input type: area
+    help: |
+      Sebutkan dasarnya secara konkret: nomor dan tanggal perjanjian,
+      tanggal dan bukti penyerahan utang, atau perbuatan yang menjadi
+      dasar tuntutan — beserta pasal atau klausula yang dilanggar bila
+      ada. Contoh: Perjanjian Jual Beli No. 04/PJB/2026 tanggal
+      2 Februari 2026, Pasal 5 tentang kewajiban pembayaran.
+---
+question: Uraian wanprestasi atau perbuatan
+fields:
+  - Uraian wanprestasi / perbuatan yang disomasikan: uraian_wanprestasi
+    input type: area
+    help: |
+      Ceritakan secara berurutan: kewajiban apa yang tidak dipenuhi atau
+      perbuatan apa yang dilakukan, sejak kapan, dan kerugian atau akibat
+      yang Anda alami. Tulis fakta yang dapat Anda buktikan.
+  - Upaya yang sudah ditempuh (opsional): upaya_sebelumnya
+    input type: area
+    required: False
+    help: |
+      Misalnya teguran lisan, pesan WhatsApp, atau musyawarah yang sudah
+      dilakukan beserta hasilnya. Kosongkan bila somasi ini adalah upaya
+      pertama.
+  - Bukti pendukung yang dimiliki (opsional): bukti_pendukung
+    input type: area
+    required: False
+    help: |
+      Sebutkan bukti yang Anda pegang, misalnya: perjanjian tertulis,
+      bukti transfer, kuitansi, tangkapan layar percakapan, atau saksi.
+      Bukti tidak diunggah di sini — cukup disebutkan pada draf.
+---
+question: Rincian tuntutan
+fields:
+  - Tuntutan pokok (Rp, bila berupa uang): tuntutan_pokok
+    datatype: integer
+    required: False
+    help: |
+      Jumlah pokok yang dituntut dalam rupiah, tanpa titik pemisah.
+      Contoh: 25000000. Kosongkan bila tuntutan Anda bukan berupa uang.
+  - Bunga / denda (bila ada): bunga_denda
+    datatype: text
+    required: False
+    help: |
+      Sebutkan bunga atau denda yang dituntut beserta dasarnya, misalnya:
+      bunga 1% per bulan sejak 1 Maret 2026 sesuai Pasal 7 perjanjian.
+      Kosongkan bila tidak ada.
+  - Tindakan yang diminta dari penerima: tindakan_diminta
+    input type: area
+    help: |
+      Tuliskan tindakan konkret yang Anda minta, misalnya: membayar
+      lunas pokok dan bunga, menyerahkan barang, mengembalikan dokumen,
+      atau menghentikan perbuatan tertentu. Tuntutan ini wajib diisi —
+      draf somasi tidak dapat disusun tanpa tuntutan yang jelas.
+validation code: |
+  if not tindakan_diminta or not tindakan_diminta.strip():
+      validation_error("Tindakan yang diminta wajib diisi — draf somasi tidak dapat disusun tanpa tuntutan yang jelas.")
+  if defined("tuntutan_pokok") and tuntutan_pokok is not None and tuntutan_pokok < 0:
+      validation_error("Tuntutan pokok tidak boleh negatif.")
+---
+question: Tenggat pemenuhan
+fields:
+  - Tenggat dinyatakan sebagai: cara_tenggat
+    datatype: radio
+    choices:
+      - Jumlah hari sejak surat diterima
+      - Tanggal tertentu
+---
+question: Tenggat dalam hari
+fields:
+  - Pemenuhan dituntut paling lambat (hari sejak surat diterima): tenggat_hari
+    datatype: integer
+validation code: |
+  if tenggat_hari is None or tenggat_hari < 1:
+      validation_error("Isi tenggat minimal 1 hari sejak surat diterima.")
+---
+question: Tanggal tenggat pemenuhan
+fields:
+  - Pemenuhan dituntut paling lambat pada tanggal: tenggat_tanggal
+    datatype: date
+---
+question: Akibat hukum bila tenggat terlewati
+fields:
+  - Bila tenggat terlewati tanpa pemenuhan, pengirim akan: akibat_hukum
+    datatype: radio
+    choices:
+      - Menempuh jalur hukum perdata (gugatan ke pengadilan)
+      - Mengajukan penyelesaian sengketa (mediasi / lembaga penyelesaian sengketa)
+      - Melaporkan kepada instansi berwenang
+      - Lainnya (uraikan di bawah)
+    help: |
+      Nyatakan akibat hukum secara wajar dan sesuai hukum. Somasi adalah
+      peringatan resmi sebelum langkah hukum — bukan ancaman kekerasan
+      atau tindakan main hakim sendiri.
+  - Uraian akibat hukum lain (bila memilih Lainnya): akibat_lain
+    input type: area
+    required: False
+validation code: |
+  if akibat_hukum == "Lainnya (uraikan di bawah)" and (not defined("akibat_lain") or not akibat_lain or not akibat_lain.strip()):
+      validation_error("Uraikan akibat hukum yang akan dinyatakan, atau pilih pilihan lain.")
+---
+question: Kota dan tanggal surat
+fields:
+  - Kota tempat surat dibuat: kota_surat
+    datatype: text
+  - Tanggal surat: tanggal_surat
+    datatype: date
+  - Nomor surat (opsional): nomor_surat
+    datatype: text
+    required: False
+    help: |
+      Nomor registrasi surat bila Anda memakainya, misalnya:
+      001/SOM/XII/2026. Kosongkan bila belum ada.
+---
+code: |
+  def _rp(n):
+      return "Rp" + f"{int(n):,}".replace(",", ".")
+
+  if dasar_hubungan == "Perjanjian tertulis":
+      dasar_teks = "perjanjian tertulis antara Pengirim dan Penerima"
+  elif dasar_hubungan == "Utang piutang":
+      dasar_teks = "hubungan utang piutang antara Pengirim dan Penerima"
+  elif dasar_hubungan == "Perbuatan melawan hukum":
+      dasar_teks = "perbuatan melawan hukum yang dilakukan Penerima terhadap Pengirim"
+  else:
+      dasar_teks = "hubungan hukum antara Pengirim dan Penerima sebagaimana dirinci di bawah ini"
+
+  if defined("upaya_sebelumnya") and upaya_sebelumnya and upaya_sebelumnya.strip():
+      upaya_teks = f"Sebelum surat ini, Pengirim telah menempuh upaya berikut: {upaya_sebelumnya.strip()} Namun sampai surat ini dibuat, kewajiban tersebut belum juga dipenuhi."
+  else:
+      upaya_teks = "Surat ini merupakan peringatan resmi Pengirim agar kewajiban tersebut segera dipenuhi."
+
+  if defined("bukti_pendukung") and bukti_pendukung and bukti_pendukung.strip():
+      bukti_teks = f"Pengirim memegang bukti pendukung antara lain: {bukti_pendukung.strip()}"
+  else:
+      bukti_teks = "Pengirim akan melampirkan bukti pendukung yang relevan pada langkah hukum berikutnya bila diperlukan."
+
+  tuntutan_baris = []
+  if defined("tuntutan_pokok") and tuntutan_pokok:
+      tuntutan_baris.append(f"- Membayar tuntutan pokok sebesar {_rp(tuntutan_pokok)}.")
+  if defined("bunga_denda") and bunga_denda and bunga_denda.strip():
+      tuntutan_baris.append(f"- Membayar bunga/denda: {bunga_denda.strip()}")
+  tuntutan_baris.append(f"- {tindakan_diminta.strip()}")
+  tuntutan_blok = "\n".join(tuntutan_baris)
+  tuntutan_ringkas = tindakan_diminta.strip()
+  if defined("tuntutan_pokok") and tuntutan_pokok:
+      tuntutan_ringkas = f"pokok {_rp(tuntutan_pokok)}; " + tuntutan_ringkas
+
+  if cara_tenggat == "Tanggal tertentu":
+      tenggat_teks = f"paling lambat pada tanggal {format_date(tenggat_tanggal)}"
+  else:
+      tenggat_teks = f"paling lambat {tenggat_hari} hari sejak surat ini diterima"
+
+  if akibat_hukum == "Menempuh jalur hukum perdata (gugatan ke pengadilan)":
+      akibat_teks = "menempuh jalur hukum perdata, termasuk mengajukan gugatan ke pengadilan yang berwenang, dengan segala akibat hukum dan biaya yang timbul menjadi tanggungan Penerima sesuai ketentuan peraturan perundang-undangan"
+  elif akibat_hukum == "Mengajukan penyelesaian sengketa (mediasi / lembaga penyelesaian sengketa)":
+      akibat_teks = "mengajukan penyelesaian sengketa melalui mediasi atau lembaga penyelesaian sengketa yang berwenang"
+  elif akibat_hukum == "Melaporkan kepada instansi berwenang":
+      akibat_teks = "melaporkan hal ini kepada instansi yang berwenang sesuai ketentuan peraturan perundang-undangan"
+  else:
+      akibat_teks = akibat_lain.strip()
+
+  tanggal_teks = format_date(tanggal_surat)
+  nomor_teks = nomor_surat.strip() if defined("nomor_surat") and nomor_surat and nomor_surat.strip() else "___/SOM/___"
+---
+attachment:
+  name: draf_somasi
+  filename: draf-somasi
+  format: pdf
+  content: |
+    # SOMASI / SURAT PERINGATAN
+
+    ${ kota_surat }, ${ tanggal_teks }
+
+    Nomor: ${ nomor_teks }
+
+    Perihal: Somasi / Surat Peringatan atas Wanprestasi
+
+    Kepada Yth.
+
+    ${ penerima_blok }
+
+    Dengan hormat,
+
+    Yang bertanda tangan di bawah ini:
+
+    ${ pengirim_blok }
+
+    (selanjutnya disebut **Pengirim**)
+
+    Melalui surat ini Pengirim menyampaikan somasi (peringatan resmi)
+    kepada Penerima sehubungan dengan ${ dasar_teks }, dengan rincian
+    sebagai berikut:
+
+    **Dasar hubungan hukum:** ${ rincian_dasar }
+
+    **Uraian wanprestasi / perbuatan:** ${ uraian_wanprestasi }
+
+    ${ upaya_teks }
+
+    ${ bukti_teks }
+
+    Berdasarkan hal-hal tersebut, Pengirim meminta Penerima untuk
+    memenuhi tuntutan berikut:
+
+    ${ tuntutan_blok }
+
+    Pemenuhan tuntutan tersebut kami minta ${ tenggat_teks }. Pengirim
+    membuka kesempatan penyelesaian secara baik-baik — Penerima dapat
+    menghubungi Pengirim melalui ${ kontak_teks } sebelum tenggat
+    berakhir.
+
+    Apabila sampai tenggat tersebut tuntutan di atas tidak dipenuhi,
+    Pengirim akan ${ akibat_teks }.
+
+    Demikian somasi ini disampaikan agar menjadi perhatian dan
+    ditindaklanjuti sebagaimana mestinya.
+
+    ---
+
+    *Catatan: surat ini adalah draf hasil wawancara terpandu Lab Legal
+    Tech (Kesenen Legi), alat bantu penyusunan draf — bukan nasihat hukum. Wawancara penyusunnya belum diuji di server. Draf ini wajib
+    ditinjau advokat sebelum dikirim; periksa kembali identitas para
+    pihak, dasar hubungan hukum, bukti, dan kewajaran tuntutan.*
+
+    Hormat kami,
+
+    Pengirim,
+
+    ${ pengirim_ttd }
+---
+mandatory: True
+question: Ringkasan somasi Anda
+subquestion: |
+  **Pengirim:** ${ pengirim_ringkas }
+
+  **Penerima:** ${ penerima_ringkas }
+
+  **Dasar hubungan hukum:** ${ dasar_hubungan } — ${ rincian_dasar }
+
+  **Tuntutan:** ${ tuntutan_ringkas }
+
+  **Tenggat pemenuhan:** ${ tenggat_teks }
+
+  **Akibat hukum yang dinyatakan:** ${ akibat_teks }
+
+  **Surat dibuat di:** ${ kota_surat }, ${ tanggal_teks } (Nomor: ${ nomor_teks })
+
+  Draf somasi terlampir pada halaman ini (tombol unduh di bawah).
+  Periksa kembali nama para pihak, rincian tuntutan, dan tenggatnya.
+  Draf ini adalah alat bantu penyusunan draf, **bukan nasihat hukum**,
+  dan **wajib ditinjau advokat sebelum dikirim**. Wawancara ini
+  **belum diuji di server** Docassemble.
+
+  Kirim somasi dengan cara yang dapat dibuktikan penerimaannya
+  (misalnya pos tercatat atau kurir dengan tanda terima), dan simpan
+  bukti pengiriman serta salinan suratnya.
+attachment:
+  - draf_somasi
+buttons:
+  - Selesai: exit

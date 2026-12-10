@@ -90,6 +90,8 @@ def main():
             say_pr=h.get("saudara_perempuan_seayah", 0),
             paman_kandung=h.get("paman_kandung", 0),
             paman_seayah=h.get("paman_seayah", 0),
+            anak_paman_kandung=h.get("anak_paman_kandung", 0),
+            anak_paman_seayah=h.get("anak_paman_seayah", 0),
             munasakhah_lk=h.get("munasakhah_anak_laki", 0),
             munasakhah_pr=h.get("munasakhah_anak_perempuan", 0),
         )

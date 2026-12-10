@@ -3,9 +3,9 @@
 Dokumen ini adalah spesifikasi kaidah untuk modul kalkulator waris farā'iḍ Lab Legal Tech (repo kesenenlegi). Implementasi referensinya ada di
 [`tests/faraid/faraid_reference.py`](../../tests/faraid/faraid_reference.py) dan
 kasus ujinya di [`tests/faraid/kasus-uji.json`](../../tests/faraid/kasus-uji.json)
-(83 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, 28 mode KHI, 6 kasus radd,
-9 kasus saudara seayah, dan 6 kasus paman — semuanya lulus terhadap implementasi
-referensi dan wawancara).
+(103 kasus — 22 mode Abu Hanifah, 12 mode muqasamah Syafi'i, 28 mode KHI, 6 kasus radd,
+9 kasus saudara seayah, 6 kasus paman, dan 20 kasus anak paman — semuanya lulus
+terhadap implementasi referensi dan wawancara).
 
 > Status: draf spesifikasi. Hasil kalkulator adalah alat bantu hitung, bukan
 > nasihat hukum dan bukan fatwa. Pembagian nyata tetap memerlukan verifikasi
@@ -44,10 +44,13 @@ pertama ditampilkan sebagai pengingat, bukan dihitung otomatis pada v0.1.
 | Saudara seibu | `saudara_seibu` | jumlah, laki-laki dan perempuan sama |
 | Paman kandung | `paman_kandung` | jumlah, saudara laki-laki kandung ayah |
 | Paman seayah | `paman_seayah` | jumlah, saudara laki-laki seayah ayah |
+| Anak laki-laki paman kandung | `anak_paman_kandung` | jumlah, anak laki-laki paman kandung |
+| Anak laki-laki paman seayah | `anak_paman_seayah` | jumlah, anak laki-laki paman seayah |
 
 Di luar cakupan: cucu laki-laki dan perempuan sebagai ahli waris
 langsung (di luar jalur ahli waris pengganti KHI), anak saudara di
-luar jalur SEMA 3/2015, dan anak paman (sepupu). Cucu sebagai ahli
+luar jalur SEMA 3/2015, anak perempuan paman (dzawil arham), dan
+keturunan anak paman. Cucu sebagai ahli
 waris pengganti menurut Kompilasi Hukum Islam (KHI) sudah dihitung
 pada mode KHI v0.2 (lihat di bawah).
 
@@ -95,6 +98,14 @@ pada mode KHI v0.2 (lihat di bawah).
   laki-laki, ayah, kakek, saudara kandung, saudara seayah, anak
   laki-laki saudara kandung); paman seayah juga terhalang paman
   kandung.
+- Anak laki-laki paman terhalang oleh urutan ʿaṣabah yang lebih
+  dekat (anak laki-laki, ayah, kakek — termasuk muqāsamah Syafi'i
+  bersama saudara — saudara kandung dan seayah termasuk saudara
+  perempuan yang menjadi ʿaṣabah maʿa al-ghayr, anak laki-laki
+  saudara kandung, dan paman kandung maupun seayah); anak paman
+  seayah juga terhalang anak paman kandung. Anak paman tidak
+  menghalangi saudara seibu dan tidak menurunkan bagian ibu ke
+  1/6 (ia bukan saudara pewaris).
 - Ibu menghalangi: kedua nenek.
 - Ibu tetap turun ke 1/6 oleh dua saudara atau lebih **termasuk** saudara
   yang terhalang oleh ayah/kakek (pendapat jumhur).
@@ -116,6 +127,12 @@ Sisa setelah bagian tetap diberikan berurutan:
    pada mode KHI).
 9. Paman kandung (ʿaṣabah bi nafsih).
 10. Paman seayah (ʿaṣabah bi nafsih).
+11. Anak laki-laki paman kandung (ʿaṣabah bi nafsih).
+12. Anak laki-laki paman seayah (ʿaṣabah bi nafsih).
+
+Bila beberapa anak paman sekelompok menerima sisa, sisa dibagi rata
+per orang (semuanya laki-laki). Anak perempuan paman bukan ʿaṣabah
+dan tidak menerima sisa; kedudukannya dzawil arham di luar model.
 
 ## ʿAul dan radd
 
@@ -194,6 +211,12 @@ Kasus uji mode Syafi'i: S01–S12.
    seayah seperti kandung bila tidak ada saudara kandung, dan
    tidak diterapkannya analog akdariyyah untuk saudara perempuan
    seayah, adalah keputusan desain menunggu validasi praktisi.
+4. **Anak laki-laki paman:** Pasal 174 KHI menyebut anak laki-laki
+   paman kandung dan seayah tanpa besaran. Urutan rinci yang
+   dipakai kalkulator — sesudah paman kandung dan seayah, anak
+   paman kandung mendahului anak paman seayah, sisa dibagi rata
+   per orang — adalah pinjaman fikih dan keputusan desain
+   menunggu validasi praktisi.
 
 ## Jembatan hukum positif Indonesia (KHI)
 
@@ -318,7 +341,7 @@ menentukan cabang:
   kalkulator tidak menghitung dan menandai perlu penetapan
   Pengadilan Agama (kasus K14).
 
-### Saudara seayah (Pasal 182) dan paman (Pasal 174)
+### Saudara seayah (Pasal 182), paman dan anak paman (Pasal 174)
 
 Pasal 182 KHI mengatur saudara perempuan kandung atau seayah:
 seperdua bila sendiri, dua pertiga bersama bila dua orang atau
@@ -336,7 +359,18 @@ Paman tercantum dalam kelompok ahli waris Pasal 174 KHI tanpa
 besaran. Besarannya diisi kaidah fikih sebagai asabah bi nafsih
 sesudah urutan asabah yang lebih dekat — paman kandung mendahului
 paman seayah (kasus P01–P06, K26) — dan dilabeli **pinjaman
-fikih** pada hasil mode KHI. Anak paman tidak dimodelkan.
+fikih** pada hasil mode KHI.
+
+Anak laki-laki paman kandung dan anak laki-laki paman seayah juga
+tercantum Pasal 174 KHI tanpa besaran. Kalkulator mengisi
+besarannya dengan kaidah fikih sebagai asabah bi nafsih sesudah
+paman: anak paman kandung mendahului anak paman seayah, paman
+seayah tetap mendahului anak paman kandung, dan sisa dibagi rata
+per orang dalam satu kelompok (kasus A01–A20). Urutan rinci ini
+dilabeli **pinjaman fikih** dan merupakan keputusan desain
+menunggu validasi praktisi. Anak perempuan paman adalah dzawil
+arham: bukan asabah, tidak menerima sisa dalam model ini, dan
+dinyatakan eksplisit pada hasil wawancara dan halaman publik.
 
 ### Penegas munasakhah
 
@@ -384,7 +418,8 @@ F20 vs R03, R02 vs R04) menunjukkan perbedaan kedua pendapat secara
 eksplisit pada hasil perhitungan.
 
 Kasus uji mode KHI: K01–K26 (termasuk K02b dan K02c) dan R03–R06.
-Kasus uji saudara seayah: Y01–Y09; kasus uji paman: P01–P06.
+Kasus uji saudara seayah: Y01–Y09; kasus uji paman: P01–P06;
+kasus uji anak paman: A01–A20 (A17–A20 mode KHI).
 
 ## Cara menjalankan kasus uji
 

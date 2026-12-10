@@ -1810,6 +1810,393 @@
       },
       "asal_masalah": 4,
       "catatan": "Paman tercantum Pasal 174 KHI tanpa besaran; besaran 3/4 sebagai asabah diisi kaidah fikih dan dilabeli pinjaman fikih."
+    },
+    {
+      "id": "A01",
+      "nama": "Istri dan anak paman kandung",
+      "ahli_waris": {
+        "istri": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Anak laki-laki paman kandung adalah asabah bi nafsih sesudah paman dan mengambil sisa setelah fard istri."
+    },
+    {
+      "id": "A02",
+      "nama": "Anak paman seayah terhalang anak paman kandung",
+      "ahli_waris": {
+        "istri": 1,
+        "anak_paman_kandung": 1,
+        "anak_paman_seayah": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Anak paman kandung mendahului anak paman seayah; anak paman seayah tidak kebagian."
+    },
+    {
+      "id": "A03",
+      "nama": "Paman kandung menghalangi anak paman",
+      "ahli_waris": {
+        "istri": 1,
+        "paman_kandung": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "paman_kandung": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "paman_kandung": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Paman lebih dekat daripada anak paman dalam urutan asabah; anak paman tidak kebagian."
+    },
+    {
+      "id": "A04",
+      "nama": "Paman seayah menghalangi anak paman kandung",
+      "ahli_waris": {
+        "istri": 1,
+        "paman_seayah": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "paman_seayah": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "paman_seayah": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Urutan asabah menempatkan paman (kandung lalu seayah) sebelum anak paman; paman seayah mengambil sisa dan anak paman kandung tidak kebagian."
+    },
+    {
+      "id": "A05",
+      "nama": "Anak perempuan dan anak paman kandung",
+      "ahli_waris": {
+        "anak_perempuan": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "anak_perempuan": "1/2",
+        "anak_paman_kandung": "1/2"
+      },
+      "hasil_per_orang": {
+        "anak_perempuan": "1/2",
+        "anak_paman_kandung": "1/2"
+      },
+      "asal_masalah": 2,
+      "catatan": "Anak perempuan 1/2; sisa untuk anak paman kandung sebagai asabah karena tidak ada saudara perempuan."
+    },
+    {
+      "id": "A06",
+      "nama": "Dua anak perempuan dan anak paman seayah",
+      "ahli_waris": {
+        "anak_perempuan": 2,
+        "anak_paman_seayah": 1
+      },
+      "hasil_kelompok": {
+        "anak_perempuan": "2/3",
+        "anak_paman_seayah": "1/3"
+      },
+      "hasil_per_orang": {
+        "anak_perempuan": "1/3",
+        "anak_paman_seayah": "1/3"
+      },
+      "asal_masalah": 3,
+      "catatan": "Dua anak perempuan 2/3 bersama; sisa 1/3 untuk anak paman seayah sebagai asabah."
+    },
+    {
+      "id": "A07",
+      "nama": "Istri dan dua anak paman kandung",
+      "ahli_waris": {
+        "istri": 1,
+        "anak_paman_kandung": 2
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/8"
+      },
+      "asal_masalah": 8,
+      "catatan": "Sisa 3/4 dibagi rata kepada dua anak paman kandung, masing-masing 3/8."
+    },
+    {
+      "id": "A08",
+      "nama": "Ibu dan anak paman kandung",
+      "ahli_waris": {
+        "ibu": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "ibu": "1/3",
+        "anak_paman_kandung": "2/3"
+      },
+      "hasil_per_orang": {
+        "ibu": "1/3",
+        "anak_paman_kandung": "2/3"
+      },
+      "asal_masalah": 3,
+      "catatan": "Ibu 1/3 (anak paman bukan saudara, sehingga ibu tidak turun ke 1/6); sisa 2/3 untuk anak paman sebagai asabah, bukan radd ke ibu."
+    },
+    {
+      "id": "A09",
+      "nama": "Saudara perempuan kandung dan anak paman kandung",
+      "ahli_waris": {
+        "saudara_perempuan_kandung": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "saudara_perempuan_kandung": "1/2",
+        "anak_paman_kandung": "1/2"
+      },
+      "hasil_per_orang": {
+        "saudara_perempuan_kandung": "1/2",
+        "anak_paman_kandung": "1/2"
+      },
+      "asal_masalah": 2,
+      "catatan": "Saudara perempuan kandung fard 1/2; sisa untuk anak paman kandung sebagai asabah."
+    },
+    {
+      "id": "A10",
+      "nama": "Anak paman terhalang saudara perempuan kandung bersama anak perempuan",
+      "ahli_waris": {
+        "anak_perempuan": 1,
+        "saudara_perempuan_kandung": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "anak_perempuan": "1/2",
+        "saudara_perempuan_kandung": "1/2"
+      },
+      "hasil_per_orang": {
+        "anak_perempuan": "1/2",
+        "saudara_perempuan_kandung": "1/2"
+      },
+      "asal_masalah": 2,
+      "catatan": "Anak perempuan 1/2; saudara perempuan kandung mengambil sisa sebagai asabah bersama anak perempuan, sehingga anak paman tidak kebagian."
+    },
+    {
+      "id": "A11",
+      "nama": "Dua saudara seibu dan anak paman kandung",
+      "ahli_waris": {
+        "saudara_seibu": 2,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "saudara_seibu": "1/3",
+        "anak_paman_kandung": "2/3"
+      },
+      "hasil_per_orang": {
+        "saudara_seibu": "1/6",
+        "anak_paman_kandung": "2/3"
+      },
+      "asal_masalah": 6,
+      "catatan": "Saudara seibu tidak terhalang anak paman: dua saudara seibu 1/3 bersama; sisa 2/3 untuk anak paman sebagai asabah."
+    },
+    {
+      "id": "A12",
+      "nama": "Suami, ibu, dan anak paman kandung",
+      "ahli_waris": {
+        "suami": 1,
+        "ibu": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "suami": "1/2",
+        "ibu": "1/3",
+        "anak_paman_kandung": "1/6"
+      },
+      "hasil_per_orang": {
+        "suami": "1/2",
+        "ibu": "1/3",
+        "anak_paman_kandung": "1/6"
+      },
+      "asal_masalah": 6,
+      "catatan": "Suami 1/2 dan ibu 1/3; anak paman kandung mengambil sisa 1/6 sebagai asabah."
+    },
+    {
+      "id": "A13",
+      "nama": "Istri dan anak paman seayah",
+      "ahli_waris": {
+        "istri": 1,
+        "anak_paman_seayah": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "anak_paman_seayah": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "anak_paman_seayah": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Tanpa anak paman kandung, anak paman seayah mengambil sisa setelah fard istri."
+    },
+    {
+      "id": "A14",
+      "nama": "Muqasamah Syafi'i menghalangi anak paman",
+      "mode_kakek": "syafii",
+      "ahli_waris": {
+        "kakek": 1,
+        "saudara_laki_kandung": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "kakek": "1/2",
+        "saudara_laki_kandung": "1/2"
+      },
+      "hasil_per_orang": {
+        "kakek": "1/2",
+        "saudara_laki_kandung": "1/2"
+      },
+      "asal_masalah": 2,
+      "catatan": "Muqasamah Syafi'i: kakek dan saudara laki-laki kandung berbagi rata; anak paman tidak kebagian."
+    },
+    {
+      "id": "A15",
+      "nama": "'Aul: suami, dua saudara perempuan kandung, dan anak paman",
+      "ahli_waris": {
+        "suami": 1,
+        "saudara_perempuan_kandung": 2,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "suami": "3/7",
+        "saudara_perempuan_kandung": "4/7"
+      },
+      "hasil_per_orang": {
+        "suami": "3/7",
+        "saudara_perempuan_kandung": "2/7"
+      },
+      "asal_masalah": 7,
+      "catatan": "Fard suami 1/2 dan dua saudara perempuan kandung 2/3 melebihi harta sehingga terjadi 'aul ke asal 7; asabah anak paman tidak kebagian."
+    },
+    {
+      "id": "A16",
+      "nama": "Anak paman terhalang anak laki-laki",
+      "ahli_waris": {
+        "anak_laki": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "anak_laki": "1"
+      },
+      "hasil_per_orang": {
+        "anak_laki": "1"
+      },
+      "asal_masalah": 1,
+      "catatan": "Anak laki-laki lebih dekat daripada anak paman dalam urutan asabah dan mengambil seluruh harta."
+    },
+    {
+      "id": "A17",
+      "nama": "Mode KHI: istri dan anak paman kandung",
+      "mode_khi": true,
+      "ahli_waris": {
+        "istri": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "anak_paman_kandung": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Mode KHI: anak laki-laki paman tercantum Pasal 174 tanpa besaran; besarannya pinjaman fikih sebagai asabah sesudah paman."
+    },
+    {
+      "id": "A18",
+      "nama": "Mode KHI: wasiat wajibah anak angkat bersama anak paman",
+      "mode_khi": true,
+      "ahli_waris": {
+        "istri": 1,
+        "anak_angkat_laki": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/6",
+        "anak_paman_kandung": "1/2",
+        "wasiat_wajibah": "1/3"
+      },
+      "hasil_per_orang": {
+        "istri": "1/6",
+        "anak_paman_kandung": "1/2",
+        "ww_anak_angkat_laki": "1/3"
+      },
+      "asal_masalah": 6,
+      "catatan": "Wasiat wajibah setara anak laki-laki (bayangan 7/8) dibatasi sepertiga Pasal 209; faraid atas sisa 2/3: istri 1/4 x 2/3 = 1/6 dan anak paman 3/4 x 2/3 = 1/2."
+    },
+    {
+      "id": "A19",
+      "nama": "Mode KHI: keponakan SEMA mendahului anak paman",
+      "mode_khi": true,
+      "ahli_waris": {
+        "istri": 1,
+        "keponakan_laki": 1,
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "istri": "1/4",
+        "keponakan_laki": "3/4"
+      },
+      "hasil_per_orang": {
+        "istri": "1/4",
+        "keponakan_laki": "3/4"
+      },
+      "asal_masalah": 4,
+      "catatan": "Keponakan laki-laki (SEMA 3/2015) lebih dekat daripada anak paman dalam urutan asabah; anak paman tidak kebagian."
+    },
+    {
+      "id": "A20",
+      "nama": "Mode KHI: ahli waris pengganti menghalangi anak paman",
+      "mode_khi": true,
+      "ahli_waris": {
+        "anak_perempuan": 1,
+        "pengganti_anak_laki": [
+          {
+            "cucu_laki": 1
+          }
+        ],
+        "anak_paman_kandung": 1
+      },
+      "hasil_kelompok": {
+        "anak_perempuan": "2/3",
+        "pengganti_anak_laki": "1/3"
+      },
+      "hasil_per_orang": {
+        "anak_perempuan": "2/3"
+      },
+      "hasil_pengganti": [
+        {
+          "dari": "anak_laki",
+          "bagian": "1/3",
+          "cucu_laki": "1/3"
+        }
+      ],
+      "asal_masalah": 3,
+      "catatan": "Stirps anak laki-laki yang meninggal lebih dulu dianggap hidup (2/3) lalu dibatasi Pasal 185 ayat (2) mekanika terkecil ke 1/3; kelebihan 1/3 ke anak perempuan; anak paman tidak kebagian."
     }
   ],
   "keterangan": "Kasus uji kalkulator faraid legal-tech-lab. Semua pecahan adalah bagian dari harta warisan bersih (setelah biaya jenazah, utang, dan wasiat maksimal sepertiga). Nilai hasil_kelompok adalah total untuk kelompok ahli waris; hasil_per_orang adalah bagian tiap orang dalam kelompok itu. Kasus F01-F22 memakai mode kakek hanafi (bawaan), S01-S12 memakai mode syafii (muqasamah).",

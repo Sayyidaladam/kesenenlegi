@@ -6,7 +6,9 @@ anak perempuan, kakek (ayahnya ayah), nenek ibu, nenek ayah,
 saudara laki-laki kandung, saudara perempuan kandung,
 saudara seibu (laki-laki/perempuan dihitung sama),
 saudara laki-laki seayah, saudara perempuan seayah,
-paman kandung, paman seayah. Anak paman tidak dimodelkan.
+paman kandung, paman seayah, anak laki-laki paman kandung,
+anak laki-laki paman seayah. Anak perempuan paman adalah
+dzawil arham dan tidak dimodelkan.
 
 Kakek bersama saudara kandung diatur parameter mode_kakek:
 - "hanafi" (bawaan): kakek menggantikan ayah dan menghalangi saudara
@@ -53,6 +55,8 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
     say_pr = h.get("saudara_perempuan_seayah", 0)
     paman_kandung = h.get("paman_kandung", 0)
     paman_seayah = h.get("paman_seayah", 0)
+    anak_paman_kandung = h.get("anak_paman_kandung", 0)
+    anak_paman_seayah = h.get("anak_paman_seayah", 0)
 
     ada_anak = (anak_lk + anak_pr) > 0
     ada_anak_lk = anak_lk > 0
@@ -237,6 +241,16 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
         elif paman_seayah:
             shares["paman_seayah"] = sisa
             sisa = F(0)
+        elif anak_paman_kandung:
+            # Anak laki-laki paman kandung: asabah bi nafsih sesudah
+            # paman; urutan rinci pinjaman fikih (Pasal 174 KHI
+            # menyebut ahli waris tanpa besaran), keputusan desain
+            # menunggu validasi praktisi.
+            shares["anak_paman_kandung"] = sisa
+            sisa = F(0)
+        elif anak_paman_seayah:
+            shares["anak_paman_seayah"] = sisa
+            sisa = F(0)
 
     # --- 'Aul / Radd ---
     if sisa < 0:
@@ -293,6 +307,10 @@ def _hitung_inti(h, mode_kakek="hanafi", radd_pasangan=False):
         per_orang["paman_kandung"] = shares["paman_kandung"] / paman_kandung
     if paman_seayah and "paman_seayah" in shares:
         per_orang["paman_seayah"] = shares["paman_seayah"] / paman_seayah
+    if anak_paman_kandung and "anak_paman_kandung" in shares:
+        per_orang["anak_paman_kandung"] = shares["anak_paman_kandung"] / anak_paman_kandung
+    if anak_paman_seayah and "anak_paman_seayah" in shares:
+        per_orang["anak_paman_seayah"] = shares["anak_paman_seayah"] / anak_paman_seayah
 
     return {"kelompok": shares, "per_orang": per_orang}
 
@@ -539,7 +557,16 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         catatan.append("Paman tercantum sebagai ahli waris Pasal 174 "
                        "KHI tanpa besaran; besarannya diisi kaidah "
                        "fikih sebagai asabah bi nafsih (pinjaman "
-                       "fikih). Anak paman tidak dimodelkan.")
+                       "fikih).")
+    if h.get("anak_paman_kandung") or h.get("anak_paman_seayah"):
+        catatan.append("Anak laki-laki paman tercantum sebagai ahli "
+                       "waris Pasal 174 KHI tanpa besaran; besarannya "
+                       "diisi kaidah fikih sebagai asabah bi nafsih "
+                       "sesudah paman — anak paman kandung mendahului "
+                       "anak paman seayah (pinjaman fikih; urutan "
+                       "rinci adalah keputusan desain menunggu "
+                       "validasi praktisi). Anak perempuan paman "
+                       "adalah dzawil arham dan tidak dimodelkan.")
 
     # --- Hitungan efektif dan batas Pasal 185 ayat (2) ---
     eff = dict(h)
@@ -782,6 +809,8 @@ def hitung(h, mode_kakek="hanafi", mode_khi=False):
         "keponakan_laki": kep_lk,
         "paman_kandung": h.get("paman_kandung", 0),
         "paman_seayah": h.get("paman_seayah", 0),
+        "anak_paman_kandung": h.get("anak_paman_kandung", 0),
+        "anak_paman_seayah": h.get("anak_paman_seayah", 0),
     }
     for kunci, n in hitungan.items():
         if n and kunci in kelompok:

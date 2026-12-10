@@ -542,8 +542,9 @@ Memohon kepada Mahkamah Agung untuk:
   baris Register Temuan Celah KER-CELAH-04 (status dossier
   selesai, kekuatan bukti 4, sumber dossier ini); baris
   Peraturan Korpus baru UU-2-2004; hitungan korpus repo
-  sesudah ingest dossier ini adalah 24 peraturan, 98 pasal,
-  10 putusan, register 27 temuan (tidak ada database Pasal di
+  sesudah ingest dossier ini adalah 25 peraturan, 100 pasal,
+  10 putusan, register 27 temuan (termasuk ingest PR #85 yang
+  ter-merge lebih dulu) (tidak ada database Pasal di
   Notion; baris pasal hanya di repo).
 - Keputusan pengguna: belum diputuskan. Pilihan: terbitkan
   kajian / ajukan lewat pemohon ber-standing / simpan. Tidak

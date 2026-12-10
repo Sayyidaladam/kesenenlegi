@@ -14,7 +14,8 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "otak"))
 from pencarian_semantik import (  # noqa: E402
-    _frasa_cocok, _penalti_pembeda, _token_frasa, muat_dokumen_otak)
+    _frasa_cocok, _penalti_adat, _penalti_pembeda, _token_frasa,
+    muat_dokumen_otak)
 
 
 def uji_cakupan():
@@ -200,9 +201,42 @@ def uji_putaran5():
     return gagal
 
 
+def uji_putaran6():
+    """Pembeda tetangga waris adat + klaster KHI-185-1 (murni Python)."""
+    gagal = []
+    # Kueri waris adat tanpa penanda rezim korpus kena pengurang.
+    if _penalti_adat("pembagian harta pusaka mengikuti adat "
+                     "matrilineal di kampung saya") <= 0:
+        gagal.append("kueri waris adat tanpa pengurang skor")
+    if _penalti_adat("tanah ulayat kaum hendak dijual mamak "
+                     "kepala waris") <= 0:
+        gagal.append("kueri tanah ulayat tanpa pengurang skor")
+    # Kueri dalam korpus tidak terpengaruh.
+    if _penalti_adat("cucu menggantikan ayahnya yang meninggal "
+                     "sebelum kakek") != 0.0:
+        gagal.append("kueri waris KHI kena pengurang adat")
+    if _penalti_adat("bunga pinjaman daring melebihi batas") != 0.0:
+        gagal.append("kueri keuangan kena pengurang adat")
+    # Adat dalam konteks rezim korpus tidak terpengaruh.
+    if _penalti_adat("pembagian waris adat menurut KHI dan faraid "
+                     "di Pengadilan Agama") != 0.0:
+        gagal.append("kueri adat berpenanda rezim kena pengurang")
+    if _penalti_adat("ahli waris bermusyawarah membagi harta pusaka "
+                     "secara perdamaian") != 0.0:
+        gagal.append("kueri perdamaian KHI-183 kena pengurang adat")
+    # Klaster pengganti kini mencakup KHI-185-1.
+    if _penalti_pembeda("ibu dan anak perempuan membagi sisa waris",
+                        "KHI-185-1") <= 0:
+        gagal.append("KHI-185-1 tanpa penalti pada kueri radd")
+    if _penalti_pembeda("cucu menggantikan kedudukan orang tua yang "
+                        "meninggal lebih dulu", "KHI-185-1") != 0.0:
+        gagal.append("KHI-185-1 kena penalti padahal penanda ada")
+    return gagal
+
+
 def main():
     gagal = (uji_cakupan() + uji_putaran3() + uji_putaran4()
-             + uji_putaran5() + uji_kueri())
+             + uji_putaran5() + uji_putaran6() + uji_kueri())
     if gagal:
         print("\n".join(f"GAGAL: {g}" for g in gagal))
         return 1

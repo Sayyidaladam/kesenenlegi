@@ -222,10 +222,11 @@ KLASTER_PEMBEDA = (
      ("luar kawin", "luar nikah", "luar perkawinan", "nikah siri",
       "siri", "sebelum menikah", "sebelum nikah", "ayah biologis",
       "tidak mengakui", "tidak diakui", "hamil di luar")),
-    ({"KHI-185-2", "ahli-waris-pengganti-185"},
+    ({"KHI-185-1", "KHI-185-2", "ahli-waris-pengganti-185"},
      ("menggantikan", "pengganti", "meninggal lebih dulu",
       "wafat sebelum", "meninggal sebelum", "meninggal duluan",
-      "sudah meninggal")),
+      "sudah meninggal", "cucu", "digantikan",
+      "kedudukan orang tua")),
     ({"KHI-209-1", "wasiat-wajibah-209"},
      ("anak angkat", "mengangkat anak", "wasiat wajibah",
       "orang tua angkat", "diangkat anak")),
@@ -301,6 +302,46 @@ def _penalti_pembeda(kueri, id_dokumen):
     return 0.0
 
 
+# Pembeda tetangga waris adat (putaran 6). Korpus tidak memuat
+# norma waris adat, tetapi kueri waris adat mirip leksikal dan
+# semantik dengan dokumen waris KHI/UU Perkawinan sehingga
+# lolos ambang luar korpus (X04 v5: 0,514 ditarik
+# UU-1-1974-43-2; menekan dokumen waris saja tidak cukup
+# karena dokumen tetangga berikutnya, UUD-1945-28B-2, tetap
+# di atas ambang pada 0,426). Kueri yang memuat penanda adat
+# kuat dan tidak memuat penanda rezim korpus menerima
+# pengurang skor menyeluruh: setara menaikkan ambang efektif
+# khusus untuk kueri berrezim di luar korpus itu, tanpa
+# mengubah peringkat relatif antar dokumen. Kueri dalam
+# korpus yang menyebut adat dalam konteks rezim korpus
+# (penanda rezim ada) tidak terpengaruh. Penanda dan besaran
+# disetel hanya pada korpus penyesuaian v1-v5; ambang umum
+# 0,42 dipertahankan karena menaikkannya menambah flag
+# keliru kueri dalam korpus pada penyesuaian.
+PENALTI_ADAT = 0.10
+PENANDA_ADAT = (
+    "adat", "pusaka", "ulayat", "matrilineal", "patrilineal",
+    "kerapatan", "mamak", "nagari", "kaum", "garis ibu",
+    "garis keturunan ibu", "harta pusaka", "tanah ulayat",
+    "waris adat", "kemenakan",
+)
+PENANDA_REZIM_KORPUS = (
+    "khi", "faraid", "pengadilan agama", "kompilasi hukum islam",
+    "hukum islam", "musyawarah", "perdamaian", "wasiat wajibah",
+    "anak angkat", "ahli waris pengganti",
+)
+
+
+def _penalti_adat(kueri):
+    """Pengurang skor menyeluruh untuk kueri tetangga waris adat."""
+    token_kueri = _token_frasa(kueri)
+    if any(_penanda_cocok(p, token_kueri) for p in PENANDA_ADAT) \
+            and not any(_penanda_cocok(p, token_kueri)
+                        for p in PENANDA_REZIM_KORPUS):
+        return PENALTI_ADAT
+    return 0.0
+
+
 class PencarianOtak:
     def __init__(self, model=MODEL):
         from fastembed import TextEmbedding
@@ -354,9 +395,11 @@ class PencarianOtak:
         v = v / self.np.linalg.norm(v)
         sim = self.vektor @ v
         kk = self._skor_kata_kunci(kueri)
+        penalti_adat = _penalti_adat(kueri)
         akhir = [BOBOT_SEMANTIK * float(sim[i])
                  + (1 - BOBOT_SEMANTIK) * kk[i]
                  - _penalti_pembeda(kueri, self.dokumen[i]["id"])
+                 - penalti_adat
                  for i in range(len(self.dokumen))]
         urut = sorted(range(len(self.dokumen)), key=lambda i: -akhir[i])
         hasil = []

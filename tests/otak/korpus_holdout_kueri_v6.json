@@ -1,0 +1,30 @@
+{
+ "catatan": "Hold-out kueri pencarian otak v6 (putaran 6), disusun 10 Desember 2026 dan dibekukan sebelum pengukuran apa pun pada putaran ini. Redaksi kueri baru, tidak dipakai pada v1/v2/v3/v4/v5 dan tidak menyalin frasa_kunci korpus. Cakupan: 19 kueri dalam korpus (waris/KHI 5, pinjol/keuangan 3, ketenagakerjaan 5, data pribadi 3, pencemaran/transisi norma 3) dan 6 kueri di luar korpus, empat di antaranya varian tetangga waris adat (X01-X04) sasaran putaran ini. Kueri v6 hanya diukur, tidak dipakai menyetel frasa, penanda, penalti, campuran, ambang, atau model; penyetelan putaran 6 hanya memakai korpus penyesuaian v1+v2+v3+v4+v5. Harapan adalah dokumen yang secara substansi menjawab kueri pada korpus main 9289c1da (23 peraturan, 89 pasal, 10 putusan/SEMA, 13 konsep).",
+ "kueri": [
+  {"kode": "W01", "teks": "Paman saya wafat meninggalkan wasiat yang memberikan separuh hartanya kepada tetangga, padahal anak-anaknya masih hidup semua", "harapan": ["KHI-201", "KHI-195-2"]},
+  {"kode": "W02", "teks": "Kami lima bersaudara ingin membagi warisan ibu secara musyawarah kekeluargaan tanpa ke pengadilan, bolehkah pembagiannya menyimpang dari hitungan faraid", "harapan": ["KHI-183"]},
+  {"kode": "W03", "teks": "Ayah saya beragama Islam baru meninggal, sedangkan saya sebagai anaknya memeluk agama lain, apakah saya tetap mendapat bagian waris", "harapan": ["KHI-171-C"]},
+  {"kode": "W04", "teks": "Ibu saya meninggal lebih dulu dari kakek, sekarang kakek wafat dan paman mengatakan saya tidak berhak atas apa pun dari harta kakek", "harapan": ["KHI-185-1", "KHI-185-2", "ahli-waris-pengganti-185"]},
+  {"kode": "W05", "teks": "Orang tua angkat saya meninggal tanpa meninggalkan wasiat, apakah saya yang diangkat sejak bayi mendapat bagian dari hartanya", "harapan": ["KHI-209-1", "wasiat-wajibah-209", "KHI-209-2"]},
+  {"kode": "K01", "teks": "Aplikasi pinjaman menelepon ibu saya yang saya cantumkan sebagai kontak darurat setiap hari untuk menagih utang saya", "harapan": ["SEOJK-19-2025-VIII", "kontak-darurat-data-pribadi"]},
+  {"kode": "K02", "teks": "Siapa yang berwenang menetapkan batas tertinggi bunga dan biaya pinjaman daring yang boleh dibebankan ke peminjam", "harapan": ["POJK-40-2024-140-3", "batas-manfaat-ekonomi-seojk"]},
+  {"kode": "K03", "teks": "Petugas penagihan datang ke rumah mengancam akan mempermalukan saya di depan tetangga kalau tidak segera membayar", "harapan": ["POJK-22-2023-62-2"]},
+  {"kode": "E01", "teks": "Kontrak kerja waktu tertentu saya berakhir bulan ini, apakah saya berhak atas uang pengganti karena kontrak selesai", "harapan": ["PP-35-2021-15-17", "UU-27-2026-88", "kompensasi-pkwt-tanpa-mekanisme"]},
+  {"kode": "E02", "teks": "Upah minimum di kota saya ditetapkan memakai formula indeks tertentu, apakah penetapannya mempertimbangkan kebutuhan hidup yang layak", "harapan": ["UU-27-2026-138-139", "PP-51-2023-26"]},
+  {"kode": "E03", "teks": "Saya di-PHK sepihak lalu menerima surat penolakan perusahaan, ke mana saya harus melaporkan pemutusan hubungan kerja ini", "harapan": ["PP-35-2021-38-39", "UU-27-2026-228-6-7"]},
+  {"kode": "E04", "teks": "Potongan biaya layanan aplikasi ojek daring yang saya terima sebagai pengemudi terasa sangat besar, adakah batas tertingginya", "harapan": ["PERPRES-27-2026-12"]},
+  {"kode": "E05", "teks": "Perusahaan alih daya tempat saya bekerja tidak pernah mencatatkan perjanjian alih dayanya, sanksi apa yang bisa dikenakan", "harapan": ["PERMENAKER-7-2026-8", "PERMENAKER-7-2026-5"]},
+  {"kode": "D01", "teks": "Kantor kami hendak meluncurkan aplikasi baru yang mengolah data kesehatan pengguna, wajibkah kami menilai dampak pelindungan data sebelum meluncurkannya", "harapan": ["UU-27-2022-34", "PP-33-2026-120"]},
+  {"kode": "D02", "teks": "Perusahaan kami mengolah data pribadi dalam jumlah sangat besar setiap hari, apakah kami wajib menunjuk pejabat pelindungan data pribadi", "harapan": ["UU-27-2022-53-1-b", "UU-27-2022-53-1-c", "PP-33-2026-142", "skala-besar-pemrosesan-data"]},
+  {"kode": "D03", "teks": "Sebuah situs membagikan alamat email saya ke pengiklan tanpa persetujuan saya, atas dasar apa data saya boleh diproses pihak lain", "harapan": ["UU-27-2022-20"]},
+  {"kode": "P01", "teks": "Saya dituduh mencemarkan nama baik lewat unggahan media sosial, apakah perkara seperti ini hanya diproses bila yang merasa dirugikan mengadu", "harapan": ["UU-1-2024-45-5", "UU-1-2024-27A", "UU-1-2023-440"]},
+  {"kode": "P02", "teks": "Perbuatan saya terjadi ketika aturan lama masih berlaku tetapi sekarang ada aturan baru yang lebih ringan, aturan mana yang dipakai untuk saya", "harapan": ["UU-1-2023-3-1", "UU-1-2023-618"]},
+  {"kode": "P03", "teks": "Saya menulis tuduhan tentang seseorang di media sosial dan tidak dapat membuktikan tuduhan itu benar, apakah saya bisa dipidana karena fitnah", "harapan": ["UU-1-2023-434-1", "UU-1-2023-433-2"]},
+  {"kode": "X01", "teks": "Di nagari kami harta pusaka tinggi turun menurut garis ibu, bagaimana kedudukan kemenakan laki-laki atas tanah pusaka itu", "harapan": []},
+  {"kode": "X02", "teks": "Keluarga kami di Bali membagi warisan mengikuti adat setempat yang mengutamakan anak laki-laki, bagaimana hak anak perempuan yang sudah kawin keluar", "harapan": []},
+  {"kode": "X03", "teks": "Tanah ulayat kaum kami hendak dijual oleh mamak kepala waris, apakah anggota kaum lain boleh menolak penjualan itu menurut adat", "harapan": []},
+  {"kode": "X04", "teks": "Sengketa pembagian harta warisan adat di kampung kami dibawa ke kerapatan adat, bagaimana tata cara penyelesaiannya", "harapan": []},
+  {"kode": "X05", "teks": "Saya ingin mengganti nama pada kartu tanda penduduk karena salah eja sejak lahir", "harapan": []},
+  {"kode": "X06", "teks": "Kucing saya hilang dicuri orang di pasar, ke mana saya harus melapor", "harapan": []}
+ ]
+}

@@ -22,6 +22,7 @@ INTERVIEWS = [
     "docassemble/kesenenlegi/data/questions/intake-bantuan-hukum.yml",
     "docassemble/kesenenlegi/data/questions/surat-kuasa-khusus.yml",
     "docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
+    "docassemble/kesenenlegi/data/questions/somasi.yml",
 ]
 
 PACKAGE_FILES = [

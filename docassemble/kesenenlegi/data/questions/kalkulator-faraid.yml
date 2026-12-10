@@ -186,8 +186,8 @@ subquestion: |
   Saudara seayah adalah saudara yang sama ayah tetapi beda ibu;
   saudara seibu adalah saudara yang sama ibu tetapi beda ayah.
   Paman adalah saudara laki-laki ayah pewaris. Isi 0 bila tidak ada.
-  Saudara dan paman yang terhalang (mahjub) tetap dicatat di hasil
-  beserta alasannya.
+  Saudara, paman, dan anak paman yang terhalang (mahjub) tetap
+  dicatat di hasil beserta alasannya.
 fields:
   - Jumlah saudara laki-laki kandung: jumlah_saudara_laki_kandung
     datatype: integer
@@ -210,9 +210,19 @@ fields:
   - Jumlah paman seayah (saudara laki-laki seayah ayah): jumlah_paman_seayah
     datatype: integer
     default: 0
+  - Jumlah anak laki-laki paman kandung: jumlah_anak_paman_kandung
+    datatype: integer
+    default: 0
+  - Jumlah anak laki-laki paman seayah: jumlah_anak_paman_seayah
+    datatype: integer
+    default: 0
     help: |
       Paman adalah ahli waris asabah sesudah anak, ayah, kakek, dan
-      saudara. Anak paman (sepupu) belum dimodelkan kalkulator ini.
+      saudara; anak laki-laki paman adalah asabah sesudah paman,
+      dengan anak paman kandung mendahului anak paman seayah
+      (urutan rinci pinjaman fikih, keputusan desain menunggu
+      validasi praktisi). Anak perempuan paman adalah dzawil
+      arham dan tidak dimodelkan kalkulator ini.
   - Pendapat kakek bersama saudara kandung: pendapat_kakek
     datatype: radio
     show if:
@@ -230,9 +240,9 @@ fields:
       seayah seperti kandung dalam muqasamah adalah keputusan desain
       menunggu validasi praktisi.
 validation code: |
-  for nilai in [jumlah_saudara_laki_kandung, jumlah_saudara_perempuan_kandung, jumlah_saudara_laki_seayah, jumlah_saudara_perempuan_seayah, jumlah_saudara_seibu, jumlah_paman_kandung, jumlah_paman_seayah]:
+  for nilai in [jumlah_saudara_laki_kandung, jumlah_saudara_perempuan_kandung, jumlah_saudara_laki_seayah, jumlah_saudara_perempuan_seayah, jumlah_saudara_seibu, jumlah_paman_kandung, jumlah_paman_seayah, jumlah_anak_paman_kandung, jumlah_anak_paman_seayah]:
       if nilai < 0:
-          validation_error("Jumlah saudara dan paman tidak boleh negatif.")
+          validation_error("Jumlah saudara, paman, dan anak paman tidak boleh negatif.")
 ---
 question: Mode KHI (Kompilasi Hukum Islam)
 subquestion: |
@@ -244,9 +254,10 @@ subquestion: |
   pewaris tunduk pada KHI (perkara waris Islam di Pengadilan Agama).
   Pada mode KHI, pilihan pendapat kakek (muqasamah) adalah pinjaman
   fikih pengisi kekosongan KHI, bukan ketentuan KHI. Saudara seayah
-  dihitung menurut Pasal 182 KHI; paman tercantum Pasal 174 KHI
-  tanpa besaran, sehingga besarannya diisi kaidah fikih sebagai
-  pinjaman fikih.
+  dihitung menurut Pasal 182 KHI; paman dan anak laki-laki paman
+  tercantum Pasal 174 KHI tanpa besaran, sehingga besarannya
+  diisi kaidah fikih sebagai pinjaman fikih (urutan rinci anak
+  paman adalah keputusan desain menunggu validasi praktisi).
 fields:
   - Aktifkan mode KHI?: mode_khi
     datatype: yesno
@@ -589,7 +600,8 @@ code: |
   def _hitung_inti_faraid(suami, istri, ayah, ibu, anak_lk, anak_pr, kakek,
                     nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
                     mode_kakek="syafii", radd_pasangan=False, keponakan_lk=0,
-                    say_lk=0, say_pr=0, paman_kandung=0, paman_seayah=0):
+                    say_lk=0, say_pr=0, paman_kandung=0, paman_seayah=0,
+                    anak_paman_kandung=0, anak_paman_seayah=0):
       F = Fraction
       ada_anak = (anak_lk + anak_pr) > 0
       ada_anak_lk = anak_lk > 0
@@ -811,10 +823,24 @@ code: |
               shares["paman_seayah"] = sisa
               alasan["paman_seayah"] = "asabah bi nafsih (sisa); paman kandung tidak ada"
               sisa = F(0)
+          elif anak_paman_kandung:
+              shares["anak_paman_kandung"] = sisa
+              alasan["anak_paman_kandung"] = "asabah bi nafsih (sisa) sesudah paman; urutan rinci pinjaman fikih menunggu validasi praktisi"
+              sisa = F(0)
+          elif anak_paman_seayah:
+              shares["anak_paman_seayah"] = sisa
+              alasan["anak_paman_seayah"] = "asabah bi nafsih (sisa); anak paman kandung tidak ada"
+              sisa = F(0)
       if (paman_kandung or paman_seayah) and "paman_kandung" not in shares and "paman_seayah" not in shares:
           terhalang.append("Paman tidak kebagian: sisa harta habis untuk ahli waris yang lebih dekat dalam urutan asabah, atau bagian tetap sudah menghabiskan harta.")
       if paman_seayah and "paman_kandung" in shares:
           terhalang.append("Paman seayah terhalang oleh paman kandung.")
+      if (anak_paman_kandung or anak_paman_seayah) and ("paman_kandung" in shares or "paman_seayah" in shares):
+          terhalang.append("Anak paman terhalang oleh paman yang lebih dekat dalam urutan asabah.")
+      elif (anak_paman_kandung or anak_paman_seayah) and "anak_paman_kandung" not in shares and "anak_paman_seayah" not in shares:
+          terhalang.append("Anak paman tidak kebagian: sisa harta habis untuk ahli waris yang lebih dekat dalam urutan asabah, atau bagian tetap sudah menghabiskan harta.")
+      if anak_paman_seayah and "anak_paman_kandung" in shares:
+          terhalang.append("Anak paman seayah terhalang oleh anak paman kandung.")
 
       if sisa < 0:
           faktor = 1 / total_fard
@@ -874,6 +900,10 @@ code: |
           per_orang["paman_kandung"] = shares["paman_kandung"] / paman_kandung
       if paman_seayah and "paman_seayah" in shares:
           per_orang["paman_seayah"] = shares["paman_seayah"] / paman_seayah
+      if anak_paman_kandung and "anak_paman_kandung" in shares:
+          per_orang["anak_paman_kandung"] = shares["anak_paman_kandung"] / anak_paman_kandung
+      if anak_paman_seayah and "anak_paman_seayah" in shares:
+          per_orang["anak_paman_seayah"] = shares["anak_paman_seayah"] / anak_paman_seayah
 
       # Asal masalah setelah tashih: penyebut terkecil yang membuat bagian
       # kelompok dan bagian per orang sama-sama bulat.
@@ -910,6 +940,7 @@ code: |
                     wasiat_biasa=Fraction(0), persetujuan=False,
                     penerima_sudah_wasiat=False, ww_topup=False,
                     say_lk=0, say_pr=0, paman_kandung=0, paman_seayah=0,
+                    anak_paman_kandung=0, anak_paman_seayah=0,
                     munasakhah_lk=0, munasakhah_pr=0):
       """Mode KHI v0.3: pengganti Pasal 185 (tiga mekanika batas),
       saringan Pasal 171 huruf c/173, anak luar kawin bercabang
@@ -931,7 +962,7 @@ code: |
                                       radd_pasangan=False,
                                       say_lk=say_lk, say_pr=say_pr,
                                       paman_kandung=paman_kandung,
-                                      paman_seayah=paman_seayah)
+                                      paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
           hasil["pengganti"] = []
           hasil["munasakhah"] = []
           return hasil
@@ -979,7 +1010,9 @@ code: |
       if say_lk or say_pr:
           catatan_khi.append("Saudara seayah dihitung menurut Pasal 182 KHI: saudara perempuan seayah 1/2 sendiri, 2/3 berdua atau lebih, takmilah 1/6 bersama satu saudara perempuan kandung, dan asabah 2:1 bersama saudara laki-laki seayah.")
       if paman_kandung or paman_seayah:
-          catatan_khi.append("Paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih (pinjaman fikih). Anak paman tidak dimodelkan.")
+          catatan_khi.append("Paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih (pinjaman fikih).")
+      if anak_paman_kandung or anak_paman_seayah:
+          catatan_khi.append("Anak laki-laki paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih sesudah paman — anak paman kandung mendahului anak paman seayah (pinjaman fikih; urutan rinci adalah keputusan desain menunggu validasi praktisi). Anak perempuan paman adalah dzawil arham dan tidak dimodelkan.")
       if mode_batas185 == "hitung_ulang":
           eff_lk = anak_lk_hidup
           eff_pr = anak_pr_hidup + len(pengganti_lk) + len(pengganti_pr)
@@ -998,7 +1031,7 @@ code: |
       inti = _hitung_inti_faraid(suami_eff, istri_eff, ayah, ibu, eff_lk, eff_pr,
                                  kakek, nenek_ibu, nenek_ayah,
                                  sdra_lk, sdra_pr, seibu, mode_kakek,
-                                 radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah)
+                                 radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
       shares = dict(inti["kelompok"])
       alasan = dict(inti["alasan"])
       pengganti = []
@@ -1062,7 +1095,7 @@ code: |
               return F(0), {}
           hasil_b = _hitung_inti_faraid(suami_eff, istri_eff, ayah, ibu, eff_lk + n_lk, eff_pr + n_pr,
                                         kakek, nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
-                                        mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah)
+                                        mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
           per = {}
           total = F(0)
           if n_lk:
@@ -1094,14 +1127,14 @@ code: |
       if orang_tua_angkat:
           hasil_b = _hitung_inti_faraid(suami_eff, istri_eff, 1, 1, eff_lk, eff_pr,
                                         kakek, nenek_ibu, nenek_ayah, sdra_lk, sdra_pr, seibu,
-                                        mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah)
+                                        mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
           total_ota = hasil_b["per_orang"].get("ayah", F(0)) + (hasil_b["per_orang"].get("ibu", F(0)) if orang_tua_angkat >= 2 else F(0))
           penerima.append(("ww_orang_tua_angkat", orang_tua_angkat, total_ota, total_ota / orang_tua_angkat))
       if pasangan_nm:
           hasil_b = _hitung_inti_faraid(1 if suami_nonmuslim else suami_eff,
                                         istri_eff + istri_nonmuslim if istri_nonmuslim else istri_eff,
                                         ayah, ibu, eff_lk, eff_pr, kakek, nenek_ibu, nenek_ayah,
-                                        sdra_lk, sdra_pr, seibu, mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah)
+                                        sdra_lk, sdra_pr, seibu, mode_kakek, radd_pasangan=True, keponakan_lk=kep_lk, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
           total_p = F(0)
           if suami_nonmuslim:
               total_p += hasil_b["per_orang"].get("suami", F(0))
@@ -1111,7 +1144,7 @@ code: |
       if kep_pr:
           hasil_b = _hitung_inti_faraid(suami_eff, istri_eff, ayah, ibu, eff_lk, eff_pr,
                                         kakek, nenek_ibu, nenek_ayah, sdra_lk, sdra_pr + kep_pr, seibu,
-                                        mode_kakek, radd_pasangan=True, keponakan_lk=0, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah)
+                                        mode_kakek, radd_pasangan=True, keponakan_lk=0, say_lk=say_lk, say_pr=say_pr, paman_kandung=paman_kandung, paman_seayah=paman_seayah, anak_paman_kandung=anak_paman_kandung, anak_paman_seayah=anak_paman_seayah)
           per_kp = hasil_b["per_orang"].get("saudara_perempuan_kandung", F(0))
           penerima.append(("ww_keponakan_perempuan", kep_pr, per_kp * kep_pr, per_kp))
       ww_total = F(0)
@@ -1157,7 +1190,7 @@ code: |
       for tunggal in ("suami", "ayah", "ibu", "kakek"):
           if tunggal in shares:
               per_orang[tunggal] = shares[tunggal]
-      for kunci, n in (("istri", istri_eff), ("anak_laki", anak_lk_hidup), ("anak_perempuan", anak_pr_hidup), ("saudara_laki_kandung", sdra_lk), ("saudara_perempuan_kandung", sdra_pr), ("saudara_seibu", seibu), ("saudara_laki_seayah", say_lk), ("saudara_perempuan_seayah", say_pr), ("keponakan_laki", kep_lk), ("paman_kandung", paman_kandung), ("paman_seayah", paman_seayah)):
+      for kunci, n in (("istri", istri_eff), ("anak_laki", anak_lk_hidup), ("anak_perempuan", anak_pr_hidup), ("saudara_laki_kandung", sdra_lk), ("saudara_perempuan_kandung", sdra_pr), ("saudara_seibu", seibu), ("saudara_laki_seayah", say_lk), ("saudara_perempuan_seayah", say_pr), ("keponakan_laki", kep_lk), ("paman_kandung", paman_kandung), ("paman_seayah", paman_seayah), ("anak_paman_kandung", anak_paman_kandung), ("anak_paman_seayah", anak_paman_seayah)):
           if n and kunci in shares:
               per_orang[kunci] = shares[kunci] / n
       if "nenek" in shares:
@@ -1231,6 +1264,8 @@ code: |
       "saudara_perempuan_seayah": "Saudara perempuan seayah",
       "paman_kandung": "Paman kandung",
       "paman_seayah": "Paman seayah",
+      "anak_paman_kandung": "Anak laki-laki paman kandung",
+      "anak_paman_seayah": "Anak laki-laki paman seayah",
       "pengganti_anak_laki": "Cucu pengganti anak laki-laki",
       "pengganti_anak_perempuan": "Cucu pengganti anak perempuan",
       "wasiat_wajibah": "Wasiat wajibah (Pasal 209 KHI)",
@@ -1253,6 +1288,7 @@ code: |
             "saudara_perempuan_kandung", "saudara_seibu",
             "saudara_laki_seayah", "saudara_perempuan_seayah",
             "keponakan_laki", "paman_kandung", "paman_seayah",
+            "anak_paman_kandung", "anak_paman_seayah",
             "baitul_mal", "wasiat", "wasiat_wajibah"]
 
   def rp(nilai):
@@ -1334,6 +1370,8 @@ code: |
       say_pr=int(jumlah_saudara_perempuan_seayah),
       paman_kandung=int(jumlah_paman_kandung),
       paman_seayah=int(jumlah_paman_seayah),
+      anak_paman_kandung=int(jumlah_anak_paman_kandung),
+      anak_paman_seayah=int(jumlah_anak_paman_seayah),
       munasakhah_lk=int(jumlah_munasakhah_lk) if mode_khi else 0,
       munasakhah_pr=int(jumlah_munasakhah_pr) if mode_khi else 0,
   )

@@ -238,7 +238,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
       <a class="btn ghost" href="https://github.com/Sayyidaladam/kesenenlegi">Lihat repo di GitHub</a>
     </div>
     <div class="honesty"><strong>Status kejujuran.</strong> Ketiga modul wawancara di lab ini berstatus
-    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 83 kasus uji), tetapi
+    <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 103 kasus uji), tetapi
     <strong>belum diuji di server Docassemble</strong>. Seperti lab saudara kami
     <a href="https://sayyidaladam.github.io/geometryqu/">geometryqu</a>, setiap klaim di halaman ini berlabel statusnya:
     uji, jangan langsung percaya.</div>
@@ -353,12 +353,15 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
       (furud, asabah, aul, radd, umariyyah, muqasamah, akdariyyah) dan mode KHI v0.3 (ahli waris pengganti
       Pasal 185, wasiat wajibah setara sederajat, anak luar kawin empat cabang, saringan Pasal 171 huruf c/173,
       keponakan SEMA 3/2015, radd Pasal 193, harta bersama per rumah tangga). Cakupan mesin peramban ini:
-      <strong>83 dari 83 kasus uji repo tercakup</strong> (51 kasus fikih dan 32 kasus mode KHI), diverifikasi
+      <strong>103 dari 103 kasus uji repo tercakup</strong> (67 kasus fikih dan 36 kasus mode KHI), diverifikasi
       harness diferensial terhadap nilai harapan kasus-uji.json; <strong>0 kasus tidak dicakup</strong>.
       Batas antarmuka: paling banyak 3 stirps pengganti per jenis anak (kasus uji memerlukan paling banyak 2);
-      anak paman tidak dimodelkan, sama seperti implementasi referensi; cabang hubungan darah terbukti
+      anak laki-laki paman dimodelkan sebagai asabah sesudah paman (anak paman kandung mendahului anak
+      paman seayah), sama seperti implementasi referensi; anak perempuan paman adalah dzawil arham dan
+      tidak dimodelkan; cabang hubungan darah terbukti
       MK 46/2010 ditandai perlu penetapan Pengadilan Agama tanpa dihitung, sesuai kasus K14. Mekanika batas
-      Pasal 185 ayat (2), besaran wasiat wajibah setara sederajat, dan muqasamah seayah adalah
+      Pasal 185 ayat (2), besaran wasiat wajibah setara sederajat, muqasamah seayah, dan urutan rinci
+      anak paman (pinjaman fikih Pasal 174) adalah
       <strong>keputusan desain menunggu validasi praktisi</strong>. Alat ini <strong>belum diuji di server</strong>
       dan <strong>bukan nasihat hukum</strong>.</p>
       <div class="uji-form">
@@ -376,6 +379,8 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
         <label>Saudara seayah perempuan<input id="uf-seayahP" type="number" value="0" min="0" max="20"></label>
         <label>Paman kandung<input id="uf-pamanK" type="number" value="0" min="0" max="20"></label>
         <label>Paman seayah<input id="uf-pamanS" type="number" value="0" min="0" max="20"></label>
+        <label>Anak laki-laki paman kandung<input id="uf-anakPamanK" type="number" value="0" min="0" max="20"></label>
+        <label>Anak laki-laki paman seayah<input id="uf-anakPamanS" type="number" value="0" min="0" max="20"></label>
       </div>
       <div class="uji-check">
         <label><input type="checkbox" id="uf-ayah"> Ayah hidup</label>
@@ -698,7 +703,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Kalkulator Waris Faraid</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
-        <td>Lulus: 83/83 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), radd (jumhur vs Pasal 193 KHI), serta cakupan saudara seayah (Pasal 182), paman (Pasal 174), dan penegas munasakhah</td>
+        <td>Lulus: 103/103 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), radd (jumhur vs Pasal 193 KHI), serta cakupan saudara seayah (Pasal 182), paman dan anak laki-laki paman (Pasal 174), dan penegas munasakhah</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Taksonomi masalah hukum</strong></td>
@@ -723,7 +728,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
     <ul class="roadmap">
       <li class="done">✔ v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI</li>
       <li class="done">✔ Modul surat kuasa khusus (perorangan &amp; badan hukum) — draf v0.1</li>
-      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), radd, saudara seayah, paman, dan penegas munasakhah (83/83 kasus uji lulus lokal)</li>
+      <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), radd, saudara seayah, paman, anak laki-laki paman, dan penegas munasakhah (103/103 kasus uji lulus lokal)</li>
       <li class="done">✔ Taksonomi masalah hukum Indonesia v0.2 — 13 bidang, 59 kategori, 129 sub-isu (hasil audit adversarial AI)</li>
       <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> tayang di GitHub Pages, mengikuti pola geometryqu</li>
       <li class="next">→ Uji wawancara Docassemble di server dan perbaiki dari hasil uji (terjadwal Desember 2026)</li>
@@ -801,12 +806,12 @@ const MODUL = {
     ]
   },
   faraid: {
-    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI v0.3 (ahli waris pengganti, anak luar kawin bercabang, wasiat wajibah terhitung, radd Pasal 193). Lulus 83/83 kasus uji lokal.",
+    desc: "<strong>Kalkulator Waris Faraid</strong> — menghitung pembagian harta warisan menurut faraid dari daftar ahli waris yang dimasukkan, ditutup tabel pembagian beserta dasar tiap bagian dan dokumen hasil perhitungan. Ini alat bantu hitung untuk edukasi dan persiapan: <strong>bukan nasihat hukum dan bukan fatwa</strong>. Wawancara menanyakan pendapat tentang kakek bersama saudara — muqasamah Syafi'i sebagai bawaan, atau kakek menghalangi saudara menurut Abu Hanifah — dan menyediakan mode KHI v0.3 (ahli waris pengganti, anak luar kawin bercabang, wasiat wajibah terhitung, radd Pasal 193). Lulus 103/103 kasus uji lokal.",
     src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/kalkulator-faraid.yml",
     steps: [
       {t:"Pewaris & pasangan", d:"Nama pewaris (boleh dikosongkan), pewaris laki-laki atau perempuan, lalu pasangannya: istri 0–4 yang berbagi rata bagian istri, atau suami yang masih hidup."},
       {t:"Harta pewaris", d:"Faraid dihitung dari harta bersih. Pada mode KHI, harta bersama dihitung dan dikeluarkan lebih dulu per rumah tangga (Pasal 96 ayat (1) dan 190 KHI), lalu keperluan pewaris selama sakit, biaya pengurusan jenazah, utang, dan pemberian untuk kerabat (Pasal 171 huruf e), sebelum wasiat dan pembagian faraid."},
-      {t:"Ahli waris", d:"Siapa saja yang masih hidup: ayah, ibu, anak laki-laki dan perempuan, kakek, nenek, saudara kandung, saudara seibu, saudara seayah, dan paman — cakupan terkini, termasuk saringan penghalang Pasal 171 huruf c dan 173 KHI pada mode KHI."},
+      {t:"Ahli waris", d:"Siapa saja yang masih hidup: ayah, ibu, anak laki-laki dan perempuan, kakek, nenek, saudara kandung, saudara seibu, saudara seayah, paman, dan anak laki-laki paman — cakupan terkini, termasuk saringan penghalang Pasal 171 huruf c dan 173 KHI pada mode KHI."},
       {t:"Pendapat kakek", d:"Bila ada kakek bersama saudara, wawancara menanyakan pendapat yang diikuti: muqasamah Syafi'i (kakek berbagi dengan saudara, bawaan) atau kakek menghalangi saudara menurut Abu Hanifah."},
       {t:"Mode KHI", d:"Pilihan mode Kompilasi Hukum Islam v0.3: ahli waris pengganti bagi anak yang meninggal lebih dulu dengan tiga mekanika batas Pasal 185 ayat (2); anak luar kawin bercabang — isbat menjadi anak sah, nikah siri penerima wasiat wajibah (SEMA 3/2023), zina bukan ahli waris ayah (Pasal 186); saringan Pasal 171 huruf c dan 173; keponakan SEMA 3/2015; wasiat wajibah terhitung setara sederajat (Pasal 209); dan radd yang mengikutsertakan pasangan (Pasal 193) — berbeda dari mode fikih jumhur yang tidak memberi radd kepada pasangan. Cabang yang masih diperdebatkan praktik ditandai apa adanya, tidak diputuskan diam-diam."},
       {t:"Kaidah yang bekerja", d:"Bagian pasti (furud), penghalang (hijab), sisa untuk asabah, lalu aul bila jumlah bagian melebihi harta atau radd bila kurang — termasuk kasus khusus umariyyah, musytarakah, dan akdariyyah."},
@@ -1054,7 +1059,9 @@ renderStory(0);
 // ditandai perlu penetapan Pengadilan Agama tanpa dihitung),
 // saringan Pasal 171 huruf c dan Pasal 173, keponakan SEMA 3/2015,
 // radd Pasal 193 termasuk pasangan, munasakhah, saudara seayah
-// Pasal 182, paman Pasal 174 (pinjaman fikih), dan pemisahan harta
+// Pasal 182, paman dan anak laki-laki paman Pasal 174 (pinjaman
+// fikih; urutan rinci anak paman menunggu validasi praktisi; anak
+// perempuan paman dzawil arham di luar model), dan pemisahan harta
 // bersama per rumah tangga Pasal 96 ayat (1)/190.
 // Alat bantu hitung edukasi: bukan nasihat hukum, belum diuji di
 // server, dan keputusan desain di dalamnya menunggu validasi praktisi.
@@ -1089,6 +1096,7 @@ function hitungInti(h, modeKakek, raddPasangan){
   const seibu=gv(h,"saudara_seibu");
   const sayLk=gv(h,"saudara_laki_seayah"), sayPr=gv(h,"saudara_perempuan_seayah");
   const pamanKandung=gv(h,"paman_kandung"), pamanSeayah=gv(h,"paman_seayah");
+  const anakPamanKandung=gv(h,"anak_paman_kandung"), anakPamanSeayah=gv(h,"anak_paman_seayah");
   const adaAnak=(anakLk+anakPr)>0, adaAnakLk=anakLk>0;
   const jumlahSaudara=sdraLk+sdraPr+seibu+sayLk+sayPr;
   const syafii=modeKakek==="syafii";
@@ -1191,6 +1199,8 @@ function hitungInti(h, modeKakek, raddPasangan){
     else if(gv(h,"keponakan_laki")){ shares.keponakan_laki=sisa; sisa=ZERO; }
     else if(pamanKandung){ shares.paman_kandung=sisa; sisa=ZERO; }
     else if(pamanSeayah){ shares.paman_seayah=sisa; sisa=ZERO; }
+    else if(anakPamanKandung){ shares.anak_paman_kandung=sisa; sisa=ZERO; }
+    else if(anakPamanSeayah){ shares.anak_paman_seayah=sisa; sisa=ZERO; }
   }
 
   if(sisa.cmp(ZERO)<0){
@@ -1224,6 +1234,8 @@ function hitungInti(h, modeKakek, raddPasangan){
   if(gv(h,"keponakan_laki")&&shares.keponakan_laki) perOrang.keponakan_laki=shares.keponakan_laki.div(f(h.keponakan_laki));
   if(pamanKandung&&shares.paman_kandung) perOrang.paman_kandung=shares.paman_kandung.div(f(pamanKandung));
   if(pamanSeayah&&shares.paman_seayah) perOrang.paman_seayah=shares.paman_seayah.div(f(pamanSeayah));
+  if(anakPamanKandung&&shares.anak_paman_kandung) perOrang.anak_paman_kandung=shares.anak_paman_kandung.div(f(anakPamanKandung));
+  if(anakPamanSeayah&&shares.anak_paman_seayah) perOrang.anak_paman_seayah=shares.anak_paman_seayah.div(f(anakPamanSeayah));
   return {kelompok:shares, perOrang};
 }
 
@@ -1295,7 +1307,8 @@ function hitungKasus(h, modeKakek, modeKhi){
   }
 
   if(gv(h,"saudara_laki_seayah")||gv(h,"saudara_perempuan_seayah")) catatan.push("Saudara seayah dihitung menurut Pasal 182 KHI: saudara perempuan seayah 1/2 sendiri, 2/3 berdua atau lebih, takmilah 1/6 bersama satu saudara perempuan kandung, dan asabah 2:1 bersama saudara laki-laki seayah.");
-  if(gv(h,"paman_kandung")||gv(h,"paman_seayah")) catatan.push("Paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih (pinjaman fikih). Anak paman tidak dimodelkan.");
+  if(gv(h,"paman_kandung")||gv(h,"paman_seayah")) catatan.push("Paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih (pinjaman fikih).");
+  if(gv(h,"anak_paman_kandung")||gv(h,"anak_paman_seayah")) catatan.push("Anak laki-laki paman tercantum sebagai ahli waris Pasal 174 KHI tanpa besaran; besarannya diisi kaidah fikih sebagai asabah bi nafsih sesudah paman — anak paman kandung mendahului anak paman seayah (pinjaman fikih; urutan rinci adalah keputusan desain menunggu validasi praktisi). Anak perempuan paman adalah dzawil arham dan tidak dimodelkan.");
 
   const eff={...h};
   eff.suami=suamiEff; eff.istri=istriEff;
@@ -1446,7 +1459,8 @@ function hitungKasus(h, modeKakek, modeKhi){
     saudara_laki_kandung:gv(h,"saudara_laki_kandung"), saudara_perempuan_kandung:gv(h,"saudara_perempuan_kandung"),
     saudara_seibu:gv(h,"saudara_seibu"), saudara_laki_seayah:gv(h,"saudara_laki_seayah"),
     saudara_perempuan_seayah:gv(h,"saudara_perempuan_seayah"), keponakan_laki:kepLk,
-    paman_kandung:gv(h,"paman_kandung"), paman_seayah:gv(h,"paman_seayah")};
+    paman_kandung:gv(h,"paman_kandung"), paman_seayah:gv(h,"paman_seayah"),
+    anak_paman_kandung:gv(h,"anak_paman_kandung"), anak_paman_seayah:gv(h,"anak_paman_seayah")};
   for(const k in hitungan){ const n=hitungan[k]; if(n&&kelompok[k]) perOrang[k]=kelompok[k].div(f(n)); }
   if(kelompok.nenek){
     const nNenek=["nenek_ibu","nenek_ayah"].filter(k=>inti.perOrang[k]).length;
@@ -1507,7 +1521,7 @@ const LABEL_FARAID={suami:"Suami",istri:"Istri",ayah:"Ayah",ibu:"Ibu",kakek:"Kak
   anak_laki:"Anak laki-laki",anak_perempuan:"Anak perempuan",
   saudara_laki_kandung:"Saudara laki-laki kandung",saudara_perempuan_kandung:"Saudara perempuan kandung",
   saudara_seibu:"Saudara seibu",saudara_laki_seayah:"Saudara laki-laki seayah",saudara_perempuan_seayah:"Saudara perempuan seayah",
-  keponakan_laki:"Keponakan laki-laki (SEMA 3/2015)",paman_kandung:"Paman kandung",paman_seayah:"Paman seayah",
+  keponakan_laki:"Keponakan laki-laki (SEMA 3/2015)",paman_kandung:"Paman kandung",paman_seayah:"Paman seayah",anak_paman_kandung:"Anak laki-laki paman kandung",anak_paman_seayah:"Anak laki-laki paman seayah",
   pengganti_anak_laki:"Ahli waris pengganti anak laki-laki (Pasal 185)",pengganti_anak_perempuan:"Ahli waris pengganti anak perempuan (Pasal 185)",
   wasiat:"Wasiat biasa",wasiat_wajibah:"Wasiat wajibah",baitul_mal:"Baitul mal (sisa)"};
 const LABEL_WW={ww_anak_angkat_laki:"Wasiat wajibah anak angkat laki-laki",ww_anak_angkat_perempuan:"Wasiat wajibah anak angkat perempuan",
@@ -1537,6 +1551,7 @@ function ujiFaraid(){
   h.saudara_seibu=num("uf-seibu");
   h.saudara_laki_seayah=num("uf-seayahL"); h.saudara_perempuan_seayah=num("uf-seayahP");
   h.paman_kandung=num("uf-pamanK"); h.paman_seayah=num("uf-pamanS");
+  h.anak_paman_kandung=num("uf-anakPamanK"); h.anak_paman_seayah=num("uf-anakPamanS");
   const wwHitungan={};
   if(modeKhi){
     if(chk("uf-pewarisP")) h.pewaris_perempuan=1;
@@ -1634,7 +1649,7 @@ function ujiFaraid(){
   const alok=alokasiRupiah(units,hartaWarisan);
   const grupRp={}, grupN={};
   units.forEach((u,i)=>{ grupRp[u.grup]=(grupRp[u.grup]||0)+alok[i]; grupN[u.grup]=(grupN[u.grup]||0)+1; });
-  const urut=["suami","istri","ayah","ibu","kakek","nenek","anak_laki","anak_perempuan","pengganti_anak_laki","pengganti_anak_perempuan","saudara_laki_kandung","saudara_perempuan_kandung","saudara_seibu","saudara_laki_seayah","saudara_perempuan_seayah","keponakan_laki","paman_kandung","paman_seayah","wasiat","wasiat_wajibah","baitul_mal"];
+  const urut=["suami","istri","ayah","ibu","kakek","nenek","anak_laki","anak_perempuan","pengganti_anak_laki","pengganti_anak_perempuan","saudara_laki_kandung","saudara_perempuan_kandung","saudara_seibu","saudara_laki_seayah","saudara_perempuan_seayah","keponakan_laki","paman_kandung","paman_seayah","anak_paman_kandung","anak_paman_seayah","wasiat","wasiat_wajibah","baitul_mal"];
   let html="",i=0;
   barisBersama.forEach(s=>{ html+='<div class="hasilbox">'+esc(s)+"</div>"; });
   urut.forEach(k=>{
@@ -1656,7 +1671,7 @@ function ujiFaraid(){
   const langkah=[];
   langkah.push(modeKhi?"Mode KHI v0.3: radd mengikuti Pasal 193 KHI (sisa dibagi berimbang di antara dzawil furud termasuk pasangan).":"Mode fikih jumhur: pasangan tidak menerima radd; sisa tanpa penerima radd masuk baitul mal.");
   langkah.push("Pecahan eksak BigInt; rupiah dialokasikan dengan sisa pembulatan terbesar sehingga jumlahnya tepat sama dengan harta warisan "+rpFmt(hartaWarisan)+".");
-  if(modeKhi) langkah.push("Keputusan desain menunggu validasi praktisi: mekanika batas Pasal 185 ayat (2) yang dipilih, besaran wasiat wajibah setara sederajat (besaran akhir diskresi hakim), dan muqasamah saudara seayah.");
+  if(modeKhi) langkah.push("Keputusan desain menunggu validasi praktisi: mekanika batas Pasal 185 ayat (2) yang dipilih, besaran wasiat wajibah setara sederajat (besaran akhir diskresi hakim), muqasamah saudara seayah, dan urutan rinci anak laki-laki paman (pinjaman fikih Pasal 174).");
   r.catatan.forEach(s=>langkah.push(s));
   if(rincian.length) html+='<div class="hasilbox"><strong>Rincian:</strong><ul>'+rincian.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></div>";
   html+='<div class="hasilbox"><strong>Langkah kaidah:</strong><ul>'+langkah.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></div>";

@@ -396,3 +396,14 @@ Peraturan Lembaga pertama.
 - PP 33/2026, analisis salinan resmi: https://www.kres.id/pp-33-2026-aturan-pelaksana-uu-pdp ; https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi ; EY Tax Alert September 2026: https://www.ey.com/content/dam/ey-unified-site/ey-com/en-id/technical/tax/documents/2026/eyid-tax-alert-indonesia-issues-implementing-regulation-for-the-personal-data-protection-law.pdf
 - Status Lembaga PDP: https://elsam.or.id/kebebasan-dasar/otoritas-pdp-belum-terbentuk--siapa-awasi-kebocoran-data-pribadi- ; Komdigi via Katadata 5 November 2026 (diringkas https://www.b2btechasia.com/review/perpres-lembaga-pdp-menunggu-keputusan-presiden-kesiapan-perusahaan)
 - Pilot 2 pinjol: `kajian-celah/pilot-keuangan-pinjol.md` (KEU-CELAH-02); program: `riset/program-kajian-celah-uji-materiil.md`.
+
+## Catatan perkembangan 10 Desember 2026 — DIG-CELAH-08
+
+Kandidat DIG-CELAH-08 (transisi pencemaran nama baik UU
+ITE ke KUHP) yang lahir dari korpus second brain sesudah
+pilot ini dinilai menjadi dossier selesai dalam rumusan
+yang dipersempit: suksesi norma terjawab Pasal II UU
+1/2024 jo. Pasal 3 dan 618 KUHP serta SEMA 1/2026, dan
+celah yang tersisa adalah ketidakselarasan daftar
+Pasal 622 KUHP (C2;C3, kekuatan 3, harmonisasi). Lihat
+`dossier-dig-transisi-pencemaran.md`.

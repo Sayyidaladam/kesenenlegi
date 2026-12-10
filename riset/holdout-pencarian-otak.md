@@ -341,3 +341,161 @@ waris dan tidak disetel dari v5. Tepat-1 keseluruhan naik ke
 tetap alat bantu deteksi yang wajib diverifikasi manusia
 terhadap teks resmi, bukan penetapan otomatis. v5 berstatus
 data penyesuaian sesudah putaran ini.
+
+## Putaran 6 (10 Desember 2026) — kriteria dibekukan sebelum pengukuran
+
+Hold-out v6 (`tests/otak/korpus_holdout_kueri_v6.json`, 25 kueri:
+19 dalam korpus, 6 luar korpus) dibekukan 10 Desember 2026
+sebelum pengukuran apa pun pada putaran ini, SHA-256
+`3ee7d7d1abb014a5fe30e5c414f153be3cd3947e6adf9272069df3279e9e43d4`.
+Korpus saat pengukuran awal: main 9289c1da (23 peraturan,
+89 pasal, 10 putusan/SEMA, 13 konsep). PR #85 sesudah itu
+ter-merge (merge commit 5ded62fb) menjadikan korpus
+24 peraturan/91 pasal/10 putusan; pengukuran ulang terhadap
+korpus pasca-PR #85 dicatat pada subbagian terakhir bagian
+ini dan angka pascamerge itulah yang berlaku untuk korpus
+24/91/10. Hold-out
+v1+v2+v3+v4+v5 berstatus korpus penyesuaian (89 kueri dalam
+korpus, 26 luar korpus) untuk penyetelan putaran ini; v6 hanya
+diukur, tidak dipakai menyetel apa pun.
+
+Sasaran putaran ini adalah kegagalan penanda luar korpus
+putaran 5: X04 v5 (pembagian harta pusaka adat matrilineal)
+lolos ambang 0,42 pada skor 0,514 ditarik UU-1-1974-43-2.
+Kueri tetangga waris adat memang mirip leksikal dan semantik
+dengan dokumen waris KHI/UU Perkawinan, tetapi korpus tidak
+memuat norma waris adat; jawaban jujur untuk kueri semacam itu
+adalah penanda di luar korpus, bukan pasal KHI yang dipaksakan.
+Hold-out v6 memuat empat varian tetangga waris adat (X01
+pusaka garis ibu, X02 adat Bali, X03 tanah ulayat, X04
+kerapatan adat) dan dua kueri luar korpus jauh (X05, X06).
+
+Perbaikan yang dinilai putaran ini, dipilih hanya dari data
+penyesuaian v1–v5 (termasuk kegagalan X04 v5 dan X01 v3 yang
+lolos ambang pada 0,420 persis):
+
+1. Pembeda tetangga waris adat: bila kueri memuat penanda adat
+   yang kuat (mis. "adat", "pusaka", "ulayat", "matrilineal",
+   "kerapatan", "mamak", "nagari", "kaum") dan tidak memuat
+   penanda rezim korpus (mis. "KHI", "faraid", "Pengadilan
+   Agama", "Islam", "musyawarah" pembagian KHI-183), dokumen
+   klaster waris menerima penalti pembeda tambahan sehingga
+   skor teratas turun di bawah ambang luar korpus. Besaran
+   penalti dan daftar penanda disetel hanya pada korpus
+   penyesuaian; kueri dalam korpus yang menyebut adat dalam
+   konteks rezim korpus tidak boleh ikut terpenalti.
+2. Penyesuaian ambang luar korpus hanya bila bukti penyesuaian
+   menunjukkan ambang baru tidak menurunkan penanda benar
+   kueri dalam korpus; ambang tidak disetel dari v6.
+3. Klaster pembeda ahli waris pengganti diperluas ke
+   KHI-185-1 (bahan putaran 6 yang dicatat putaran 5: H06 dan
+   V01 gagal karena KHI-185-1 menarik kueri radd dan cucu),
+   disetel dan dinilai pada korpus penyesuaian yang sama.
+
+**Kriteria adopsi (dibekukan di muka):** perbaikan diadopsi
+bila pada korpus penyesuaian v1+v2+v3+v4+v5 (89 dalam korpus,
+26 luar korpus) terpenuhi ketiganya terhadap baseline kode
+putaran 5: (a) penanda luar korpus benar naik >= 1 kueri dan
+mencapai >= 25/26; (b) tepat-1 tidak turun; (c) tiga teratas
+tidak turun. Sasaran keberhasilan pada hold-out v6 beku
+(dilaporkan, bukan syarat penyetelan): penanda luar korpus
+>= 5/6 dengan >= 3 dari 4 varian waris adat benar, tepat-1
+>= baseline v6, dan tiga teratas >= baseline v6. Model
+embedding tetap MiniLM; kriteria model tidak dibuka pada
+putaran ini. Pencarian tetap alat bantu deteksi yang wajib
+diverifikasi manusia terhadap teks resmi, bukan penetapan
+otomatis.
+
+### Hasil putaran 6 (10 Desember 2026)
+
+Baseline kode putaran 5 pada korpus penyesuaian v1–v5
+terhadap korpus main 9289c1da: **tepat-1 51/89, tiga teratas
+80/89, penanda luar korpus benar 24/26**. Angka ini tidak
+sama dengan laporan putaran 5 (44/70, 68/70, 19/20 pada
+v1–v4) karena penyesuaian kini mencakup v5 dan korpus
+bertambah (putusan 5 menjadi 10, pasal 71 menjadi 89);
+X04 v5 ter-replikasi persis pada 0,514 ditarik
+UU-1-1974-43-2 dan X01 v3 tetap lolos ambang pada 0,420
+persis, sama seperti laporan putaran 5.
+
+Varian disetel berurutan hanya pada korpus penyesuaian.
+Penalti adat hanya pada dokumen klaster waris (0,08–0,16)
+tidak menggerakkan penanda luar korpus (tetap 24/26): X04
+v5 turun dari UU-1-1974-43-2 tetapi berhenti di
+UUD-1945-28B-2 pada 0,426, tetap di atas ambang — menekan
+dokumen waris saja memindahkan penariknya, bukan
+menyelesaikan penandanya. Pengurang skor menyeluruh 0,10
+untuk kueri berpenanda adat kuat tanpa penanda rezim korpus
+(setara menaikkan ambang efektif khusus kueri itu) ditambah
+perluasan klaster pembeda pengganti ke KHI-185-1 mencatat
+**tepat-1 51/89, tiga teratas 82/89, luar korpus benar
+25/26**: X04 v5 kini terflag di luar korpus, W03 v4 kembali
+masuk tiga teratas, dan tidak ada regresi tepat-1. Menaikkan
+ambang umum ke 0,43 akan membuat luar korpus 26/26 (X01 v3
+pada 0,420 ikut terflag), tetapi menambah flag keliru
+kueri dalam korpus pada penyesuaian dari 29/89 menjadi
+34/89; sesuai butir 2 kriteria yang dibekukan, ambang umum
+tetap 0,42 dan X01 v3 dicatat apa adanya sebagai sisa.
+Kriteria adopsi terpenuhi (luar korpus naik 1 mencapai
+25/26, tepat-1 tidak turun, tiga teratas naik 2), jadi
+varian pengurang menyeluruh diadopsi.
+
+Hasil akhir v6 dengan kode putaran 6: **tepat-1 12/19, tiga
+teratas 18/19, penanda luar korpus benar 5/6**, melawan
+baseline kode putaran 5 pada v6 yang sama sebesar **tepat-1
+12/19, tiga teratas 17/19, luar korpus 4/6**. Sasaran v6
+yang dibekukan terpenuhi: penanda luar korpus 5/6 dengan 3
+dari 4 varian waris adat benar (X01 pusaka garis ibu, X03
+ulayat, X04 kerapatan adat terflag; X02 adat Bali tetap
+lolos pada 0,474 ditarik UUD-1945-28B-2 dan tidak disetel
+dari v6), tepat-1 sama dengan baseline, tiga teratas naik 1
+(W01 wasiat separuh harta kembali masuk tiga teratas
+sesudah KHI-185-1 masuk klaster pembeda). Sisa kegagalan
+tiga teratas v6: W02 perdamaian pembagian waris (KHI-183
+belum masuk tiga teratas; UU-1-1974-43-2 teratas) — bahan
+putaran 7.
+
+Pembacaan jujur: penanda luar korpus membaik dari 4/6
+menjadi 5/6 pada kueri independen dan sasaran waris adat
+tercapai 3/4, tetapi satu varian adat Bali masih lolos dan
+tepat-1 keseluruhan tetap 12/19 (63%) — pencarian otak
+tetap alat bantu deteksi yang wajib diverifikasi manusia
+terhadap teks resmi, bukan penetapan otomatis. v6 berstatus
+data penyesuaian sesudah putaran ini. Pengukuran awal
+terhadap korpus main 9289c1da (23/89/10); pengukuran ulang
+pada korpus pasca-PR #85 (24/91/10) menyusul di bawah.
+
+### Pengukuran ulang pasca-PR #85 (korpus 24/91/10)
+
+Sesudah PR #85 ter-merge (merge commit 5ded62fb; korpus
+24 peraturan, 91 pasal, 10 putusan/SEMA, 13 konsep; pasal
+baru UU-20-2025-361 dan UU-1-2026-LI-182, baris
+UU-1-2023-622-1-R diperbarui), pengukuran diulang tanpa
+penyetelan apa pun: kode putaran 5 sebagai baseline dan
+kode putaran 6 (pengurang menyeluruh 0,10 + klaster
+KHI-185-1) diukur pada hold-out v6 beku yang sama
+(SHA-256 `3ee7d7d1…` tidak berubah) dan korpus penyesuaian
+v1–v5 yang sama. Hasilnya identik dengan pengukuran
+pra-#85 pada setiap angka:
+
+- Baseline kode putaran 5: penyesuaian v1–v5 tepat-1
+  51/89, tiga teratas 80/89, luar korpus benar 24/26;
+  v6 tepat-1 12/19, tiga teratas 17/19, luar korpus 4/6.
+- Kode putaran 6: penyesuaian v1–v5 tepat-1 51/89, tiga
+  teratas 82/89, luar korpus benar 25/26; v6 tepat-1
+  12/19, tiga teratas 18/19, luar korpus 5/6.
+
+Varian waris adat v6 tidak berubah: X01 pusaka garis ibu
+terflag (skor teratas 0,338), X03 tanah ulayat terflag
+(0,261), X04 kerapatan adat terflag (0,228), dan X02 adat
+Bali tetap lolos pada 0,474 ditarik UUD-1945-28B-2 —
+3 dari 4 varian benar, sama seperti sebelum #85. Dua
+pasal baru #85 tidak masuk tiga teratas kueri mana pun
+pada v6 maupun penyesuaian (kueri pencemaran P01–P03 v6
+tidak berubah peringkatnya), dan sisa kegagalan tiga
+teratas v6 tetap W02 (KHI-183 belum masuk tiga teratas).
+Kriteria adopsi yang dibekukan tetap terpenuhi pada
+korpus 24/91/10, sehingga angka putaran 6 di atas adalah
+angka yang berlaku untuk korpus pascamerge. Pencarian
+tetap alat bantu deteksi yang wajib diverifikasi manusia
+terhadap teks resmi, bukan penetapan otomatis.

@@ -228,7 +228,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
     dan jembatan hukum positif × hukum Islam, semuanya di publik dengan lisensi terbuka —
     hukum yang bisa dibuka, dibaca, dan diuji siapa saja.</p>
     <div class="stats">
-      <div class="stat"><b>3</b><small>modul wawancara terpandu</small></div>
+      <div class="stat"><b>4</b><small>modul wawancara terpandu</small></div>
       <div class="stat"><b>25</b><small>istilah glosarium terbuka</small></div>
       <div class="stat"><b>201</b><small>baris taksonomi masalah hukum</small></div>
       <div class="stat"><b>MIT + CC BY</b><small>lisensi terbuka</small></div>
@@ -237,7 +237,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
       <a class="btn primary" href="#modul">Jelajahi modul</a>
       <a class="btn ghost" href="https://github.com/Sayyidaladam/kesenenlegi">Lihat repo di GitHub</a>
     </div>
-    <div class="honesty"><strong>Status kejujuran.</strong> Ketiga modul wawancara di lab ini berstatus
+    <div class="honesty"><strong>Status kejujuran.</strong> Keempat modul wawancara di lab ini berstatus
     <span class="pill draf">DRAF v0.1</span> — lulus pemeriksaan struktural dan simulasi lokal (kalkulator faraid juga lulus 103 kasus uji), tetapi
     <strong>belum diuji di server Docassemble</strong>. Seperti lab saudara kami
     <a href="https://sayyidaladam.github.io/geometryqu/">geometryqu</a>, setiap klaim di halaman ini berlabel statusnya:
@@ -282,13 +282,14 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
   <div class="wrap">
     <div class="sec-num">2</div>
     <h2>Penjelajah modul</h2>
-    <p class="lead">Tiga wawancara terpandu Docassemble berbahasa Indonesia adalah karya v0.1 lab ini.
-    <strong>Klik satu langkah</strong> untuk membaca pertanyaan dan hasil tiap tahapnya. Ketiganya berstatus
+    <p class="lead">Empat wawancara terpandu Docassemble berbahasa Indonesia adalah karya v0.1 lab ini.
+    <strong>Klik satu langkah</strong> untuk membaca pertanyaan dan hasil tiap tahapnya. Keempatnya berstatus
     <span class="pill draf">DRAF v0.1</span> — struktur mengikuti dokumentasi resmi Docassemble dan lulus
     pemeriksaan lokal, tetapi belum dijalankan di server.</p>
     <div class="tabs">
       <button class="tab active" data-mod="intake"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>Intake Bantuan Hukum</button>
       <button class="tab" data-mod="kuasa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Surat Kuasa Khusus</button>
+      <button class="tab" data-mod="somasi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Somasi (Surat Peringatan)</button>
       <button class="tab" data-mod="faraid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="7" x2="20" y2="7"/><path d="M4 7l-2 5a3.5 3.5 0 0 0 4 0Z"/><path d="M20 7l-2 5a3.5 3.5 0 0 0 4 0Z"/></svg>Kalkulator Waris Faraid</button>
     </div>
     <div class="panel">
@@ -345,7 +346,9 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
     <h3 id="ruang-uji" style="margin-top:34px">Ruang uji: coba sendiri fiturnya</h3>
     <p class="lead">Fitur-fitur lab tidak hanya dipamerkan — di sini Anda dapat mengujinya langsung.
     Semua berjalan di peramban Anda: tidak ada data yang disimpan atau dikirim ke mana pun, dan hasilnya
-    adalah alat uji edukasi, <strong>bukan nasihat hukum</strong>.</p>
+    adalah alat uji edukasi, <strong>bukan nasihat hukum</strong>. Enam alat uji tersedia di bawah ini:
+    kalkulator faraid, <em>issue spotting</em>, simulasi intake, pembuat draf surat kuasa khusus,
+    pencarian pasal korpus, dan pembuat draf somasi.</p>
 
     <div class="vizcard" id="uji-faraid">
       <h3>Uji kalkulator faraid</h3>
@@ -523,6 +526,37 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
       <div id="up-hasil" style="margin-top:12px"></div>
     </div>
 
+    <div class="vizcard" id="uji-somasi">
+      <h3>Uji pembuat draf somasi</h3>
+      <p class="lead">Isi datanya; draf somasi (surat peringatan) tersusun seketika dan dapat diunduh sebagai .txt.
+      Tuntutan dan tenggat wajib diisi — draf kosong ditolak dan tidak dapat dihasilkan. Alat ini meniru
+      wawancara somasi lab dalam bentuk ringkas (wawancara penuh juga menanyakan upaya yang sudah ditempuh
+      dan bukti pendukung); wawancara Docassemble sesungguhnya <strong>belum diuji di server</strong>,
+      hasilnya <strong>bukan nasihat hukum</strong>, dan drafnya wajib ditinjau advokat sebelum dikirim.</p>
+      <div class="uji-form">
+        <label>Jenis pengirim<select id="usom-jenis"><option value="perorangan">Perorangan</option><option value="badan">Badan hukum</option></select></label>
+        <label>Nama pengirim<input id="usom-nama" type="text" placeholder="Nama lengkap / nama badan hukum"></label>
+        <label>Nama wakil &amp; jabatan (bila badan hukum)<input id="usom-wakil" type="text" placeholder="mis. Andi Pratama, Direktur Utama"></label>
+        <label>Alamat pengirim<input id="usom-alamatPengirim" type="text" placeholder="Alamat domisili / kantor pengirim"></label>
+        <label>Nama penerima<input id="usom-penerima" type="text" placeholder="Nama penerima somasi"></label>
+        <label>Alamat penerima<input id="usom-alamatPenerima" type="text" placeholder="Alamat tujuan pengiriman"></label>
+        <label>Dasar hubungan hukum<select id="usom-dasar"><option>Perjanjian tertulis</option><option>Utang piutang</option><option>Perbuatan melawan hukum</option><option>Lainnya</option></select></label>
+        <label>Tuntutan pokok (Rp, bila berupa uang)<input id="usom-pokok" type="number" min="0" placeholder="mis. 25000000"></label>
+        <label>Bunga / denda (bila ada)<input id="usom-bunga" type="text" placeholder="mis. bunga 1% per bulan sejak 3 April 2026"></label>
+        <label>Tenggat (hari sejak surat diterima)<input id="usom-tenggatHari" type="number" min="1" placeholder="mis. 14"></label>
+        <label>atau tenggat tanggal tertentu<input id="usom-tenggatTanggal" type="text" placeholder="mis. 31 Desember 2026"></label>
+        <label>Bila tenggat terlewati<select id="usom-akibat"><option value="perdata">Menempuh jalur hukum perdata (gugatan ke pengadilan)</option><option value="mediasi">Mengajukan penyelesaian sengketa (mediasi / lembaga penyelesaian sengketa)</option><option value="instansi">Melaporkan kepada instansi berwenang</option></select></label>
+        <label>Kota surat<input id="usom-kota" type="text" placeholder="mis. Gresik"></label>
+        <label>Tanggal surat<input id="usom-tanggal" type="text" placeholder="mis. 10 Desember 2026"></label>
+        <label>Nomor surat (opsional)<input id="usom-nomor" type="text" placeholder="mis. 001/SOM/XII/2026"></label>
+        <label style="grid-column:1/-1">Rincian dasar hubungan hukum<textarea id="usom-rincian" placeholder="mis. Perjanjian No. 04/PJB/2026 tanggal 2 Februari 2026, Pasal 5 tentang kewajiban pembayaran"></textarea></label>
+        <label style="grid-column:1/-1">Uraian wanprestasi / perbuatan<textarea id="usom-uraian" placeholder="Ceritakan kewajiban yang tidak dipenuhi atau perbuatan yang terjadi, sejak kapan, dan akibatnya"></textarea></label>
+        <label style="grid-column:1/-1">Tindakan yang diminta (wajib)<textarea id="usom-tindakan" placeholder="mis. Membayar lunas seluruh utang beserta bunganya kepada Pengirim"></textarea></label>
+      </div>
+      <button class="vizbtn" onclick="ujiSomasi()">Susun draf somasi</button>
+      <div id="usom-hasil" style="margin-top:12px"></div>
+    </div>
+
     <h3 style="margin-top:34px">Coba: dari masalah ke jalur awal</h3>
     <p class="lead">Demo edukasi singkat berbasis <strong>taksonomi masalah hukum Indonesia</strong> lab ini
     (201 baris: 13 bidang, 59 kategori, 129 sub-isu) — pilih satu bidang untuk melihat forum utama dan kategori terkaitnya
@@ -591,6 +625,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
         <ul>
           <li><strong>Intake bantuan hukum</strong> <span class="pill draf">DRAF v0.1</span></li>
           <li><strong>Surat kuasa khusus</strong> <span class="pill draf">DRAF v0.1</span></li>
+          <li><strong>Somasi (surat peringatan)</strong> <span class="pill draf">DRAF v0.1</span></li>
           <li>Taksonomi masalah hukum Indonesia v0.2 (13 bidang · 59 kategori · 129 sub-isu) <span class="pill terbit">TERBIT</span></li>
         </ul></div>
       <div class="mid"><b>Mesin yang sama</b><br>wawancara terpandu Docassemble<br>berbahasa Indonesia</div>
@@ -702,6 +737,10 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
         <td>Lulus: termasuk simulasi dua skenario (perorangan &amp; badan hukum) dan render draf</td>
         <td>Belum diuji di server Docassemble</td>
         <td><span class="pill draf">DRAF v0.1</span></td></tr>
+      <tr><td><strong>Somasi (Surat Peringatan)</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
+        <td>Lulus: pemeriksa berkas, validasi tekstual (YAML 20 dokumen, attachment dirujuk, 25 ekspresi Mako terdefinisi), simulasi 4 skenario (utang perorangan, wanprestasi badan hukum, tuntutan kosong ditolak, tenggat 0 hari ditolak) dan render draf</td>
+        <td>Belum diuji di server Docassemble</td>
+        <td><span class="pill draf">DRAF v0.1</span></td></tr>
       <tr><td><strong>Kalkulator Waris Faraid</strong><div class="prog"><i class="on"></i><i class="on"></i><i class="off"></i><small>struktur ✔ · simulasi ✔ · server ○</small></div></td>
         <td>Lulus: 103/103 kasus uji terhadap implementasi referensi berpecahan eksak, termasuk mode muqasamah Syafi'i, akdariyyah, mode KHI v0.3 (ahli waris pengganti Pasal 185 dengan tiga mekanika batas, anak luar kawin bercabang, wasiat wajibah terhitung, saringan Pasal 171 huruf c/173, keponakan SEMA 3/2015), radd (jumhur vs Pasal 193 KHI), serta cakupan saudara seayah (Pasal 182), paman dan anak laki-laki paman (Pasal 174), dan penegas munasakhah</td>
         <td>Belum diuji di server Docassemble</td>
@@ -728,6 +767,7 @@ pre.draf{background:#fffdf4;border:1px solid var(--line);border-radius:10px;padd
     <ul class="roadmap">
       <li class="done">✔ v0.1 — repo berdiri: peta riset, wawancara intake bantuan hukum, glosarium awal, CI</li>
       <li class="done">✔ Modul surat kuasa khusus (perorangan &amp; badan hukum) — draf v0.1</li>
+      <li class="done">✔ Modul somasi (surat peringatan) — draf v0.1, simulasi 4 skenario lulus lokal</li>
       <li class="done">✔ Kalkulator waris <em>farā'iḍ</em> sebagai wawancara terpandu — mode muqasamah Syafi'i, mode KHI v0.3 (cabang anak luar kawin, saringan 171c/173, keponakan SEMA, wasiat wajibah terhitung), radd, saudara seayah, paman, anak laki-laki paman, dan penegas munasakhah (103/103 kasus uji lulus lokal)</li>
       <li class="done">✔ Taksonomi masalah hukum Indonesia v0.2 — 13 bidang, 59 kategori, 129 sub-isu (hasil audit adversarial AI)</li>
       <li class="done">✔ Halaman lab publik <strong>Kesenen Legi</strong> tayang di GitHub Pages, mengikuti pola geometryqu</li>
@@ -803,6 +843,17 @@ const MODUL = {
       {t:"Penerima kuasa", d:"Satu atau lebih advokat penerima kuasa, masing-masing dengan nomor KTA PERADI."},
       {t:"Ruang lingkup kuasa", d:"Keperluan khusus pemberian kuasa, pengadilan atau lembaga tujuan, pihak lawan, nomor perkara bila sudah ada, tindakan yang dikuasakan, dan hak substitusi."},
       {t:"Masa berlaku & hasil", d:"Masa berlaku kuasa, lalu ringkasan dan draf surat kuasa khusus siap ditinjau advokat sebelum ditandatangani di atas materai."}
+    ]
+  },
+  somasi: {
+    desc: "<strong>Somasi (Surat Peringatan)</strong> — surat resmi yang menyatakan adanya wanprestasi atau perbuatan yang merugikan, merinci tuntutan pemenuhannya, dan memberi tenggat sebelum langkah hukum berikutnya ditempuh. Pengirim dapat berupa perorangan atau badan hukum; hasilnya draf siap ditinjau advokat sebelum dikirim. Ini alat bantu penyusunan draf, <strong>bukan nasihat hukum</strong>, dan wawancara penyusunnya <strong>belum diuji di server</strong>.",
+    src: "https://github.com/Sayyidaladam/kesenenlegi/blob/main/docassemble/kesenenlegi/data/questions/somasi.yml",
+    steps: [
+      {t:"Pengirim & penerima", d:"Jenis pengirim (perorangan atau badan hukum) beserta identitasnya, lalu nama, jabatan, dan alamat penerima somasi."},
+      {t:"Dasar & uraian", d:"Dasar hubungan hukum (perjanjian tertulis, utang piutang, perbuatan melawan hukum, atau lainnya) beserta rinciannya, uraian wanprestasi atau perbuatan, upaya yang sudah ditempuh, dan bukti pendukung yang dimiliki."},
+      {t:"Rincian tuntutan", d:"Tuntutan pokok dalam rupiah bila berupa uang, bunga atau denda bila ada beserta dasarnya, dan tindakan konkret yang diminta dari penerima — tuntutan wajib diisi, draf kosong tidak dapat dihasilkan."},
+      {t:"Tenggat & akibat hukum", d:"Tenggat pemenuhan sebagai jumlah hari sejak surat diterima atau tanggal tertentu, dan akibat hukum yang dinyatakan secara wajar bila tenggat terlewati, misalnya menempuh jalur hukum perdata."},
+      {t:"Hasil: ringkasan + draf", d:"Kota dan tanggal surat, ringkasan somasi, dan draf surat peringatan dengan blok tanda tangan bermaterai — wajib ditinjau advokat sebelum dikirim."}
     ]
   },
   faraid: {
@@ -1932,6 +1983,36 @@ function ujiKuasa(){
   document.getElementById("uk-unduh").onclick=()=>{const b=new Blob([draf],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="draf-surat-kuasa-uji.txt";a.click();};
 }
 // --- Pencarian pasal korpus ---
+// --- Draf somasi ---
+function ujiSomasi(){
+  const g=id=>document.getElementById(id).value.trim();
+  const box=document.getElementById("usom-hasil");
+  const kurang=[];
+  if(!g("usom-nama")) kurang.push("nama pengirim");
+  if(!g("usom-penerima")) kurang.push("nama penerima");
+  if(!g("usom-uraian")) kurang.push("uraian wanprestasi/perbuatan");
+  if(!g("usom-tindakan")) kurang.push("tindakan yang diminta (tuntutan)");
+  const hariRaw=g("usom-tenggatHari"), hari=Number(hariRaw);
+  const hariSah=hariRaw!==""&&Number.isFinite(hari)&&hari>=1;
+  if(!hariSah&&!g("usom-tenggatTanggal")) kurang.push("tenggat pemenuhan (hari minimal 1 atau tanggal tertentu)");
+  if(!g("usom-kota")) kurang.push("kota surat");
+  const pokokRaw=g("usom-pokok"), pokok=Number(pokokRaw);
+  if(pokokRaw!==""&&(!Number.isFinite(pokok)||pokok<0)) kurang.push("tuntutan pokok yang sah (angka nol atau lebih)");
+  if(kurang.length){box.innerHTML="<p><strong>Draf tidak disusun.</strong> Isian wajib belum lengkap: "+esc(kurang.join(", "))+". Draf kosong tidak dapat dihasilkan — lengkapi tuntutan dan tenggatnya terlebih dahulu.</p>";return;}
+  const jenis=document.getElementById("usom-jenis").value;
+  const pengirim=jenis==="badan"? g("usom-nama")+" (badan hukum)"+(g("usom-wakil")?", diwakili "+g("usom-wakil"):"") : g("usom-nama");
+  const dasar=document.getElementById("usom-dasar").value;
+  const akibatMap={perdata:"menempuh jalur hukum perdata, termasuk mengajukan gugatan ke pengadilan yang berwenang",mediasi:"mengajukan penyelesaian sengketa melalui mediasi atau lembaga penyelesaian sengketa yang berwenang",instansi:"melaporkan hal ini kepada instansi yang berwenang sesuai ketentuan peraturan perundang-undangan"};
+  const akibat=akibatMap[document.getElementById("usom-akibat").value]||akibatMap.perdata;
+  const tenggat=hariSah? "paling lambat "+Math.floor(hari)+" hari sejak surat ini diterima" : "paling lambat pada tanggal "+g("usom-tenggatTanggal");
+  const baris=[g("usom-kota")+", "+(g("usom-tanggal")||"...................."),"","Nomor: "+(g("usom-nomor")||"___/SOM/___"),"Perihal: Somasi / Surat Peringatan atas Wanprestasi","","Kepada Yth.",g("usom-penerima")+(g("usom-alamatPenerima")?"\ndi "+g("usom-alamatPenerima"):""),"","Dengan hormat,","","Yang bertanda tangan di bawah ini: "+pengirim+(g("usom-alamatPengirim")?", beralamat di "+g("usom-alamatPengirim"):"")+", selanjutnya disebut Pengirim,","","melalui surat ini menyampaikan somasi (peringatan resmi) sehubungan dengan dasar hubungan hukum: "+dasar+(g("usom-rincian")?" — "+g("usom-rincian"):"")+".","","Uraian wanprestasi/perbuatan: "+g("usom-uraian"),"","Berdasarkan hal tersebut, Pengirim meminta Penerima memenuhi tuntutan berikut:"];
+  if(pokokRaw!==""&&pokok>0) baris.push("- Membayar tuntutan pokok sebesar "+rpFmt(pokok)+".");
+  if(g("usom-bunga")) baris.push("- Membayar bunga/denda: "+g("usom-bunga"));
+  baris.push("- "+g("usom-tindakan"),"","Pemenuhan tuntutan tersebut kami minta "+tenggat+". Pengirim membuka kesempatan penyelesaian secara baik-baik sebelum tenggat berakhir.","","Apabila sampai tenggat tersebut tuntutan di atas tidak dipenuhi, Pengirim akan "+akibat+".","","Demikian somasi ini disampaikan agar menjadi perhatian dan ditindaklanjuti sebagaimana mestinya.","","(DRAF UJI — dihasilkan simulasi lab, bukan dokumen resmi; bukan nasihat hukum dan wajib ditinjau advokat sebelum dikirim)","","Hormat kami,","","Pengirim,","","(materai Rp10.000"+(jenis==="badan"?" dan stempel perusahaan":"")+")","",pengirim);
+  const draf=baris.join("\n");
+  box.innerHTML='<pre class="draf">'+esc(draf)+'</pre><button class="vizbtn" id="usom-unduh">Unduh .txt</button> <button class="vizbtn" onclick="navigator.clipboard.writeText(document.querySelector(\'#usom-hasil pre\').textContent)">Salin</button><p class="viznote">Draf uji ini belum diuji di server dan bukan nasihat hukum — wajib ditinjau advokat sebelum dikirim. Kirim somasi dengan cara yang dapat dibuktikan penerimaannya dan simpan bukti pengirimannya.</p>';
+  document.getElementById("usom-unduh").onclick=()=>{const b=new Blob([draf],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="draf-somasi-uji.txt";a.click();};
+}
 function ujiPasal(){
   const q=document.getElementById("up-q").value.trim().toLowerCase(); const box=document.getElementById("up-hasil");
   if(q.length<3){box.innerHTML="<p>Ketik minimal tiga huruf.</p>";return;}

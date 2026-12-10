@@ -499,3 +499,164 @@ korpus 24/91/10, sehingga angka putaran 6 di atas adalah
 angka yang berlaku untuk korpus pascamerge. Pencarian
 tetap alat bantu deteksi yang wajib diverifikasi manusia
 terhadap teks resmi, bukan penetapan otomatis.
+
+## Putaran 7 (11 Desember 2026) — kriteria dibekukan sebelum pengukuran
+
+Hold-out v7 (`tests/otak/korpus_holdout_kueri_v7.json`, 25 kueri:
+19 dalam korpus, 6 luar korpus) dibekukan 11 Desember 2026
+sebelum pengukuran apa pun pada putaran ini, SHA-256
+`7dd10a60f9ca1f7869e26772057cb8d16ea065435f5d261aec99d65c415977f5`.
+Korpus saat pembekuan: main 13b5e60d (25 peraturan, 100 pasal,
+10 putusan/SEMA, 13 konsep) ditambah ingest putaran 7 di bawah
+(25 peraturan, 102 pasal, 11 putusan/SEMA). Hold-out
+v1+v2+v3+v4+v5+v6 berstatus korpus penyesuaian (108 kueri dalam
+korpus, 32 luar korpus) untuk penyetelan putaran ini; v7 hanya
+diukur, tidak dipakai menyetel apa pun.
+
+Sasaran putaran ini adalah sisa kegagalan putaran 6: varian
+waris adat Bali X02 v6 lolos penanda luar korpus pada skor
+0,474 ditarik UUD-1945-28B-2 (luar korpus 5/6; varian adat 3/4
+benar), dan W02 v6 (perdamaian pembagian waris KHI-183) belum
+masuk tiga teratas.
+
+Perkayaan korpus waris adat (dikerjakan sebelum pembekuan v7,
+hanya baris terverifikasi kata demi kata dari sumber resmi):
+
+1. `UUD-1945-18B-2` — pengakuan kesatuan masyarakat hukum adat
+   beserta hak tradisionalnya; bunyi pasal terverifikasi dari
+   naskah UUD 1945 JDIH DPR dan sumber UUD korpus.
+2. `UU-3-2006-PENJUMUM` — Penjelasan Umum UU 3/2006 menyatakan
+   kalimat pilihan hukum pembagian warisan pada Penjelasan
+   Umum UU 7/1989 dinyatakan dihapus; terverifikasi kata demi
+   kata dari PDF resmi JDIH DPR UU 3/2006, bersama Penjelasan
+   Pasal 49 huruf b tentang pengertian waris.
+3. `MA-4766KPDT-1998` — kaidah yurisprudensi waris adat Bali
+   (perempuan Bali berhak atas harta peninggalan pewaris
+   walaupun sistem pewarisan Bali menganut mayorat laki-laki),
+   dibaca dari laman Yurisprudensi Waris Adat Direktori
+   Putusan Mahkamah Agung; teks putusan asli belum dibaca utuh
+   dan dicatat apa adanya pada baris korpus.
+
+Temuan batas perkayaan: norma substantif pembagian waris adat
+(purusa/predana, sentana rajeg, pusaka tinggi, sanksi adat)
+tidak terkodifikasi dalam peraturan negara; rujukan yang ada
+adalah yurisprudensi MA dan keputusan majelis adat yang bukan
+sumber negara resmi yang dapat diverifikasi kata demi kata
+dari laman resmi. KUHPerdata Buku II Bab XII tidak diingest
+pada putaran ini: keberlakuan waris BW bagi kelompok adat
+tidak ditentukan oleh BW sendiri (golongan penduduk dan
+penundukan), sehingga mengingest pasal BW tanpa norma
+keberlakuannya berisiko menyesatkan; taksonomi WAR-02 sudah
+memuat kategorinya untuk ingest kelak yang disertai norma
+keberlakuan. UU 1/1974 Pasal 66 tidak diingest karena isinya
+pencabutan peraturan perkawinan lama sejauh telah diatur UU
+Perkawinan, bukan norma waris adat. Dengan ingest di atas,
+korpus kini menjawab pertanyaan jembatan waris adat (forum
+dan pilihan hukum, pengakuan masyarakat hukum adat, kaidah
+yurisprudensi perempuan Bali), sedangkan mekanika substantif
+pembagian adat tetap di luar korpus dan harus tetap terflag
+penanda luar korpus.
+
+Perbaikan yang dinilai putaran ini, disetel hanya pada korpus
+penyesuaian v1–v6 dan kueri kurasi:
+
+1. Pembeda tetangga waris adat putaran 6 (pengurang menyeluruh
+   0,10) ditinjau ulang terhadap korpus yang kini memuat
+   dokumen jembatan adat: penalti tidak boleh menekan dokumen
+   jembatan yang memang menjawab kueri, dan tidak boleh
+   membuka jalan bagi dokumen tetangga non-jembatan
+   (UUD-1945-28B-2 dan sejenisnya) pada kueri adat substantif.
+   Bentuk dan besaran dipilih dari bukti penyesuaian saja.
+2. Pengayaan `frasa_kunci` bahasa warga pada pasal sasaran
+   kegagalan penyesuaian (antara lain KHI-183 perdamaian
+   pembagian), diturunkan dari substansi norma.
+3. Pembeda klaster dokumen penarik berulang pada penyesuaian
+   (mis. UU-1-1974-43-2) mengikuti pola pembeda putaran 3/5,
+   bila bukti penyesuaian mendukungnya.
+4. Ambang umum 0,42 dipertahankan kecuali bukti penyesuaian
+   menunjukkan ambang baru tidak menurunkan penanda benar
+   kueri dalam korpus; ambang tidak disetel dari v7.
+
+**Kriteria adopsi (dibekukan di muka):** perbaikan diadopsi
+bila pada korpus penyesuaian v1+v2+v3+v4+v5+v6 terhadap
+baseline kode putaran 6 pada korpus yang sama terpenuhi
+ketiganya: (a) tepat-1 tidak turun; (b) tiga teratas tidak
+turun; (c) penanda luar korpus benar tidak turun. Perlakuan
+X02 v6 dibekukan di muka: sesudah ingest MA-4766KPDT-1998,
+kueri Bali v6 itu secara substansi dijawab kaidah
+yurisprudensi, sehingga pada pengukuran penyesuaian X02 v6
+dikeluarkan dari denominator luar korpus (31 kueri luar) dan
+dilaporkan terpisah — keberhasilan untuk X02 v6 adalah
+MA-4766KPDT-1998 masuk tiga teratas, bukan terflag. Sasaran
+keberhasilan pada hold-out v7 beku (dilaporkan, bukan syarat
+penyetelan): penanda luar korpus >= 5/6 dengan >= 3 dari 4
+varian waris adat substantif benar, dua kueri jembatan waris
+adat (W01, W02) masuk tiga teratas, tepat-1 >= baseline v7,
+dan tiga teratas >= baseline v7. Model embedding tetap
+MiniLM; kriteria model tidak dibuka pada putaran ini.
+Pencarian tetap alat bantu deteksi yang wajib diverifikasi
+manusia terhadap teks resmi, bukan penetapan otomatis.
+
+### Hasil putaran 7 (11 Desember 2026)
+
+Baseline kode putaran 6 pada hold-out v7 dengan korpus main
+13b5e60d apa adanya: **tepat-1 10/19, tiga teratas 15/19,
+penanda luar korpus benar 6/6** (varian adat substantif 4/4
+terflag). Baseline yang sama pada korpus penyesuaian v1–v6
+terhadap korpus diperkaya putaran 7: tepat-1 64/108, tiga
+teratas 100/108, luar korpus benar 30/31 (X02 v6 dikeluarkan
+dari denominator sesuai perlakuan yang dibekukan; X01 v3
+tetap lolos ambang pada skor 0,420 persis, sama seperti
+putaran 5–6).
+
+Varian disetel berurutan hanya pada korpus penyesuaian dan
+10 kueri kurasi. Varian pertama (frasa KHI-183/193/185-2,
+POJK-22-2023-72-78, UU-3-2006-49; pembeda UU-1-1974-43-2
+dan wasiat wajibah beda agama; pengurang adat 0,12 dengan
+penanda substantif dan rezim jembatan) mencatat tepat-1
+65/108, tiga teratas 102/108, luar korpus 30/31, tetapi
+K03 v3/v4 regresi keluar tiga teratas karena frasa
+pengaduan belum cocok berurutan. Varian kedua (frasa
+pengaduan "tidak ada jawaban" dan sejenisnya, frasa
+KHI-183/193 tambahan, KHI-209-2 masuk klaster wasiat
+wajibah, pembeda KHI-201/195-2 dan UUD-1945-28B-2)
+mencatat **tepat-1 72/108, tiga teratas 107/108, luar
+korpus benar 30/31**, dengan X02 v6 teratas
+MA-4766KPDT-1998 (skor 0,536) dan flag keliru kueri dalam
+korpus 33/108 melawan 34/108 pada baseline. Kriteria
+adopsi terpenuhi (tepat-1 naik 8, tiga teratas naik 7, luar
+korpus tidak turun), jadi varian kedua diadopsi. Sisa
+kegagalan penyesuaian: H03 v1 (KHI-209-2 teratas padahal
+harapan beku v1 adalah KHI-209-1; secara substansi
+KHI-209-2 adalah ayat yang menjawab anak angkat penerima
+wasiat wajibah, jadi kegagalan ini adalah ketidaksesuaian
+harapan v1, bukan salah peringkat) dan X01 v3 pada 0,420
+persis.
+
+Hasil akhir v7 dengan kode putaran 7: **tepat-1 13/19, tiga
+teratas 17/19, penanda luar korpus benar 6/6**, melawan
+baseline 10/19, 15/19, 6/6. Sasaran v7 yang dibekukan
+terpenuhi seluruhnya: luar korpus 6/6 dengan 4 dari 4
+varian waris adat substantif terflag (X01 awig-awig/purusa
+0,169; X02 pusaka tinggi Minangkabau 0,251; X03 tanah
+marga Batak 0,365; X04 musyawarah tetua adat Dayak 0,411 —
+yang terakhir dekat ambang 0,42 dan dicatat apa adanya),
+dua kueri jembatan waris adat tepat-1 (W01 pilihan hukum
+-> UU-3-2006-49 dengan UU-3-2006-PENJUMUM kedua; W02
+perempuan Bali -> MA-4766KPDT-1998), tepat-1 naik 3, dan
+tiga teratas naik 2 dari baseline. Nasib varian Bali
+putaran 6: X02 v6 yang lolos pada 0,474 kini dijawab
+kaidah yurisprudensi MA-4766KPDT-1998 sebagai peringkat
+pertama, dan varian Bali substantif v7 (X01 sentana rajeg)
+tetap terflag di luar korpus.
+
+Pembacaan jujur: dua kueri dalam korpus v7 belum masuk tiga
+teratas — W03 (kesepakatan membagi rata -> KHI-183 ditarik
+UU-2-2004-6-7 perjanjian bersama bipartit) dan K01 (SLIK
+sesudah lunas ditarik konsep kontak darurat) — keduanya
+bahan putaran 8 dan tidak disetel dari v7. Tepat-1
+keseluruhan 13/19 (68%) pada kueri independen menegaskan
+pencarian otak tetap alat bantu deteksi yang wajib
+diverifikasi manusia terhadap teks resmi, bukan penetapan
+otomatis. v7 berstatus data penyesuaian sesudah putaran
+ini.

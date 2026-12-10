@@ -62,6 +62,30 @@ putusan/konsep, mengikuti pola tests/taksonomi/pencocok_semantik.py:
   luar korpus 5/6 (baseline 10/19, 13/19, 5/6). Rincian di
   riset/holdout-pencarian-otak.md bagian Putaran 5.
 
+- Putaran 7: korpus diperkaya dokumen jembatan waris adat
+  terverifikasi (UUD-1945-18B-2 pengakuan masyarakat hukum
+  adat, UU-3-2006-PENJUMUM penghapusan pilihan hukum waris,
+  MA-4766KPDT-1998 kaidah perempuan Bali), sehingga kueri
+  Bali X02 v6 kini dijawab kaidah yurisprudensi dan
+  dikeluarkan dari denominator luar korpus penyesuaian.
+  Pengurang adat menjadi 0,12 dengan penanda substantif adat
+  daerah (awig-awig, purusa, marga, sanksi adat, dan
+  sejenisnya) dan pengecualian rezim korpus diperluas ke
+  penanda jembatan (masyarakat hukum adat, pilihan hukum,
+  yurisprudensi, perempuan Bali); pembeda ditambah untuk
+  UU-1-1974-43-2, wasiat wajibah beda agama
+  (MA-368/51/16 K/AG), KHI-201/195-2, UUD-1945-28B-2, dan
+  KHI-209-2 masuk klaster wasiat wajibah; frasa_kunci
+  diperkaya pada KHI-183, KHI-193, KHI-185-2,
+  POJK-22-2023-72-78, dan UU-3-2006-49. Penyetelan hanya
+  memakai korpus penyesuaian v1-v6 dan kueri kurasi:
+  tepat-1 72/108 dan tiga teratas 107/108 melawan baseline
+  kode putaran 6 sebesar 64/108 dan 100/108 pada korpus
+  yang sama (luar korpus sama 30/31, X02 v6 teratas
+  MA-4766KPDT-1998), memenuhi kriteria adopsi yang
+  dibekukan sebelum pengukuran. Hasil hold-out v7 ada di
+  riset/holdout-pencarian-otak.md bagian Putaran 7.
+
 Model bawaan: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 (ONNX melalui fastembed). Model diunduh sekali lalu berjalan lokal.
 
@@ -227,7 +251,7 @@ KLASTER_PEMBEDA = (
       "wafat sebelum", "meninggal sebelum", "meninggal duluan",
       "sudah meninggal", "cucu", "digantikan",
       "kedudukan orang tua")),
-    ({"KHI-209-1", "wasiat-wajibah-209"},
+    ({"KHI-209-1", "KHI-209-2", "wasiat-wajibah-209"},
      ("anak angkat", "mengangkat anak", "wasiat wajibah",
       "orang tua angkat", "diangkat anak")),
     ({"pekerja-platform-kemitraan", "UU-27-2026-102-2-4",
@@ -250,6 +274,32 @@ KLASTER_PEMBEDA = (
     ({"UU-8-1999-4"},
      ("hak konsumen", "keamanan", "keselamatan", "kenyamanan",
       "advokasi", "penyelesaian sengketa", "barang dan jasa")),
+    # Putaran 7: UU-1-1974-43-2 (delegasi PP kedudukan anak
+    # luar kawin) menarik kueri waris umum pada penyesuaian
+    # v1-v6 (W02 v6 teratas) padahal substansinya delegasi,
+    # bukan pembagian waris; dokumen wasiat wajibah beda
+    # agama menarik kueri penghalang waris beda agama (H02 v1)
+    # yang dijawab KHI-171-C.
+    ({"UU-1-1974-43-2"},
+     ("peraturan pemerintah", "delegasi", "kedudukan anak",
+      "anak luar kawin", "luar kawin")),
+    ({"MA-368KAG-1995", "MA-51KAG-1999", "MA-16KAG-2010"},
+     ("wasiat wajibah", "tetap menerima", "tetap mendapat",
+      "jalan agar", "walaupun terhalang", "meskipun terhalang",
+      "meskipun bukan ahli waris")),
+    # Putaran 7: KHI-201/195-2 (batas wasiat sepertiga)
+    # menarik kueri sisa radd dan perdamaian pembagian pada
+    # penyesuaian; UUD-1945-28B-2 (hak anak) menarik kueri
+    # waris berunsur anak perempuan yang bukan soal
+    # kekerasan/diskriminasi anak (H06 v1). Tidak ada kueri
+    # penyesuaian yang berharapan UUD-1945-28B-2.
+    ({"KHI-201", "KHI-195-2"},
+     ("wasiat", "sepertiga", "berwasiat", "memberikan harta",
+      "tetangga", "bukan ahli waris")),
+    ({"UUD-1945-28B-2"},
+     ("kekerasan", "diskriminasi", "perlindungan anak",
+      "tumbuh dan berkembang", "kelangsungan hidup",
+      "hak anak")),
 )
 
 
@@ -318,17 +368,34 @@ def _penalti_pembeda(kueri, id_dokumen):
 # disetel hanya pada korpus penyesuaian v1-v5; ambang umum
 # 0,42 dipertahankan karena menaikkannya menambah flag
 # keliru kueri dalam korpus pada penyesuaian.
-PENALTI_ADAT = 0.10
+PENALTI_ADAT = 0.12
 PENANDA_ADAT = (
     "adat", "pusaka", "ulayat", "matrilineal", "patrilineal",
     "kerapatan", "mamak", "nagari", "kaum", "garis ibu",
     "garis keturunan ibu", "harta pusaka", "tanah ulayat",
     "waris adat", "kemenakan",
+    # Putaran 7: penanda substantif adat daerah yang pada
+    # korpus penyesuaian dan kueri kurasi menandai mekanika
+    # pembagian adat di luar korpus (Bali, Batak, Dayak,
+    # Minangkabau). Penanda ini hanya mengaktifkan pengurang
+    # menyeluruh; kueri berpenanda rezim korpus dikecualikan.
+    "awig-awig", "pakraman", "purusa", "predana", "sentana",
+    "kawin keluar", "marga", "batak", "dayak", "minangkabau",
+    "sanksi adat", "tetua adat", "mayorat", "tanah marga",
 )
 PENANDA_REZIM_KORPUS = (
     "khi", "faraid", "pengadilan agama", "kompilasi hukum islam",
     "hukum islam", "musyawarah", "perdamaian", "wasiat wajibah",
     "anak angkat", "ahli waris pengganti",
+    # Putaran 7: korpus kini memuat dokumen jembatan waris
+    # adat (UUD-1945-18B-2, UU-3-2006-PENJUMUM,
+    # MA-4766KPDT-1998), sehingga kueri yang menanyakan
+    # pengakuan, forum, pilihan hukum, atau kaidah
+    # yurisprudensi adat adalah kueri dalam korpus dan tidak
+    # menerima pengurang adat.
+    "masyarakat hukum adat", "hak tradisional", "pilihan hukum",
+    "hak opsi", "yurisprudensi", "putusan mahkamah agung",
+    "perempuan bali", "anak perempuan bali", "pengadilan negeri",
 )
 
 

@@ -348,11 +348,13 @@ Hold-out v6 (`tests/otak/korpus_holdout_kueri_v6.json`, 25 kueri:
 19 dalam korpus, 6 luar korpus) dibekukan 10 Desember 2026
 sebelum pengukuran apa pun pada putaran ini, SHA-256
 `3ee7d7d1abb014a5fe30e5c414f153be3cd3947e6adf9272069df3279e9e43d4`.
-Korpus saat pengukuran: main 9289c1da (23 peraturan, 89 pasal,
-10 putusan/SEMA, 13 konsep). PR #85 yang sedang terbuka akan
-menjadikan korpus 24 peraturan/91 pasal/10 putusan sesudah
-ter-merge 11 Desember WIB; pengukuran putaran ini terhadap
-korpus main saat ini dan selisihnya dicatat di sini. Hold-out
+Korpus saat pengukuran awal: main 9289c1da (23 peraturan,
+89 pasal, 10 putusan/SEMA, 13 konsep). PR #85 sesudah itu
+ter-merge (merge commit 5ded62fb) menjadikan korpus
+24 peraturan/91 pasal/10 putusan; pengukuran ulang terhadap
+korpus pasca-PR #85 dicatat pada subbagian terakhir bagian
+ini dan angka pascamerge itulah yang berlaku untuk korpus
+24/91/10. Hold-out
 v1+v2+v3+v4+v5 berstatus korpus penyesuaian (89 kueri dalam
 korpus, 26 luar korpus) untuk penyetelan putaran ini; v6 hanya
 diukur, tidak dipakai menyetel apa pun.
@@ -459,8 +461,41 @@ tercapai 3/4, tetapi satu varian adat Bali masih lolos dan
 tepat-1 keseluruhan tetap 12/19 (63%) — pencarian otak
 tetap alat bantu deteksi yang wajib diverifikasi manusia
 terhadap teks resmi, bukan penetapan otomatis. v6 berstatus
-data penyesuaian sesudah putaran ini. Pengukuran terhadap
-korpus main 9289c1da (23/89/10); sesudah PR #85 ter-merge
-korpus menjadi 24/91/10 dan angka dapat bergeser, sehingga
-pengukuran ulang pada korpus pasca-PR #85 dicatat sebagai
-pekerjaan lanjutan sebelum PR putaran ini di-merge.
+data penyesuaian sesudah putaran ini. Pengukuran awal
+terhadap korpus main 9289c1da (23/89/10); pengukuran ulang
+pada korpus pasca-PR #85 (24/91/10) menyusul di bawah.
+
+### Pengukuran ulang pasca-PR #85 (korpus 24/91/10)
+
+Sesudah PR #85 ter-merge (merge commit 5ded62fb; korpus
+24 peraturan, 91 pasal, 10 putusan/SEMA, 13 konsep; pasal
+baru UU-20-2025-361 dan UU-1-2026-LI-182, baris
+UU-1-2023-622-1-R diperbarui), pengukuran diulang tanpa
+penyetelan apa pun: kode putaran 5 sebagai baseline dan
+kode putaran 6 (pengurang menyeluruh 0,10 + klaster
+KHI-185-1) diukur pada hold-out v6 beku yang sama
+(SHA-256 `3ee7d7d1…` tidak berubah) dan korpus penyesuaian
+v1–v5 yang sama. Hasilnya identik dengan pengukuran
+pra-#85 pada setiap angka:
+
+- Baseline kode putaran 5: penyesuaian v1–v5 tepat-1
+  51/89, tiga teratas 80/89, luar korpus benar 24/26;
+  v6 tepat-1 12/19, tiga teratas 17/19, luar korpus 4/6.
+- Kode putaran 6: penyesuaian v1–v5 tepat-1 51/89, tiga
+  teratas 82/89, luar korpus benar 25/26; v6 tepat-1
+  12/19, tiga teratas 18/19, luar korpus 5/6.
+
+Varian waris adat v6 tidak berubah: X01 pusaka garis ibu
+terflag (skor teratas 0,338), X03 tanah ulayat terflag
+(0,261), X04 kerapatan adat terflag (0,228), dan X02 adat
+Bali tetap lolos pada 0,474 ditarik UUD-1945-28B-2 —
+3 dari 4 varian benar, sama seperti sebelum #85. Dua
+pasal baru #85 tidak masuk tiga teratas kueri mana pun
+pada v6 maupun penyesuaian (kueri pencemaran P01–P03 v6
+tidak berubah peringkatnya), dan sisa kegagalan tiga
+teratas v6 tetap W02 (KHI-183 belum masuk tiga teratas).
+Kriteria adopsi yang dibekukan tetap terpenuhi pada
+korpus 24/91/10, sehingga angka putaran 6 di atas adalah
+angka yang berlaku untuk korpus pascamerge. Pencarian
+tetap alat bantu deteksi yang wajib diverifikasi manusia
+terhadap teks resmi, bukan penetapan otomatis.

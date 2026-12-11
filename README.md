@@ -42,6 +42,12 @@ Peta lengkapnya ada di [`riset/peta-lab-legal-tech.md`](riset/peta-lab-legal-tec
 
 Wawancara Docassemble v0.1 (intake bantuan hukum, surat kuasa khusus, dan kalkulator waris faraid) adalah **draf yang belum diuji di server Docassemble** — struktur mengikuti dokumentasi resmi Docassemble dan lulus pemeriksaan struktural lokal (kalkulator faraid juga lulus 103 kasus uji terhadap implementasi referensinya), tetapi belum dijalankan di server. Status ini akan diperbarui begitu pengujian server dilakukan; tidak ada klaim fungsi sebelum itu. Halaman Kesenen Legi sudah tayang dan menampilkan label status yang sama; isinya bersifat edukasi, bukan nasihat hukum.
 
+## Catatan bacaan & riset UCR
+
+- [Catatan bacaan UCR — klaster legal tech](riset/catatan-bacaan-ucr-legal-tech.md) — Susskind, Jacob dkk. (ed.), Sourdin dkk.; relevansinya ke lab ini.
+- [Bibliografi UCR — klaster legal tech](riset/bibliografi-ucr-legal-tech.bib) — BibTeX 3 entri.
+- [Daftar periksa risiko justice apps](riset/daftar-periksa-risiko-justice-apps.md) — gerbang penilaian dampak sebelum fitur dirilis.
+
 ## Lisensi
 
 Lisensi ganda: **kode di bawah MIT**, **konten & data di bawah CC BY 4.0** — lihat berkas `LICENSE`. Materi pihak ketiga (bila kelak ada) tetap pada ketentuan masing-masing.

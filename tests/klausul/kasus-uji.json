@@ -1,0 +1,138 @@
+[
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [
+   "A1",
+   "A2"
+  ],
+  "nama": "S1 pinjol: bunga dan denda terdeteksi",
+  "teks": "Perjanjian pinjaman ini dibuat pada tanggal 12 Januari 2026 antara penyelenggara dan penerima dana. Pinjaman sebesar Rp5.000.000 wajib dilunasi dalam jangka waktu 30 hari. Keterlambatan dikenai bunga keterlambatan sebesar 0,3 persen per hari dan denda keterlambatan sebesar Rp50.000 per minggu."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [
+   "A1",
+   "A3",
+   "A5"
+  ],
+  "nama": "S2 pinjol: biaya dan akses kontak",
+  "teks": "Penerima dana menyetujui potongan di muka berupa biaya layanan dan biaya administrasi. Untuk keperluan penagihan, penerima dana memberikan izin akses kontak dan akses galeri pada gawai yang digunakan selama perjanjian ini berlangsung."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [
+   "A4",
+   "A6"
+  ],
+  "nama": "S3 pinjol: perubahan sepihak",
+  "teks": "Penyelenggara berhak mengubah syarat dan ketentuan perjanjian ini sewaktu-waktu tanpa pemberitahuan terlebih dahulu, dan keputusan penyelenggara bersifat final serta mengikat penerima dana sejak perubahan diumumkan pada aplikasi."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [],
+  "nama": "S4 pinjol: teks bersih tanpa penanda",
+  "teks": "Para pihak sepakat bahwa pinjaman ini diberikan tanpa jaminan, dilunasi tepat waktu sesuai jadwal yang dilampirkan, dan setiap perubahan perjanjian hanya berlaku apabila disetujui tertulis oleh kedua pihak yang bertanda tangan di bawah ini."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [],
+  "nama": "S5 pinjol: kata bunga di dalam kata lain tidak cocok",
+  "teks": "Dokumen ini menjelaskan cara menanam bunga matahari di pekarangan rumah dan merawatnya setiap pagi. Kegiatan berkebun ini dilakukan bersama warga kampung setiap akhir pekan sebagai bagian dari program lingkungan hidup yang sehat dan lestari."
+ },
+ {
+  "daftar": "kerja",
+  "harap_kaidah": [
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "nama": "S6 kerja: masa percobaan dan upah",
+  "teks": "Karyawan menjalani masa percobaan selama 3 (tiga) bulan sejak tanggal mulai bekerja. Upah pokok dibayarkan setiap akhir bulan, dan kerja lembur dihitung menurut ketentuan upah lembur yang berlaku di perusahaan sesuai peraturan perundang-undangan."
+ },
+ {
+  "daftar": "kerja",
+  "harap_kaidah": [
+   "B2",
+   "B5"
+  ],
+  "nama": "S7 kerja: ikatan dinas dan denda resign",
+  "teks": "Apabila karyawan mengundurkan diri sebelum masa ikatan dinas berakhir, karyawan wajib membayar denda pengunduran diri sebesar dua kali gaji pokok sebagai ganti rugi pelatihan yang telah dikeluarkan oleh perusahaan selama masa kerja."
+ },
+ {
+  "daftar": "kerja",
+  "harap_kaidah": [
+   "B7"
+  ],
+  "nama": "S8 kerja: perubahan sepihak perusahaan",
+  "teks": "Perusahaan berhak mengubah penempatan dan uraian tugas karyawan sewaktu-waktu, termasuk melakukan mutasi sepihak ke cabang lain, dan karyawan wajib tunduk pada kebijakan perusahaan yang berlaku dari waktu ke waktu."
+ },
+ {
+  "daftar": "kerja",
+  "harap_kaidah": [
+   "B4"
+  ],
+  "nama": "S9 kerja: PHK sepihak",
+  "teks": "Perusahaan dapat melakukan pemutusan hubungan kerja sepihak apabila karyawan dianggap melanggar tata tertib, dan dalam hal demikian karyawan dapat diberhentikan sewaktu-waktu tanpa kewajiban perusahaan membayar kompensasi apa pun kepada karyawan."
+ },
+ {
+  "daftar": "kerja",
+  "harap_kaidah": [
+   "B6"
+  ],
+  "nama": "S10 kerja: kerahasiaan wajar terdeteksi sebagai perhatian",
+  "teks": "Karyawan wajib menjaga kerahasiaan data pelanggan dan rahasia dagang perusahaan selama bekerja dan sesudah hubungan kerja berakhir, serta dilarang menggunakan data tersebut untuk kepentingan pribadi atau pihak lain mana pun."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [
+   "A7"
+  ],
+  "nama": "S11 pinjol: forum pengadilan jauh",
+  "teks": "Setiap sengketa yang timbul dari perjanjian ini diselesaikan di Pengadilan Negeri Jakarta Selatan, dan para pihak sepakat memilih domisili hukum yang tetap dan tidak berubah di kepaniteraan pengadilan tersebut untuk segala akibat perjanjian ini."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": null,
+  "nama": "S12 teks terlalu pendek ditolak",
+  "teks": "Bunga 1 persen."
+ },
+ {
+  "daftar": "sewa",
+  "harap_kaidah": null,
+  "nama": "S13 daftar tidak dikenal ditolak",
+  "teks": "Perjanjian sewa menyewa ini dibuat untuk jangka waktu dua belas bulan sejak ditandatangani oleh kedua pihak yang hadir dan menyaksikan penandatanganan dokumen ini di hadapan para saksi yang namanya tercantum di bawah."
+ },
+ {
+  "daftar": "pinjol",
+  "harap_kaidah": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "nama": "S14 pinjol: huruf besar dan spasi berlebih tetap cocok",
+  "teks": "PENERIMA DANA MENYETUJUI BUNGA   KETERLAMBATAN DAN DENDA   KETERLAMBATAN ATAS SETIAP KETERLAMBATAN PEMBAYARAN, SERTA BIAYA   PENAGIHAN YANG TIMBUL AKIBAT PENAGIHAN OLEH PIHAK KETIGA YANG DITUNJUK PENYELENGGARA."
+ },
+ {
+  "nama": "S15 kerja: PKWT dengan masa percobaan dan tanpa kompensasi",
+  "daftar": "kerja",
+  "teks": "Perjanjian kerja waktu tertentu (PKWT) ini berlaku untuk pekerjaan staf administrasi tetap di kantor pusat. Pekerja menjalani masa percobaan selama 3 bulan dan pada akhir kontrak tidak ada uang kompensasi yang dibayarkan oleh perusahaan kepada pekerja.",
+  "harap_kaidah": [
+   "B1",
+   "B8"
+  ]
+ },
+ {
+  "nama": "S16 pinjol: plafon 100 persen adalah tanda kepatuhan",
+  "daftar": "pinjol",
+  "teks": "Penyelenggara menyatakan total manfaat ekonomi dan denda yang dibebankan kepada penerima dana tidak melebihi seratus persen dari nilai pendanaan dalam perjanjian, dan rincian biaya serta simulasi pembayaran dilampirkan sebelum penerima dana menandatangani perjanjian ini.",
+  "harap_kaidah": []
+ },
+ {
+  "nama": "S17 kerja: lembur all-in tanpa upah lembur",
+  "daftar": "kerja",
+  "teks": "Gaji yang diterima pekerja bersifat gaji all-in termasuk lembur, sehingga kerja lembur pada hari kerja maupun hari libur tidak dibayar secara terpisah dan pekerja dianggap telah menyetujui ketentuan ini sejak menandatangani perjanjian kerja ini.",
+  "harap_kaidah": [
+   "B3"
+  ]
+ }
+]
